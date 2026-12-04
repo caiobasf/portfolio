@@ -1,0 +1,299 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f4f3ef;
+  --bg-elevated: #ffffff;
+  --fg: #141413;
+  --fg-muted: #6f6e69;
+  --on-fg: #f4f3ef;
+  --line: rgb(20 20 19 / 0.1);
+  --chip: rgb(20 20 19 / 0.06);
+  --chip-hover: rgb(20 20 19 / 0.1);
+  --glass: rgb(244 243 239 / 0.72);
+  --focus: #141413;
+  --shadow: 0 10px 30px -12px rgb(20 20 19 / 0.25);
+  --proj-shadow: 0.35;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0e0f0e;
+  --bg-elevated: #1a1b1a;
+  --fg: #eeebdd;
+  --fg-muted: #8c8b84;
+  --on-fg: #0e0f0e;
+  --line: rgb(238 235 221 / 0.1);
+  --chip: rgb(238 235 221 / 0.07);
+  --chip-hover: rgb(238 235 221 / 0.12);
+  --glass: rgb(14 15 14 / 0.7);
+  --focus: #eeebdd;
+  --shadow: 0 10px 30px -12px rgb(0 0 0 / 0.7);
+  --proj-shadow: 0.8;
+  color-scheme: dark;
+}
+
+:root,
+.dark {
+  --terminal-bg: #0b0c0b;
+  --terminal-bar: #121312;
+  --terminal-fg: #d9d6c8;
+  --terminal-muted: #7a7a74;
+  --terminal-error: #ff8a80;
+  --terminal-matrix: #7dff9b;
+  --traffic-red: #ff5f57;
+  --traffic-yellow: #febc2e;
+  --traffic-green: #28c840;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-on-fg: var(--on-fg);
+  --color-line: var(--line);
+  --color-chip: var(--chip);
+  --color-chip-hover: var(--chip-hover);
+  --color-glass: var(--glass);
+  --color-focus: var(--focus);
+  --color-terminal-bg: var(--terminal-bg);
+  --color-terminal-bar: var(--terminal-bar);
+  --color-terminal-fg: var(--terminal-fg);
+  --color-terminal-muted: var(--terminal-muted);
+  --color-terminal-error: var(--terminal-error);
+  --color-terminal-matrix: var(--terminal-matrix);
+  --color-traffic-red: var(--traffic-red);
+  --color-traffic-yellow: var(--traffic-yellow);
+  --color-traffic-green: var(--traffic-green);
+  --font-sans: var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-face), ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--font-display-face), var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;
+  --shadow-soft: var(--shadow);
+}
+
+html {
+  background: var(--bg);
+  scrollbar-gutter: stable;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+::selection {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@keyframes page-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.page-in {
+  animation: page-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+html[data-motion="reduced"] .page-in {
+  animation: page-fade 0.2s ease backwards;
+}
+
+@keyframes hero-nudge {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(12px);
+  }
+}
+.hero-arrow {
+  animation: hero-nudge 1.7s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+html[data-motion="reduced"] .hero-arrow {
+  animation: none;
+}
+
+.contact-plane {
+  position: absolute;
+  left: 6%;
+  top: 55%;
+  width: 22px;
+  height: 22px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.contact-plane svg {
+  display: block;
+}
+.contact-plane-fly {
+  animation: contact-plane-fly 1.15s cubic-bezier(0.4, 0, 0.6, 1) both;
+}
+.contact-plane-crash {
+  animation: contact-plane-crash 1.3s cubic-bezier(0.4, 0, 0.6, 1) both;
+}
+@keyframes contact-plane-fly {
+  0% {
+    left: 6%;
+    top: 58%;
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(58deg) scale(0.8);
+  }
+  10% {
+    opacity: 1;
+  }
+  35% {
+    left: 32%;
+    top: 26%;
+    transform: translate(-50%, -50%) rotate(28deg) scale(1);
+  }
+  65% {
+    left: 68%;
+    top: 64%;
+    transform: translate(-50%, -50%) rotate(62deg) scale(1);
+  }
+  100% {
+    left: 118%;
+    top: 10%;
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(24deg) scale(1.05);
+  }
+}
+@keyframes contact-plane-crash {
+  0% {
+    left: 6%;
+    top: 58%;
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(58deg) scale(0.8);
+  }
+  10% {
+    opacity: 1;
+  }
+  45% {
+    left: 58%;
+    top: 30%;
+    transform: translate(-50%, -50%) rotate(32deg) scale(1);
+  }
+  66% {
+    left: 94%;
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(45deg) scale(1);
+  }
+  72% {
+    left: 96%;
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(45deg) scale(0.82, 1.12);
+  }
+  100% {
+    left: 84%;
+    top: 135%;
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(250deg) scale(1);
+  }
+}
+.contact-wall {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 4px;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+}
+.contact-wall-on {
+  animation: contact-wall 1.3s linear both;
+}
+@keyframes contact-wall {
+  0%,
+  58% {
+    opacity: 0;
+  }
+  66% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.5;
+  }
+}
+.contact-shake {
+  animation: contact-shake 0.42s ease 0.86s both;
+}
+@keyframes contact-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+}
+
+html[data-welcomed] [data-welcome] {
+  display: none;
+}
+html:not([data-welcomed]) body {
+  overflow: hidden;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
