@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { gsap, useGSAP } from "@/lib/gsap";
 import type { StackIcon } from "@/lib/stack-icons";
+import { cn } from "@/lib/cn";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 import type { StackItem } from "@/content/site";
 
@@ -72,32 +72,17 @@ function fill(stack: StackItem[], min = 8) {
 export function FaixaDeTecnologias({ stack }: { stack: StackItem[] }) {
   const reduce = usePrefersReducedMotion();
   const wrap = useRef<HTMLDivElement>(null);
-  const track = useRef<HTMLUListElement>(null);
-  const tween = useRef<gsap.core.Tween | null>(null);
   const [tip, setTip] = useState<Tip | null>(null);
   const getIcon = useStackIcons();
-
-  useGSAP(
-    () => {
-      if (reduce || !track.current) return;
-      tween.current = gsap.to(track.current, { xPercent: -50, duration: 16, ease: "none", repeat: -1 });
-      return () => {
-        tween.current = null;
-      };
-    },
-    { dependencies: [reduce, stack.length], scope: wrap },
-  );
 
   const onTip = (name: string | null, el?: HTMLElement) => {
     if (!name || !el || !wrap.current) {
       setTip(null);
-      tween.current?.resume();
       return;
     }
     const w = wrap.current.getBoundingClientRect();
     const r = el.getBoundingClientRect();
     setTip({ name, x: r.left + r.width / 2 - w.left });
-    tween.current?.pause();
   };
 
   const set = fill(stack);
@@ -116,7 +101,11 @@ export function FaixaDeTecnologias({ stack }: { stack: StackItem[] }) {
           </span>
         )}
         <div className="relative h-[84px] overflow-hidden [mask-image:linear-gradient(90deg,transparent_0,black_14%,black_86%,transparent_100%)]">
-          <ul ref={track} aria-label="Tecnologias" className="absolute bottom-1 left-0 flex w-max gap-2.5 pr-2.5">
+          <ul
+            aria-label="Tecnologias"
+            data-paused={tip ? "" : undefined}
+            className={cn("absolute bottom-1 left-0 flex w-max gap-2.5 pr-2.5", !reduce && "marquee-track")}
+          >
             {set.map(({ item, real }, i) => (
               <Tile key={`a-${i}`} item={item} interactive={real} onTip={onTip} getIcon={getIcon} />
             ))}

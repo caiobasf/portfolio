@@ -91,7 +91,7 @@ export function CartaoMorfico({ open, closed, opened, reduce, className, childre
           opacity: { duration: dur / 3, delay: open ? 0 : (dur * 2) / 3, ease: "linear" },
           borderRadius: { duration: dur, ease: MORPH_EASE },
         }}
-        className="pointer-events-none absolute inset-0 border border-line bg-glass shadow-soft backdrop-blur-xl"
+        className="pointer-events-none absolute inset-0 border border-line bg-glass shadow-soft"
       />
       <motion.div
         initial={false}

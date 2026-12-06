@@ -21,6 +21,7 @@ type Parts = {
   text: HTMLElement;
   content: HTMLElement;
   overlay: HTMLElement;
+  active: boolean;
 };
 
 function Arrow({ dir, onClick, label }: { dir: "prev" | "next"; onClick: () => void; label: string }) {
@@ -50,7 +51,7 @@ function Arrow({ dir, onClick, label }: { dir: "prev" | "next"; onClick: () => v
       aria-label={label}
       className={cn(
         "group pointer-events-auto flex size-12 cursor-pointer items-center justify-center rounded-full shadow-soft transition-transform duration-[250ms] ease-[cubic-bezier(.22,1,.36,1)] hover:scale-[1.08] active:scale-[0.94] md:size-[72px]",
-        next ? "bg-fg text-on-fg" : "border border-line bg-glass text-fg backdrop-blur-[20px]",
+        next ? "bg-fg text-on-fg" : "border border-line bg-bg-elevated text-fg",
       )}
     >
       {next ? (
@@ -91,7 +92,7 @@ function ProjectCard({
       aria-label={`Projeto ${index + 1} de ${N}`}
       aria-hidden={!f.active}
       style={f.card}
-      className="relative [grid-area:1/1] h-full w-[84vw] overflow-hidden rounded-3xl border border-line bg-bg-elevated will-change-transform lg:w-[min(940px,66vw)]"
+      className="relative [grid-area:1/1] h-full w-[84vw] overflow-hidden rounded-3xl border border-line bg-bg-elevated shadow-[0_40px_80px_-30px_rgb(0_0_0/var(--proj-shadow))] will-change-transform lg:w-[min(940px,66vw)]"
     >
       <div
         data-content
@@ -139,7 +140,7 @@ function ProjectCard({
           </div>
         </div>
 
-        <div data-text style={f.text} className="flex min-h-0 min-w-0 flex-col justify-between p-5 md:p-9">
+        <div data-text style={f.text} className="flex min-h-0 will-change-[transform,opacity] min-w-0 flex-col justify-between p-5 md:p-9">
           <div>
             <p className={cn(mono, "text-xs")}>
               {String(index + 1).padStart(2, "0")} · {project.year} · {project.type}
@@ -166,7 +167,7 @@ function ProjectCard({
         </div>
       </div>
 
-      <div data-veil style={f.veil} aria-hidden className="pointer-events-none absolute inset-0 z-20 bg-bg" />
+      <div data-veil style={f.veil} aria-hidden className="pointer-events-none absolute inset-0 z-20 bg-bg will-change-[opacity]" />
       <button
         type="button"
         data-overlay
@@ -188,6 +189,7 @@ export function VitrineDeProjetos() {
   const parts = useRef<Parts[]>([]);
   const modeRef = useRef<Mode>(mode);
   const state = useRef({ pos: 0, target: 0 });
+  const currentRef = useRef(0);
   const [current, setCurrent] = useState(0);
 
   const apply = () => {
@@ -199,15 +201,22 @@ export function VitrineDeProjetos() {
       Object.assign(p.image.style, f.image);
       Object.assign(p.details.style, f.details);
       Object.assign(p.text.style, f.text);
-      p.card.setAttribute("aria-hidden", String(!f.active));
-      p.content.inert = !f.active;
+      if (p.active !== f.active) {
+        p.active = f.active;
+        p.card.setAttribute("aria-hidden", String(!f.active));
+        p.content.inert = !f.active;
+      }
       p.overlay.style.display = f.active || modeRef.current === "fade" ? "none" : "block";
     });
-    setCurrent(mod(Math.round(pos), N));
+    const next = mod(Math.round(pos), N);
+    if (next !== currentRef.current) {
+      currentRef.current = next;
+      setCurrent(next);
+    }
   };
 
   useEffect(() => {
-    parts.current = Array.from(section.current?.querySelectorAll<HTMLElement>("[data-card]") ?? []).map((card) => ({
+    parts.current = Array.from(section.current?.querySelectorAll<HTMLElement>("[data-card]") ?? []).map((card, i) => ({
       card,
       veil: card.querySelector<HTMLElement>("[data-veil]")!,
       image: card.querySelector<HTMLElement>("[data-image]")!,
@@ -215,6 +224,7 @@ export function VitrineDeProjetos() {
       text: card.querySelector<HTMLElement>("[data-text]")!,
       content: card.querySelector<HTMLElement>("[data-content]")!,
       overlay: card.querySelector<HTMLElement>("[data-overlay]")!,
+      active: i === 0,
     }));
     const pos = state.current;
     return () => {
@@ -232,12 +242,11 @@ export function VitrineDeProjetos() {
       if (reduce) return;
       gsap.fromTo(
         stage.current,
-        { scale: 0.88, y: 40, opacity: 0.35, borderRadius: 40, transformOrigin: "50% 0%" },
+        { scale: 0.88, y: 40, opacity: 0.35, transformOrigin: "50% 0%" },
         {
           scale: 1,
           y: 0,
           opacity: 1,
-          borderRadius: 0,
           ease: "none",
           scrollTrigger: { trigger: section.current, start: "top bottom", end: "top top", scrub: true },
         },

@@ -24,8 +24,8 @@ export function TelaDeBoasVindas() {
     if (reduce) return;
     greetingRef.current?.animate(
       [
-        { opacity: 0, transform: "translateY(8px)", filter: "blur(4px)" },
-        { opacity: 1, transform: "none", filter: "none" },
+        { opacity: 0, transform: "translateY(8px)" },
+        { opacity: 1, transform: "none" },
       ],
       { duration: 120, easing: "ease-out" },
     );

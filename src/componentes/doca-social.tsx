@@ -85,7 +85,7 @@ export function DocaSocial() {
         initial={reduce ? false : { y: 80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.2, type: "spring", stiffness: 260, damping: 26 }}
-        className="pointer-events-auto flex h-[60px] items-end gap-2 rounded-full border border-line bg-glass px-2.5 pb-2 shadow-soft backdrop-blur-xl"
+        className="pointer-events-auto flex h-[60px] items-end gap-2 rounded-full border border-line bg-glass px-2.5 pb-2 shadow-soft"
       >
         {socials.map((s, i) => {
           const Icon = socialIcon[s.key];

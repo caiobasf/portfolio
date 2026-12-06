@@ -11,7 +11,7 @@
   --line: rgb(20 20 19 / 0.1);
   --chip: rgb(20 20 19 / 0.06);
   --chip-hover: rgb(20 20 19 / 0.1);
-  --glass: rgb(244 243 239 / 0.72);
+  --glass: rgb(244 243 239 / 0.92);
   --focus: #141413;
   --shadow: 0 10px 30px -12px rgb(20 20 19 / 0.25);
   --proj-shadow: 0.35;
@@ -27,7 +27,7 @@
   --line: rgb(238 235 221 / 0.1);
   --chip: rgb(238 235 221 / 0.07);
   --chip-hover: rgb(238 235 221 / 0.12);
-  --glass: rgb(14 15 14 / 0.7);
+  --glass: rgb(14 15 14 / 0.9);
   --focus: #eeebdd;
   --shadow: 0 10px 30px -12px rgb(0 0 0 / 0.7);
   --proj-shadow: 0.8;
@@ -122,13 +122,23 @@ html.lenis body {
   from {
     opacity: 0;
     transform: translateY(14px);
-    filter: blur(6px);
   }
   to {
     opacity: 1;
     transform: none;
-    filter: none;
   }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 16s linear infinite;
+}
+.marquee-track[data-paused],
+[inert] .marquee-track {
+  animation-play-state: paused;
 }
 @keyframes page-fade {
   from {
