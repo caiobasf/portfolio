@@ -24,7 +24,7 @@ export function SecaoCarreira() {
         <div className="border-t border-line pt-8">
           <Link
             href="/carreira"
-            className="group flex w-full items-center justify-between gap-2 rounded-3xl bg-fg px-4 py-5 text-base leading-6 font-semibold text-on-fg transition-opacity hover:opacity-85 md:w-[var(--timeline-left)]"
+            className="group inline-flex h-14 items-center gap-3 rounded-full bg-fg px-8 text-base font-semibold whitespace-nowrap text-on-fg transition-opacity hover:opacity-85"
           >
             {careerPage.seeFull}
             <ArrowRight
