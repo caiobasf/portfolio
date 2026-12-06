@@ -6,7 +6,7 @@ import { careerPage } from "@/content/site";
 export function SecaoCarreira() {
   return (
     <section id="carreira" aria-labelledby="carreira-titulo" className="relative">
-      <div className="mx-auto w-full max-w-[1064px] px-5 pt-[104px] pb-16">
+      <div className="mx-auto w-full max-w-[1064px] px-5 pt-[104px] pb-28">
         <div data-lock className="mb-5 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="eyebrow text-xs">{careerPage.eyebrow}</p>
@@ -21,10 +21,10 @@ export function SecaoCarreira() {
 
         <ListaDeExperiencias variante="resumo" />
 
-        <div className="flex justify-start border-t border-line pt-8">
+        <div className="border-t border-line pt-8">
           <Link
             href="/carreira"
-            className="group inline-flex h-14 items-center gap-3 rounded-full bg-fg px-8 text-base font-semibold text-on-fg transition-opacity hover:opacity-85"
+            className="group flex w-full items-center justify-between gap-2 rounded-3xl bg-fg px-4 py-5 text-base leading-6 font-semibold text-on-fg transition-opacity hover:opacity-85 md:w-[var(--timeline-left)]"
           >
             {careerPage.seeFull}
             <ArrowRight

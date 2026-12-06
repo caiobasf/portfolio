@@ -3,6 +3,8 @@
 import { gsap, ScrollTrigger, refreshScrollTriggers, useGSAP } from "@/lib/gsap";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
+const CONTATO_VISIVEL_ANTES_DA_TRAVA = 0.55;
+
 const docTop = (selector: string) => {
   const el = document.querySelector<HTMLElement>(selector);
   return el ? el.getBoundingClientRect().top + window.scrollY : null;
@@ -79,7 +81,7 @@ export function TravaDeSecoes() {
         const careerTop = docTop("#carreira");
         const contactTop = docTop("#contato");
         const careerEnd =
-          careerTop != null && contactTop != null ? Math.max(careerTop, contactTop - window.innerHeight) : null;
+          careerTop != null && contactTop != null ? Math.max(careerTop, contactTop - window.innerHeight * (1 - CONTATO_VISIVEL_ANTES_DA_TRAVA)) : null;
         free = careerTop != null && careerEnd != null ? [careerTop, careerEnd] : null;
         const points: [string, number | null | undefined][] = [
           ["hero", 0],

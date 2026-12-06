@@ -169,7 +169,7 @@ export const careerPage = {
   fullTitle: "Carreira completa",
   fullDescription: "Tudo o que fiz em cada empresa, sem resumo.",
   resume: "Baixar currículo (PDF)",
-  seeFull: "Ver carreira completa",
+  seeFull: "Toda minha experiência",
 };
 
 export type VolunteerItem = {

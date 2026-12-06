@@ -56,10 +56,7 @@ export function LinhaDoTempo({ children }: { children: ReactNode }) {
   );
 
   return (
-    <div
-      ref={root}
-      className="relative [--timeline-gap:56px] [--timeline-left:168px]"
-    >
+    <div ref={root} className="relative">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-0 bottom-0 left-[calc(var(--timeline-left)+var(--timeline-gap)/2)] hidden w-px bg-line md:block"

@@ -42,7 +42,9 @@ export function Experiencia({ item, variante }: { item: CareerItem; variante: Va
           )}
           <div className="flex min-w-0 flex-col items-start gap-2">
             <h3 className="font-display text-[22px] leading-6 font-semibold [font-stretch:112%]">{item.company}</h3>
-            <p className="font-mono text-sm leading-5 font-semibold tracking-[0.14em] text-fg">{item.period}</p>
+            <p className="rounded-full bg-fg px-3 py-1 font-mono text-xs leading-5 font-semibold tracking-[0.14em] text-on-fg">
+              {item.period}
+            </p>
           </div>
         </div>
       </div>
@@ -58,7 +60,9 @@ export function Experiencia({ item, variante }: { item: CareerItem; variante: Va
         <div className="flex max-w-[46rem] flex-col gap-7">
           <header className="flex flex-col gap-1.5">
             <h4 className="font-display text-2xl leading-8 font-bold text-balance [font-stretch:112%]">{item.role}</h4>
-            <p className="font-mono text-base font-semibold tracking-[0.14em] text-fg">{item.period}</p>
+            <p className="w-fit rounded-full bg-fg px-3.5 py-1 font-mono text-sm leading-6 font-semibold tracking-[0.14em] text-on-fg">
+              {item.period}
+            </p>
           </header>
           {sections.map((section, i) => (
             <div key={i} className="flex flex-col gap-4">
