@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ListaDeExperiencias } from "@/app/carreira/_componentes/lista-de-experiencias";
-import { LinkCurriculo } from "@/app/_componentes/link-curriculo";
 import { careerPage } from "@/content/site";
 
 export function SecaoCarreira() {
@@ -18,7 +17,6 @@ export function SecaoCarreira() {
               {careerPage.title}
             </h2>
           </div>
-          <LinkCurriculo>{careerPage.resume}</LinkCurriculo>
         </div>
 
         <ListaDeExperiencias variante="resumo" />
