@@ -1,9 +1,8 @@
-import { Experience } from "@/components/experience";
-import { ExperienceTimeline } from "@/components/experience-timeline";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { CareerTimeline } from "@/components/career-timeline";
 import { ResumeLink } from "@/components/resume-link";
-import { career, careerPage } from "@/content/site";
-
-const PHOTO_HEIGHTS = [260, 220];
+import { careerPage } from "@/content/site";
 
 export function CareerSection() {
   return (
@@ -22,11 +21,17 @@ export function CareerSection() {
           <ResumeLink>{careerPage.resume}</ResumeLink>
         </div>
 
-        <ExperienceTimeline>
-          {career.map((c, i) => (
-            <Experience key={i} item={c} photoHeight={PHOTO_HEIGHTS[Math.min(i, 1)]} />
-          ))}
-        </ExperienceTimeline>
+        <CareerTimeline variant="summary" />
+
+        <div className="mt-8 flex justify-center border-t border-line pt-8">
+          <Link
+            href="/carreira"
+            className="inline-flex h-11 items-center gap-2 rounded-full bg-fg px-5 text-sm font-medium text-on-fg transition-opacity hover:opacity-85"
+          >
+            {careerPage.seeFull}
+            <ArrowRight size={16} strokeWidth={2} aria-hidden />
+          </Link>
+        </div>
       </div>
     </section>
   );

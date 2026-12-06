@@ -56,14 +56,20 @@ export function ExperienceTimeline({ children }: { children: ReactNode }) {
   );
 
   return (
-    <div ref={root} className="relative md:pl-10">
-      <div aria-hidden="true" className="pointer-events-none absolute top-0 bottom-0 left-[5px] hidden w-px bg-line md:block">
+    <div
+      ref={root}
+      className="relative [--timeline-gap:56px] [--timeline-left:168px]"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 bottom-0 left-[calc(var(--timeline-left)+var(--timeline-gap)/2)] hidden w-px bg-line md:block"
+      >
         <div ref={fill} className="absolute inset-0 origin-top bg-fg" style={{ transform: "scaleY(0)" }} />
       </div>
       <div
         aria-hidden="true"
         ref={dot}
-        className="pointer-events-none absolute top-0 left-0 -mt-[5.5px] hidden size-[11px] rounded-full bg-fg ring-4 ring-bg md:block"
+        className="pointer-events-none absolute top-0 left-[calc(var(--timeline-left)+var(--timeline-gap)/2-5.5px)] -mt-[5.5px] hidden size-[11px] rounded-full bg-fg ring-4 ring-bg md:block"
       />
       {children}
     </div>

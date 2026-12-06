@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { careerPage, type CareerItem } from "@/content/site";
+import { careerPage, type CareerItem, type CareerSection } from "@/content/site";
 
 const stripes: CSSProperties = {
   backgroundImage: "repeating-linear-gradient(135deg, var(--chip) 0 10px, transparent 10px 20px)",
@@ -21,18 +21,31 @@ function Photo({ src, label }: { src: string | null; label: string }) {
   );
 }
 
-export function Experience({ item, photoHeight }: { item: CareerItem; photoHeight: number }) {
+export type ExperienceVariant = "summary" | "full";
+
+export function Experience({
+  item,
+  photoHeight,
+  variant,
+}: {
+  item: CareerItem;
+  photoHeight: number;
+  variant: ExperienceVariant;
+}) {
+  const sections: CareerSection[] = variant === "full" ? item.sections : [{ items: item.summary }];
+
   return (
-    <article className="grid grid-cols-1 gap-5 border-t border-line py-8 md:grid-cols-[168px_minmax(0,1fr)] md:items-start md:gap-7">
+    <article className="grid grid-cols-1 gap-5 border-t border-line py-8 md:grid-cols-[var(--timeline-left)_minmax(0,1fr)] md:items-start md:gap-x-[var(--timeline-gap)]">
       <div className="md:self-stretch">
         <div className="flex flex-col items-start gap-3 md:sticky md:top-28">
           {item.logo ? (
-            <img
-              src={item.logo}
-              alt={`Logo de ${item.company}`}
-              data-timeline-logo
-              className="size-16 shrink-0 rounded-[18px] border border-line object-cover md:size-[88px] md:rounded-[22px]"
-            />
+            <div data-timeline-logo className="h-16 w-full max-w-[168px] md:h-[88px]">
+              <img
+                src={item.logo}
+                alt={`Logo de ${item.company}`}
+                className="size-full object-contain object-left"
+              />
+            </div>
           ) : (
             <div
               role="img"
@@ -64,7 +77,7 @@ export function Experience({ item, photoHeight }: { item: CareerItem; photoHeigh
 
         <div className="flex max-w-[46rem] flex-col gap-4">
           <span className="eyebrow text-[11px] tracking-[0.18em]">{careerPage.about}</span>
-          {item.sections.map((section, i) => (
+          {sections.map((section, i) => (
             <div key={i} className="flex flex-col gap-2.5">
               {section.title && (
                 <h4 className="font-display text-base leading-6 font-semibold [font-stretch:108%]">
