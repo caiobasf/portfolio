@@ -8,7 +8,7 @@ const docTop = (selector: string) => {
   return el ? el.getBoundingClientRect().top + window.scrollY : null;
 };
 
-export function SectionLock() {
+export function TravaDeSecoes() {
   const reduce = usePrefersReducedMotion();
 
   useGSAP(

@@ -5,14 +5,14 @@ import { useRef } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Moon, Sun, Zap, ZapOff } from "lucide-react";
 import { nav } from "@/content/site";
-import { useTheme } from "@/components/providers";
+import { useTheme } from "@/componentes/provedores";
 import {
   CONTENT_DELAY_S,
-  MorphCard,
+  CartaoMorfico,
   useCardWidth,
   useDismiss,
   useFocusOnOpen,
-} from "@/components/morph-card";
+} from "@/componentes/cartao-morfico";
 import { cn } from "@/lib/cn";
 import { setReducedMotion, usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
@@ -24,7 +24,7 @@ function isCurrent(href: string, pathname: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function MenuCard({
+export function CartaoMenu({
   open,
   reduce,
   pathname,
@@ -47,7 +47,7 @@ export function MenuCard({
   const line = "absolute top-[25px] h-0.5 rounded-full bg-fg";
 
   return (
-    <MorphCard ref={cardRef} open={open} closed={CLOSED} opened={{ w: width, h: OPEN_H }} reduce={reduce}>
+    <CartaoMorfico ref={cardRef} open={open} closed={CLOSED} opened={{ w: width, h: OPEN_H }} reduce={reduce}>
       <button
         ref={triggerRef}
         type="button"
@@ -155,7 +155,7 @@ export function MenuCard({
           </motion.div>
         )}
       </AnimatePresence>
-    </MorphCard>
+    </CartaoMorfico>
   );
 }
 

@@ -6,7 +6,7 @@ import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 const LOGO_CENTER_PX = 112 + 48;
 
-export function ExperienceTimeline({ children }: { children: ReactNode }) {
+export function LinhaDoTempo({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const fill = useRef<HTMLDivElement>(null);
   const dot = useRef<HTMLDivElement>(null);

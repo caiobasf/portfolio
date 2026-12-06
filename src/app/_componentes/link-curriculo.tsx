@@ -3,7 +3,7 @@ import { profile } from "@/content/site";
 import { isPlaceholder } from "@/lib/placeholder";
 import { cn } from "@/lib/cn";
 
-export function ResumeLink({ className, children }: { className?: string; children: React.ReactNode }) {
+export function LinkCurriculo({ className, children }: { className?: string; children: React.ReactNode }) {
   const missing = isPlaceholder(profile.resumeUrl);
   return (
     <a

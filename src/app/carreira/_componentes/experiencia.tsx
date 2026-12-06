@@ -11,18 +11,18 @@ function Photo({ src, label, position }: { src: string; label: string; position:
   );
 }
 
-export type ExperienceVariant = "summary" | "full";
+export type VarianteExperiencia = "resumo" | "completa";
 
-export function Experience({
+export function Experiencia({
   item,
-  photoHeight,
-  variant,
+  alturaDaFoto,
+  variante,
 }: {
   item: CareerItem;
-  photoHeight: number;
-  variant: ExperienceVariant;
+  alturaDaFoto: number;
+  variante: VarianteExperiencia;
 }) {
-  const sections: CareerSection[] = variant === "full" ? item.sections : [{ items: item.summary }];
+  const sections: CareerSection[] = variante === "completa" ? item.sections : [{ items: item.summary }];
 
   return (
     <article className="grid grid-cols-1 gap-5 border-t border-line py-8 md:grid-cols-[var(--timeline-left)_minmax(0,1fr)] md:items-start md:gap-x-[var(--timeline-gap)]">
@@ -59,7 +59,7 @@ export function Experience({
         {item.photos && (
           <div
             className="grid grid-cols-[1.5fr_1fr] gap-3"
-            style={{ height: `clamp(120px, 38vw, ${photoHeight}px)` }}
+            style={{ height: `clamp(120px, 38vw, ${alturaDaFoto}px)` }}
           >
             <Photo src={item.photos[0]} position="50% 22%" label={`Foto de destaque 1 de ${item.company}`} />
             <Photo src={item.photos[1]} position="50% 50%" label={`Foto de destaque 2 de ${item.company}`} />

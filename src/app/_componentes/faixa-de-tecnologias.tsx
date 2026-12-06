@@ -69,7 +69,7 @@ function fill(stack: StackItem[], min = 8) {
   return out;
 }
 
-export function StackMarquee({ stack }: { stack: StackItem[] }) {
+export function FaixaDeTecnologias({ stack }: { stack: StackItem[] }) {
   const reduce = usePrefersReducedMotion();
   const wrap = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLUListElement>(null);

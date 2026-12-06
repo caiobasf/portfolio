@@ -1,19 +1,19 @@
-import { Hero } from "@/components/hero";
-import { ProjectShowcase } from "@/components/project-showcase";
-import { CareerSection } from "@/components/career-section";
-import { ContactSection } from "@/components/contact-section";
-import { Footer } from "@/components/footer";
-import { SectionLock } from "@/components/section-lock";
+import { Apresentacao } from "@/app/_componentes/apresentacao";
+import { VitrineDeProjetos } from "@/app/_componentes/vitrine-de-projetos";
+import { SecaoCarreira } from "@/app/_componentes/secao-carreira";
+import { SecaoContato } from "@/app/_componentes/secao-contato";
+import { Rodape } from "@/app/_componentes/rodape";
+import { TravaDeSecoes } from "@/app/_componentes/trava-de-secoes";
 
-export default function Home() {
+export default function PaginaInicial() {
   return (
     <>
-      <Hero />
-      <ProjectShowcase />
-      <CareerSection />
-      <ContactSection />
-      <Footer />
-      <SectionLock />
+      <Apresentacao />
+      <VitrineDeProjetos />
+      <SecaoCarreira />
+      <SecaoContato />
+      <Rodape />
+      <TravaDeSecoes />
     </>
   );
 }

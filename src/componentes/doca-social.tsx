@@ -11,7 +11,7 @@ import {
   type MotionValue,
 } from "motion/react";
 import { socials, type SocialKey } from "@/content/site";
-import { GitHubIcon, GmailIcon, InstagramIcon, LinkedInIcon } from "@/components/icons";
+import { IconeGitHub, IconeGmail, IconeInstagram, IconeLinkedIn } from "@/componentes/icones";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 const BASE = 44;
@@ -24,13 +24,13 @@ const SPREAD = 2.2;
 const spring = { mass: 0.1, stiffness: 170, damping: 14 };
 
 const socialIcon: Record<SocialKey, React.ComponentType<{ className?: string }>> = {
-  github: GitHubIcon,
-  linkedin: LinkedInIcon,
-  gmail: GmailIcon,
-  instagram: InstagramIcon,
+  github: IconeGitHub,
+  linkedin: IconeLinkedIn,
+  gmail: IconeGmail,
+  instagram: IconeInstagram,
 };
 
-export function Dock() {
+export function DocaSocial() {
   const reduce = usePrefersReducedMotion();
   const n = socials.length;
   const center = useMotionValue(Infinity);

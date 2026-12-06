@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { CareerTimeline } from "@/components/career-timeline";
-import { ResumeLink } from "@/components/resume-link";
+import { ListaDeExperiencias } from "@/app/carreira/_componentes/lista-de-experiencias";
+import { LinkCurriculo } from "@/app/_componentes/link-curriculo";
 import { careerPage } from "@/content/site";
 
-export function CareerSection() {
+export function SecaoCarreira() {
   return (
     <section id="carreira" aria-labelledby="carreira-titulo" className="relative">
       <div className="mx-auto w-full max-w-[1064px] px-5 pt-[104px] pb-16">
@@ -18,10 +18,10 @@ export function CareerSection() {
               {careerPage.title}
             </h2>
           </div>
-          <ResumeLink>{careerPage.resume}</ResumeLink>
+          <LinkCurriculo>{careerPage.resume}</LinkCurriculo>
         </div>
 
-        <CareerTimeline variant="summary" />
+        <ListaDeExperiencias variante="resumo" />
 
         <div className="mt-8 flex justify-center border-t border-line pt-8">
           <Link

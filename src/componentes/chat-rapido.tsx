@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { ArrowUp, X } from "lucide-react";
 import { chat, profile } from "@/content/site";
 import { findAnswer } from "@/lib/chat-engine";
-import { useUI } from "@/components/providers";
+import { useUI } from "@/componentes/provedores";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 type Msg = {
@@ -19,7 +19,7 @@ type Msg = {
 const suggestions = chat.intents.filter((i) => i.suggestion);
 const thinkingDelay = () => 550 + Math.random() * 450;
 
-export function QuickChat() {
+export function ChatRapido() {
   const { chatOpen, setChatOpen } = useUI();
   const reduce = usePrefersReducedMotion();
   const [messages, setMessages] = useState<Msg[]>([]);

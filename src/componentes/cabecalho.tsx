@@ -6,11 +6,11 @@ import { usePathname } from "next/navigation";
 import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 import { scrollToY } from "@/lib/lenis";
-import { Logo } from "@/components/logo";
-import { MenuCard } from "@/components/menu-card";
+import { Logo } from "@/componentes/logo";
+import { CartaoMenu } from "@/componentes/cartao-menu";
 import { profile } from "@/content/site";
 
-export function Header() {
+export function Cabecalho() {
   const pathname = usePathname();
   const reduce = usePrefersReducedMotion();
   const { scrollY } = useScroll();
@@ -49,7 +49,7 @@ export function Header() {
         </Link>
 
         <div className="relative size-[52px]">
-          <MenuCard
+          <CartaoMenu
             open={open}
             reduce={reduce}
             pathname={pathname}

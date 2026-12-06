@@ -1,10 +1,10 @@
-import { PageContainer, PageHeading } from "@/components/page-heading";
+import { ContainerDePagina, CabecalhoDePagina } from "@/componentes/cabecalho-de-pagina";
 import { profile } from "@/content/site";
 
-export default function SobrePage() {
+export default function PaginaSobre() {
   return (
-    <PageContainer>
-      <PageHeading eyebrow="sobre · bio" title={profile.fullName} description={profile.bio} />
+    <ContainerDePagina>
+      <CabecalhoDePagina eyebrow="sobre · bio" title={profile.fullName} description={profile.bio} />
 
       <dl className="mt-12 grid max-w-md grid-cols-[120px_1fr] gap-y-3 border-t border-line pt-6 text-sm">
         <dt className="text-fg-muted">Função</dt>
@@ -27,6 +27,6 @@ export default function SobrePage() {
           ))}
         </ul>
       </div>
-    </PageContainer>
+    </ContainerDePagina>
   );
 }

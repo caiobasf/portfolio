@@ -1,18 +1,18 @@
-import { CareerTimeline } from "@/components/career-timeline";
-import { PageContainer, PageHeading } from "@/components/page-heading";
+import { ListaDeExperiencias } from "@/app/carreira/_componentes/lista-de-experiencias";
+import { ContainerDePagina, CabecalhoDePagina } from "@/componentes/cabecalho-de-pagina";
 import { careerPage } from "@/content/site";
 
-export default function CarreiraPage() {
+export default function PaginaCarreira() {
   return (
-    <PageContainer>
-      <PageHeading
+    <ContainerDePagina>
+      <CabecalhoDePagina
         eyebrow={careerPage.eyebrow}
         title={careerPage.fullTitle}
         description={careerPage.fullDescription}
       />
       <div className="mt-14">
-        <CareerTimeline variant="full" />
+        <ListaDeExperiencias variante="completa" />
       </div>
-    </PageContainer>
+    </ContainerDePagina>
   );
 }

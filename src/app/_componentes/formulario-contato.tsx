@@ -33,7 +33,7 @@ function PlaneIcon({ className }: { className?: string }) {
 }
 
 async function send(payload: Record<Field | "website", string>) {
-  const res = await fetch("/api/contact", {
+  const res = await fetch("/api/contato", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
@@ -53,7 +53,7 @@ const label = "flex flex-col gap-1.5 text-[13px] font-medium text-fg-muted";
 const fieldBase =
   "w-full rounded-xl border bg-bg px-3.5 text-base font-normal text-fg placeholder:text-fg-muted transition-[border-color,box-shadow] duration-200";
 
-export function ContactForm() {
+export function FormularioContato() {
   const reduce = usePrefersReducedMotion();
   const [phase, setPhase] = useState<Phase>("idle");
   const [missing, setMissing] = useState<Missing>(NONE);

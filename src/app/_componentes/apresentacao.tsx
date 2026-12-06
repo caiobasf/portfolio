@@ -1,6 +1,6 @@
 import { hero } from "@/content/site";
 
-export function Hero() {
+export function Apresentacao() {
   return (
     <section
       aria-label="Apresentação"

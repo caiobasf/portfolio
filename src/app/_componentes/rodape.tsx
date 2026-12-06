@@ -13,7 +13,7 @@ function useYear() {
 const link = "text-base transition-opacity hover:opacity-60";
 const heading = "eyebrow mb-1 text-[11px] tracking-[0.18em]";
 
-export function Footer() {
+export function Rodape() {
   const year = useYear();
   const links = [
     { label: "Início", href: "/" },
