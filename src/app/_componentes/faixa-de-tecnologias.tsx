@@ -97,7 +97,15 @@ export function FaixaDeTecnologias({ stack }: { stack: StackItem[] }) {
             {tip.name}
           </span>
         )}
-        <div className="relative h-[84px] overflow-hidden [mask-image:linear-gradient(90deg,transparent_0,black_14%,black_86%,transparent_100%)]">
+        <div className="relative h-[84px] overflow-hidden">
+          <span
+            aria-hidden
+            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-[14%] bg-linear-to-r from-bg-elevated to-transparent"
+          />
+          <span
+            aria-hidden
+            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-[14%] bg-linear-to-l from-bg-elevated to-transparent"
+          />
           <ul
             aria-label="Tecnologias"
             data-paused={tip ? "" : undefined}

@@ -97,7 +97,7 @@ function ProjectCard({
         className="grid h-full grid-rows-[40%_1fr] lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:grid-rows-1"
       >
         <div className="relative overflow-hidden border-b border-line lg:border-r lg:border-b-0">
-          <div data-image style={f.image} className="absolute inset-0 will-change-transform">
+          <div data-image style={f.image} className="absolute inset-0">
             {project.cover ? (
               <img src={project.cover} alt="" className="size-full object-cover" />
             ) : (
@@ -117,7 +117,7 @@ function ProjectCard({
           <div
             data-details
             style={f.details}
-            className="absolute right-7 bottom-7 hidden w-[42%] flex-col gap-3 will-change-transform lg:flex"
+            className="absolute right-7 bottom-7 hidden w-[42%] flex-col gap-3 lg:flex"
           >
             {project.details.map((d, k) => (
               <div
@@ -137,7 +137,7 @@ function ProjectCard({
           </div>
         </div>
 
-        <div data-text style={f.text} className="flex min-h-0 will-change-[transform,opacity] min-w-0 flex-col justify-between p-5 md:p-9">
+        <div data-text style={f.text} className="flex min-h-0 min-w-0 flex-col justify-between p-5 md:p-9">
           <div>
             <p className={cn(mono, "text-xs")}>
               {String(index + 1).padStart(2, "0")} · {project.year} · {project.type}
@@ -164,7 +164,7 @@ function ProjectCard({
         </div>
       </div>
 
-      <div data-veil style={f.veil} aria-hidden className="pointer-events-none absolute inset-0 z-20 bg-bg will-change-[opacity]" />
+      <div data-veil style={f.veil} aria-hidden className="pointer-events-none absolute inset-0 z-20 bg-bg" />
       <button
         type="button"
         data-overlay
@@ -245,6 +245,7 @@ export function VitrineDeProjetos() {
         start: "top top",
         end: "+=100%",
         pin: true,
+        anticipatePin: 1,
         pinSpacing: true,
       });
     },

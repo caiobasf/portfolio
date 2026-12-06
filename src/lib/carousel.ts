@@ -12,7 +12,7 @@ function table(a: number, t: readonly [number, number, number]) {
 }
 
 export type Frame = {
-  card: { transform: string; opacity: string; zIndex: string };
+  card: { transform: string; opacity: string; zIndex: string; visibility: string };
   veil: { opacity: string };
   image: { transform: string };
   details: { transform: string };
@@ -32,6 +32,7 @@ export function frame(off: number): Frame {
       transform: `translate3d(${x.toFixed(3)}%,0,0) scale(${scale.toFixed(4)})`,
       opacity: (a <= 1 ? 1 : Math.max(0, 1 - (a - 1) * 1.6)).toFixed(3),
       zIndex: z,
+      visibility: a < 1.625 ? "visible" : "hidden",
     },
     veil: { opacity: table(a, [0, 0.62, 1]).toFixed(3) },
     image: { transform: `translate3d(${(off * -14).toFixed(3)}%,0,0) scale(1.18)` },
