@@ -14,7 +14,6 @@ export const preloadScript = `
   var t=localStorage.getItem('theme');
   if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
   if(t==='dark'){d.classList.add('dark');}
-  if(localStorage.getItem('motion')==='reduced'){d.setAttribute('data-motion','reduced');}
   if(sessionStorage.getItem('welcomed')){d.setAttribute('data-welcomed','');}
 }catch(e){}})();
 `;

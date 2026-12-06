@@ -5,7 +5,6 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useDragControls } from "motion/react";
 import { career, nav, profile, projects, socials, terminalBanner, volunteering } from "@/content/site";
 import { useTheme, useUI } from "@/componentes/provedores";
-import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 type Line = { id: number; kind: "in" | "out" | "err" | "muted" | "matrix"; text: string };
 
@@ -43,7 +42,6 @@ const COFFEE = [
 
 export function Terminal() {
   const { terminalOpen, setTerminalOpen } = useUI();
-  const reduce = usePrefersReducedMotion();
   const { setTheme, toggleTheme } = useTheme();
   const router = useRouter();
   const drag = useDragControls();
@@ -143,7 +141,6 @@ export function Terminal() {
           `visitante não está no arquivo sudoers. este incidente será reportado ao Caio. 🚨`,
         );
       case "matrix":
-        if (reduce) return print("muted", "wake up, visitante… the matrix has you.");
         print("matrix", "");
         return setTimeout(() => print("muted", "wake up, visitante… the matrix has you."), 3600);
       case "coffee":
@@ -231,10 +228,10 @@ export function Terminal() {
             dragControls={drag}
             dragConstraints={constraintsRef}
             dragMomentum={false}
-            initial={reduce ? { opacity: 0 } : { opacity: 0, y: 30, scale: 0.96 }}
+            initial={{ opacity: 0, y: 30, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={reduce ? { opacity: 0 } : { opacity: 0, y: 30, scale: 0.96 }}
-            transition={reduce ? { duration: 0.15 } : { type: "spring", stiffness: 380, damping: 30 }}
+            exit={{ opacity: 0, y: 30, scale: 0.96 }}
+            transition={{ type: "spring", stiffness: 380, damping: 30 }}
             className="fixed inset-x-3 bottom-[96px] z-[44] overflow-hidden rounded-xl border border-terminal-fg/10 bg-terminal-bg font-mono text-[13px] text-terminal-fg shadow-2xl shadow-black/50 sm:inset-x-auto sm:right-6 sm:bottom-[108px] sm:w-[560px]"
           >
             <div

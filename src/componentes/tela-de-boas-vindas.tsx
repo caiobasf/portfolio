@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { greetings } from "@/content/site";
-import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 const FIRST_HOLD = 550;
 const STEP = 170;
@@ -13,7 +12,6 @@ const EXIT_DELAY = 300;
 const ease = [0.76, 0, 0.24, 1] as const;
 
 export function TelaDeBoasVindas() {
-  const reduce = usePrefersReducedMotion();
   const [active, setActive] = useState(true);
   const [index, setIndex] = useState(0);
   const greetingRef = useRef<HTMLSpanElement>(null);
@@ -21,7 +19,6 @@ export function TelaDeBoasVindas() {
   const barRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (reduce) return;
     greetingRef.current?.animate(
       [
         { opacity: 0, transform: "translateY(8px)" },
@@ -29,7 +26,7 @@ export function TelaDeBoasVindas() {
       ],
       { duration: 120, easing: "ease-out" },
     );
-  }, [index, reduce]);
+  }, [index]);
 
   useEffect(() => {
     if (document.documentElement.hasAttribute("data-welcomed")) {
@@ -37,9 +34,6 @@ export function TelaDeBoasVindas() {
       return;
     }
 
-    const total = reduce ? 1200 : TOTAL;
-    const step = reduce ? 90 : STEP;
-    const first = reduce ? 200 : FIRST_HOLD;
     const start = performance.now();
     let raf = 0;
     let lastIndex = 0;
@@ -47,11 +41,11 @@ export function TelaDeBoasVindas() {
 
     const tick = (now: number) => {
       const t = now - start;
-      const p = Math.min(t / total, 1);
+      const p = Math.min(t / TOTAL, 1);
       const value = Math.round((1 - Math.pow(1 - p, 3)) * 100);
       if (counterRef.current) counterRef.current.textContent = `${value}%`;
       if (barRef.current) barRef.current.style.transform = `scaleX(${value / 100})`;
-      const i = Math.min(t < first ? 0 : 1 + Math.floor((t - first) / step), greetings.length - 1);
+      const i = Math.min(t < FIRST_HOLD ? 0 : 1 + Math.floor((t - FIRST_HOLD) / STEP), greetings.length - 1);
       if (i !== lastIndex) {
         lastIndex = i;
         setIndex(i);
@@ -64,7 +58,7 @@ export function TelaDeBoasVindas() {
       cancelAnimationFrame(raf);
       clearTimeout(exitTimer);
     };
-  }, [reduce]);
+  }, []);
 
   const finish = () => {
     try {

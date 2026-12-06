@@ -2,7 +2,6 @@
 
 import { useRef, type ReactNode } from "react";
 import { gsap, ScrollTrigger, refreshScrollTriggers, useGSAP } from "@/lib/gsap";
-import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 const LOGO_CENTER_PX = 112 + 40;
 
@@ -10,7 +9,6 @@ export function LinhaDoTempo({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const fill = useRef<HTMLDivElement>(null);
   const dot = useRef<HTMLDivElement>(null);
-  const reduce = usePrefersReducedMotion();
 
   useGSAP(
     () => {
@@ -18,11 +16,6 @@ export function LinhaDoTempo({ children }: { children: ReactNode }) {
       if (!el || !fill.current || !dot.current) return;
       const mm = gsap.matchMedia();
       mm.add("(min-width: 768px)", () => {
-        if (reduce) {
-          gsap.set(fill.current, { scaleY: 1 });
-          gsap.set(dot.current, { autoAlpha: 0 });
-          return;
-        }
         gsap.set(dot.current, { autoAlpha: 1 });
         const setDot = gsap.quickSetter(dot.current, "y", "px");
         const setFill = gsap.quickSetter(fill.current, "scaleY");
@@ -52,7 +45,7 @@ export function LinhaDoTempo({ children }: { children: ReactNode }) {
       });
       return () => mm.revert();
     },
-    { scope: root, dependencies: [reduce], revertOnUpdate: true },
+    { scope: root, dependencies: [] },
   );
 
   return (

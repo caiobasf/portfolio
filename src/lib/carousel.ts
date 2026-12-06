@@ -1,5 +1,3 @@
-export type Mode = "full" | "fade";
-
 export const mod = (i: number, n: number) => ((i % n) + n) % n;
 
 export function wrapOffset(d: number, n: number) {
@@ -22,22 +20,10 @@ export type Frame = {
   active: boolean;
 };
 
-export function frame(off: number, mode: Mode): Frame {
+export function frame(off: number): Frame {
   const a = Math.abs(off);
   const active = a < 0.5;
   const z = String(Math.round(100 - a * 10));
-
-  if (mode === "fade") {
-    const o = Math.max(0, 1 - a);
-    return {
-      card: { transform: "none", opacity: o.toFixed(3), zIndex: z },
-      veil: { opacity: "0" },
-      image: { transform: "scale(1.18)" },
-      details: { transform: "none" },
-      text: { opacity: o.toFixed(3), transform: "none" },
-      active,
-    };
-  }
 
   const x = Math.sign(off) * table(a, [0, 66, 122]);
   const scale = table(a, [1, 0.84, 0.7]);

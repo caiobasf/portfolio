@@ -1,7 +1,6 @@
 "use client";
 
 import { gsap, ScrollTrigger, refreshScrollTriggers, useGSAP } from "@/lib/gsap";
-import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 const CONTATO_VISIVEL_ANTES_DA_TRAVA = 0.55;
 
@@ -11,22 +10,8 @@ const docTop = (selector: string) => {
 };
 
 export function TravaDeSecoes() {
-  const reduce = usePrefersReducedMotion();
-
   useGSAP(
     () => {
-      if (reduce) {
-        gsap.utils.toArray<HTMLElement>("[data-lock]").forEach((el) => {
-          gsap.from(el, {
-            opacity: 0,
-            duration: 0.4,
-            scrollTrigger: { trigger: el, start: "top 90%", once: true },
-          });
-        });
-        refreshScrollTriggers();
-        return;
-      }
-
       gsap.utils.toArray<HTMLElement>("[data-lock]").forEach((el) => {
         const trigger = el.dataset.lock === "section" ? (el.closest("section") ?? el) : el;
         gsap.fromTo(
@@ -103,7 +88,7 @@ export function TravaDeSecoes() {
 
       return () => ScrollTrigger.removeEventListener("refresh", place);
     },
-    { dependencies: [reduce], revertOnUpdate: true },
+    { dependencies: [] },
   );
 
   return null;

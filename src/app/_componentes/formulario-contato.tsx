@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import { Check, X } from "lucide-react";
 import { contact, profile } from "@/content/site";
 import { cn } from "@/lib/cn";
-import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 type Phase = "idle" | "fly" | "sent" | "crash" | "fail" | "error";
 type Field = "name" | "email" | "message";
@@ -54,7 +53,6 @@ const fieldBase =
   "w-full rounded-xl border bg-bg px-3.5 text-base font-normal text-fg placeholder:text-fg-muted transition-[border-color,box-shadow] duration-200";
 
 export function FormularioContato() {
-  const reduce = usePrefersReducedMotion();
   const [phase, setPhase] = useState<Phase>("idle");
   const [missing, setMissing] = useState<Missing>(NONE);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
@@ -82,8 +80,8 @@ export function FormularioContato() {
     if (bad.name || bad.email || bad.message) {
       setMissing(bad);
       setPhase("crash");
-      later(() => setPhase("fail"), reduce ? 0 : CRASH_MS);
-      later(() => setPhase("idle"), (reduce ? 0 : CRASH_MS) + FAIL_MS);
+      later(() => setPhase("fail"), CRASH_MS);
+      later(() => setPhase("idle"), CRASH_MS + FAIL_MS);
       const first = (Object.keys(bad) as Field[]).find((k) => bad[k]);
       form.querySelector<HTMLElement>(`[name="${first}"]`)?.focus({ preventScroll: true });
       return;
@@ -91,7 +89,7 @@ export function FormularioContato() {
 
     setMissing(NONE);
     setPhase("fly");
-    const [ok] = await Promise.all([send(payload).catch(() => false), wait(reduce ? 0 : FLY_MS)]);
+    const [ok] = await Promise.all([send(payload).catch(() => false), wait(FLY_MS)]);
     if (ok) {
       form.reset();
       setPhase("sent");
@@ -184,7 +182,7 @@ export function FormularioContato() {
         className={cn(
           "relative h-[50px] w-full cursor-pointer overflow-hidden rounded-full border border-fg text-base font-semibold transition-colors duration-200 focus-visible:outline-offset-[3px]",
           phase === "fail" ? "bg-bg-elevated text-fg" : "bg-fg text-on-fg",
-          phase === "crash" && !reduce && "contact-shake",
+          phase === "crash" && "contact-shake",
         )}
       >
         <span
@@ -207,21 +205,17 @@ export function FormularioContato() {
           {phase === "fail" && <X size={20} strokeWidth={2.4} />}
           {phase === "sent" ? contact.form.sent : phase === "fail" ? contact.form.missing : ""}
         </span>
-        {!reduce && (
-          <>
-            <span aria-hidden className={cn("contact-wall", phase === "crash" && "contact-wall-on")} />
-            <span
-              aria-hidden
-              className={cn(
-                "contact-plane",
-                phase === "fly" && "contact-plane-fly",
-                phase === "crash" && "contact-plane-crash",
-              )}
-            >
-              <PlaneIcon className="size-[22px]" />
-            </span>
-          </>
-        )}
+        <span aria-hidden className={cn("contact-wall", phase === "crash" && "contact-wall-on")} />
+        <span
+          aria-hidden
+          className={cn(
+            "contact-plane",
+            phase === "fly" && "contact-plane-fly",
+            phase === "crash" && "contact-plane-crash",
+          )}
+        >
+          <PlaneIcon className="size-[22px]" />
+        </span>
       </button>
 
       {phase === "sent" && (

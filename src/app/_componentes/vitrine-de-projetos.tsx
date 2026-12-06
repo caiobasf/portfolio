@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
-import { frame, mod, wrapOffset, type Mode } from "@/lib/carousel";
-import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
+import { frame, mod, wrapOffset } from "@/lib/carousel";
 import { projects, type Project } from "@/content/site";
 import { FaixaDeTecnologias } from "@/app/_componentes/faixa-de-tecnologias";
 import { cn } from "@/lib/cn";
@@ -72,15 +71,13 @@ function Arrow({ dir, onClick, label }: { dir: "prev" | "next"; onClick: () => v
 function ProjectCard({
   project,
   index,
-  mode,
   onSelect,
 }: {
   project: Project;
   index: number;
-  mode: Mode;
   onSelect: (i: number) => void;
 }) {
-  const f = frame(wrapOffset(index, N), mode);
+  const f = frame(wrapOffset(index, N));
   const mono = "font-mono text-fg-muted";
   const link = project.href.startsWith("[") ? undefined : project.href;
   const angle = ANGLES[index % ANGLES.length];
@@ -182,12 +179,9 @@ function ProjectCard({
 }
 
 export function VitrineDeProjetos() {
-  const reduce = usePrefersReducedMotion();
-  const mode: Mode = reduce ? "fade" : "full";
   const section = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const parts = useRef<Parts[]>([]);
-  const modeRef = useRef<Mode>(mode);
   const state = useRef({ pos: 0, target: 0 });
   const currentRef = useRef(0);
   const [current, setCurrent] = useState(0);
@@ -195,7 +189,7 @@ export function VitrineDeProjetos() {
   const apply = () => {
     const { pos } = state.current;
     parts.current.forEach((p, i) => {
-      const f = frame(wrapOffset(i - pos, N), modeRef.current);
+      const f = frame(wrapOffset(i - pos, N));
       Object.assign(p.card.style, f.card);
       Object.assign(p.veil.style, f.veil);
       Object.assign(p.image.style, f.image);
@@ -206,7 +200,7 @@ export function VitrineDeProjetos() {
         p.card.setAttribute("aria-hidden", String(!f.active));
         p.content.inert = !f.active;
       }
-      p.overlay.style.display = f.active || modeRef.current === "fade" ? "none" : "block";
+      p.overlay.style.display = f.active ? "none" : "block";
     });
     const next = mod(Math.round(pos), N);
     if (next !== currentRef.current) {
@@ -232,14 +226,8 @@ export function VitrineDeProjetos() {
     };
   }, []);
 
-  useEffect(() => {
-    modeRef.current = mode;
-    apply();
-  }, [mode]);
-
   useGSAP(
     () => {
-      if (reduce) return;
       gsap.fromTo(
         stage.current,
         { scale: 0.88, y: 40, opacity: 0.35, transformOrigin: "50% 0%" },
@@ -260,15 +248,15 @@ export function VitrineDeProjetos() {
         pinSpacing: true,
       });
     },
-    { scope: section, dependencies: [reduce], revertOnUpdate: true },
+    { scope: section, dependencies: [] },
   );
 
   const tweenTo = (target: number) => {
     state.current.target = target;
     gsap.to(state.current, {
       pos: target,
-      duration: reduce ? 0.35 : DURATION,
-      ease: reduce ? "power1.inOut" : "power3.inOut",
+      duration: DURATION,
+      ease: "power3.inOut",
       overwrite: true,
       onUpdate: apply,
     });
@@ -302,7 +290,7 @@ export function VitrineDeProjetos() {
 
         <div className="relative mt-[min(62px,6dvh)] grid h-[min(540px,calc(100dvh-260px))] min-h-[400px] place-items-center">
           {projects.map((p, i) => (
-            <ProjectCard key={i} project={p} index={i} mode={mode} onSelect={goTo} />
+            <ProjectCard key={i} project={p} index={i} onSelect={goTo} />
           ))}
 
           {N > 1 && (

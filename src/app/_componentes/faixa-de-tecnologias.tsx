@@ -2,8 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { StackIcon } from "@/lib/stack-icons";
-import { cn } from "@/lib/cn";
-import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 import type { StackItem } from "@/content/site";
 
 type Tip = { name: string; x: number };
@@ -70,7 +68,6 @@ function fill(stack: StackItem[], min = 8) {
 }
 
 export function FaixaDeTecnologias({ stack }: { stack: StackItem[] }) {
-  const reduce = usePrefersReducedMotion();
   const wrap = useRef<HTMLDivElement>(null);
   const [tip, setTip] = useState<Tip | null>(null);
   const getIcon = useStackIcons();
@@ -104,15 +101,14 @@ export function FaixaDeTecnologias({ stack }: { stack: StackItem[] }) {
           <ul
             aria-label="Tecnologias"
             data-paused={tip ? "" : undefined}
-            className={cn("absolute bottom-1 left-0 flex w-max gap-2.5 pr-2.5", !reduce && "marquee-track")}
+            className="marquee-track absolute bottom-1 left-0 flex w-max gap-2.5 pr-2.5"
           >
             {set.map(({ item, real }, i) => (
               <Tile key={`a-${i}`} item={item} interactive={real} onTip={onTip} getIcon={getIcon} />
             ))}
-            {!reduce &&
-              set.map(({ item }, i) => (
-                <Tile key={`b-${i}`} item={item} interactive={false} onTip={onTip} getIcon={getIcon} />
-              ))}
+            {set.map(({ item }, i) => (
+              <Tile key={`b-${i}`} item={item} interactive={false} onTip={onTip} getIcon={getIcon} />
+            ))}
           </ul>
         </div>
       </div>

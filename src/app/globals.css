@@ -140,19 +140,8 @@ html.lenis body {
 [inert] .marquee-track {
   animation-play-state: paused;
 }
-@keyframes page-fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
 .page-in {
   animation: page-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-}
-html[data-motion="reduced"] .page-in {
-  animation: page-fade 0.2s ease backwards;
 }
 
 @keyframes hero-nudge {
@@ -166,9 +155,6 @@ html[data-motion="reduced"] .page-in {
 }
 .hero-arrow {
   animation: hero-nudge 1.7s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-}
-html[data-motion="reduced"] .hero-arrow {
-  animation: none;
 }
 
 .contact-plane {

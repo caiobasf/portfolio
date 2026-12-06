@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, Moon, Sun, Zap, ZapOff } from "lucide-react";
+import { ArrowUpRight, Moon, Sun } from "lucide-react";
 import { nav } from "@/content/site";
 import { useTheme } from "@/componentes/provedores";
 import {
@@ -14,7 +14,6 @@ import {
   useFocusOnOpen,
 } from "@/componentes/cartao-morfico";
 import { cn } from "@/lib/cn";
-import { setReducedMotion, usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 const CLOSED = { w: 52, h: 52 };
 const OPEN_H = 340;
@@ -26,12 +25,10 @@ function isCurrent(href: string, pathname: string) {
 
 export function CartaoMenu({
   open,
-  reduce,
   pathname,
   onOpenChange,
 }: {
   open: boolean;
-  reduce: boolean;
   pathname: string;
   onOpenChange: (open: boolean) => void;
 }) {
@@ -43,11 +40,11 @@ export function CartaoMenu({
   useDismiss(open, cardRef, triggerRef, close);
   useFocusOnOpen(open, cardRef);
 
-  const t = { duration: reduce ? 0 : open ? 0.52 : 0.38, ease: [0.65, 0, 0.35, 1] as const };
+  const t = { duration: open ? 0.52 : 0.38, ease: [0.65, 0, 0.35, 1] as const };
   const line = "absolute top-[25px] h-0.5 rounded-full bg-fg";
 
   return (
-    <CartaoMorfico ref={cardRef} open={open} closed={CLOSED} opened={{ w: width, h: OPEN_H }} reduce={reduce}>
+    <CartaoMorfico ref={cardRef} open={open} closed={CLOSED} opened={{ w: width, h: OPEN_H }}>
       <button
         ref={triggerRef}
         type="button"
@@ -87,8 +84,8 @@ export function CartaoMenu({
             data-card-content
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0, transition: { duration: reduce ? 0 : 0.12 } }}
-            transition={{ duration: reduce ? 0 : 0.2, delay: reduce ? 0 : CONTENT_DELAY_S }}
+            exit={{ opacity: 0, transition: { duration: 0.12 } }}
+            transition={{ duration: 0.2, delay: CONTENT_DELAY_S }}
             style={{ width }}
             className="absolute top-0 left-0"
           >
@@ -101,11 +98,11 @@ export function CartaoMenu({
                   return (
                     <motion.li
                       key={item.href}
-                      initial={{ opacity: 0, y: reduce ? 0 : 12 }}
+                      initial={{ opacity: 0, y: 12 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{
-                        duration: reduce ? 0 : 0.3,
-                        delay: reduce ? 0 : CONTENT_DELAY_S + 0.03 + i * 0.04,
+                        duration: 0.3,
+                        delay: CONTENT_DELAY_S + 0.03 + i * 0.04,
                       }}
                     >
                       <Link
@@ -146,10 +143,7 @@ export function CartaoMenu({
                 <Link href="/#contato" onClick={close} className="text-[15px] font-semibold">
                   Me contate →
                 </Link>
-                <div className="flex items-center gap-1.5">
-                  <MotionToggle />
-                  <ThemeToggle />
-                </div>
+                <ThemeToggle />
               </div>
             </nav>
           </motion.div>
@@ -179,22 +173,6 @@ function ThemeToggle() {
         <span className="sr-only">Tema </span>
         {dark ? "Escuro" : "Claro"}
       </span>
-    </button>
-  );
-}
-
-function MotionToggle() {
-  const reduced = usePrefersReducedMotion();
-  return (
-    <button
-      type="button"
-      onClick={() => setReducedMotion(!reduced)}
-      aria-pressed={reduced}
-      aria-label="Reduzir animações"
-      title={reduced ? "Animações reduzidas" : "Reduzir animações"}
-      className={cn(pill, "w-[34px]")}
-    >
-      {reduced ? <ZapOff size={14} strokeWidth={2} aria-hidden /> : <Zap size={14} strokeWidth={2} aria-hidden />}
     </button>
   );
 }

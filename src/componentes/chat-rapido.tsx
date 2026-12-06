@@ -7,7 +7,6 @@ import { ArrowUp, X } from "lucide-react";
 import { chat, profile } from "@/content/site";
 import { findAnswer } from "@/lib/chat-engine";
 import { useUI } from "@/componentes/provedores";
-import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 type Msg = {
   id: number;
@@ -21,7 +20,6 @@ const thinkingDelay = () => 550 + Math.random() * 450;
 
 export function ChatRapido() {
   const { chatOpen, setChatOpen } = useUI();
-  const reduce = usePrefersReducedMotion();
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
   const [typing, setTyping] = useState(false);
@@ -75,10 +73,10 @@ export function ChatRapido() {
           key="quick-chat"
           role="dialog"
           aria-label="Conversa rápida"
-          initial={reduce ? { opacity: 0 } : { opacity: 0, y: 24, scale: 0.98 }}
+          initial={{ opacity: 0, y: 24, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={reduce ? { opacity: 0 } : { opacity: 0, y: 24, scale: 0.98 }}
-          transition={reduce ? { duration: 0.15 } : { type: "spring", stiffness: 380, damping: 32 }}
+          exit={{ opacity: 0, y: 24, scale: 0.98 }}
+          transition={{ type: "spring", stiffness: 380, damping: 32 }}
           className="fixed inset-x-3 bottom-[96px] z-[45] mx-auto max-w-xl sm:bottom-[108px]"
         >
           <div className="overflow-hidden rounded-[22px] border border-line bg-bg-elevated shadow-soft">
@@ -166,10 +164,9 @@ export function ChatRapido() {
 }
 
 function BotMark() {
-  const reduce = usePrefersReducedMotion();
   return (
     <span className="relative grid size-6 shrink-0 place-items-center" aria-hidden>
-      <span className={`absolute inset-0 rounded-full bg-fg/15 ${reduce ? "" : "animate-ping"}`} />
+      <span className="absolute inset-0 animate-ping rounded-full bg-fg/15" />
       <span className="size-2.5 rounded-full bg-fg" />
     </span>
   );
@@ -186,8 +183,7 @@ function BotBubble({
   animate?: boolean;
   onNavigate?: () => void;
 }) {
-  const reduce = usePrefersReducedMotion();
-  const typed = animate && !reduce;
+  const typed = animate;
   const [shown, setShown] = useState(typed ? 0 : text.length);
 
   useEffect(() => {
@@ -239,7 +235,6 @@ function BotBubble({
 }
 
 function TypingDots() {
-  const reduce = usePrefersReducedMotion();
   return (
     <div className="flex gap-2.5">
       <span className="size-6 shrink-0 rounded-full bg-chip" />
@@ -248,7 +243,7 @@ function TypingDots() {
           <motion.span
             key={i}
             className="size-1.5 rounded-full bg-fg-muted"
-            animate={reduce ? { opacity: 0.7 } : { opacity: [0.3, 1, 0.3], y: [0, -2, 0] }}
+            animate={{ opacity: [0.3, 1, 0.3], y: [0, -2, 0] }}
             transition={{ duration: 0.9, repeat: Infinity, delay: i * 0.15 }}
           />
         ))}
