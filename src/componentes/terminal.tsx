@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useDragControls } from "motion/react";
 import { career, nav, profile, projects, socials, terminalBanner, volunteering } from "@/content/site";
-import { useTheme, useUI } from "@/components/providers";
+import { useTheme, useUI } from "@/componentes/provedores";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 type Line = { id: number; kind: "in" | "out" | "err" | "muted" | "matrix"; text: string };

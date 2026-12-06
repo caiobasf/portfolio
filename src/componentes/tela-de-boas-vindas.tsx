@@ -12,7 +12,7 @@ const EXIT_DELAY = 300;
 
 const ease = [0.76, 0, 0.24, 1] as const;
 
-export function WelcomeScreen() {
+export function TelaDeBoasVindas() {
   const reduce = usePrefersReducedMotion();
   const [active, setActive] = useState(true);
   const [index, setIndex] = useState(0);

@@ -3,16 +3,16 @@
 import { useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { contact, socials, type SocialKey } from "@/content/site";
-import { GitHubIcon, GmailIcon, InstagramIcon, LinkedInIcon } from "@/components/icons";
-import { ContactForm } from "@/components/contact-form";
+import { IconeGitHub, IconeGmail, IconeInstagram, IconeLinkedIn } from "@/componentes/icones";
+import { FormularioContato } from "@/app/_componentes/formulario-contato";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 const icons: Record<SocialKey, React.ComponentType<{ className?: string }>> = {
-  github: GitHubIcon,
-  linkedin: LinkedInIcon,
-  gmail: GmailIcon,
-  instagram: InstagramIcon,
+  github: IconeGitHub,
+  linkedin: IconeLinkedIn,
+  gmail: IconeGmail,
+  instagram: IconeInstagram,
 };
 
 const hrefOf = (key: SocialKey) => socials.find((s) => s.key === key)!.href;
@@ -68,7 +68,7 @@ function CopyButton({ text }: { text: string }) {
   );
 }
 
-export function ContactSection() {
+export function SecaoContato() {
   const root = useRef<HTMLElement>(null);
   const reduce = usePrefersReducedMotion();
 
@@ -192,7 +192,7 @@ export function ContactSection() {
         </div>
 
         <div data-lock="section" className="relative min-w-0 flex-[1_1_380px]">
-          <ContactForm />
+          <FormularioContato />
         </div>
       </div>
     </section>

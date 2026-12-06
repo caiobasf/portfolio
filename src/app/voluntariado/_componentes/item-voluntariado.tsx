@@ -4,7 +4,7 @@ import { motion } from "motion/react";
 import type { VolunteerItem } from "@/content/site";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
-export function ListRow({ item }: { item: VolunteerItem }) {
+export function ItemVoluntariado({ item }: { item: VolunteerItem }) {
   const reduce = usePrefersReducedMotion();
   return (
     <motion.article

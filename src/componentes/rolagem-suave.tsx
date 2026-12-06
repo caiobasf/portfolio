@@ -7,7 +7,7 @@ import { gsap, ScrollTrigger, refreshScrollTriggers } from "@/lib/gsap";
 import { setLenis } from "@/lib/lenis";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
-export function SmoothScroll() {
+export function RolagemSuave() {
   const pathname = usePathname();
   const lenisRef = useRef<Lenis | null>(null);
   const reduce = usePrefersReducedMotion();

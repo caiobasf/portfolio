@@ -5,7 +5,7 @@ import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { frame, mod, wrapOffset, type Mode } from "@/lib/carousel";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 import { projects, type Project } from "@/content/site";
-import { StackMarquee } from "@/components/stack-marquee";
+import { FaixaDeTecnologias } from "@/app/_componentes/faixa-de-tecnologias";
 import { cn } from "@/lib/cn";
 
 const N = projects.length;
@@ -152,7 +152,7 @@ function ProjectCard({
             </p>
           </div>
           <div className="flex flex-col gap-5">
-            <StackMarquee stack={project.stack} />
+            <FaixaDeTecnologias stack={project.stack} />
             <a
               href={link}
               target={link ? "_blank" : undefined}
@@ -180,7 +180,7 @@ function ProjectCard({
   );
 }
 
-export function ProjectShowcase() {
+export function VitrineDeProjetos() {
   const reduce = usePrefersReducedMotion();
   const mode: Mode = reduce ? "fade" : "full";
   const section = useRef<HTMLElement>(null);

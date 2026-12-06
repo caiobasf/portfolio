@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
-import { SmoothScroll } from "@/components/smooth-scroll";
+import { RolagemSuave } from "@/componentes/rolagem-suave";
 
 export type Theme = "light" | "dark";
 
@@ -29,7 +29,7 @@ type UICtx = {
 };
 const UIContext = createContext<UICtx | null>(null);
 
-export function Providers({ children }: { children: React.ReactNode }) {
+export function Provedores({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<Theme>("light");
   const [chatOpen, setChatOpen] = useState(false);
   const [terminalOpen, setTerminalOpen] = useState(false);
@@ -80,7 +80,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
       <UIContext.Provider
         value={{ chatOpen, terminalOpen, setChatOpen: openChat, setTerminalOpen: openTerminal, toggleChat, toggleTerminal }}
       >
-        <SmoothScroll />
+        <RolagemSuave />
         {children}
       </UIContext.Provider>
     </ThemeContext.Provider>
@@ -89,12 +89,12 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
 export function useTheme() {
   const ctx = useContext(ThemeContext);
-  if (!ctx) throw new Error("useTheme precisa estar dentro de <Providers>");
+  if (!ctx) throw new Error("useTheme precisa estar dentro de <Provedores>");
   return ctx;
 }
 
 export function useUI() {
   const ctx = useContext(UIContext);
-  if (!ctx) throw new Error("useUI precisa estar dentro de <Providers>");
+  if (!ctx) throw new Error("useUI precisa estar dentro de <Provedores>");
   return ctx;
 }

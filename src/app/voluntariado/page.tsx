@@ -1,20 +1,20 @@
-import { PageContainer, PageHeading } from "@/components/page-heading";
-import { ListRow } from "@/components/list-row";
+import { ContainerDePagina, CabecalhoDePagina } from "@/componentes/cabecalho-de-pagina";
+import { ItemVoluntariado } from "@/app/voluntariado/_componentes/item-voluntariado";
 import { volunteering, volunteeringPage } from "@/content/site";
 
-export default function VoluntariadoPage() {
+export default function PaginaVoluntariado() {
   return (
-    <PageContainer>
-      <PageHeading
+    <ContainerDePagina>
+      <CabecalhoDePagina
         eyebrow={volunteeringPage.eyebrow}
         title={volunteeringPage.title}
         description={volunteeringPage.description}
       />
       <div className="mt-14">
         {volunteering.map((v, i) => (
-          <ListRow key={i} item={v} />
+          <ItemVoluntariado key={i} item={v} />
         ))}
       </div>
-    </PageContainer>
+    </ContainerDePagina>
   );
 }

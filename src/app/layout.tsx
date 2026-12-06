@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import { Providers, preloadScript } from "@/components/providers";
-import { WelcomeScreen } from "@/components/welcome-screen";
-import { Header } from "@/components/header";
-import { Dock } from "@/components/dock";
-import { Overlays } from "@/components/overlays";
+import { Provedores, preloadScript } from "@/componentes/provedores";
+import { TelaDeBoasVindas } from "@/componentes/tela-de-boas-vindas";
+import { Cabecalho } from "@/componentes/cabecalho";
+import { DocaSocial } from "@/componentes/doca-social";
+import { Sobreposicoes } from "@/componentes/sobreposicoes";
 import { profile } from "@/content/site";
 
 const archivo = localFont({
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   description: `Portfólio de ${profile.name}`,
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function LayoutRaiz({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="pt-BR"
@@ -44,13 +44,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: preloadScript }} />
       </head>
       <body className="min-h-dvh">
-        <Providers>
-          <WelcomeScreen />
-          <Header />
+        <Provedores>
+          <TelaDeBoasVindas />
+          <Cabecalho />
           <main className="overflow-clip">{children}</main>
-          <Overlays />
-          <Dock />
-        </Providers>
+          <Sobreposicoes />
+          <DocaSocial />
+        </Provedores>
       </body>
     </html>
   );

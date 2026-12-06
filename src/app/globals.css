@@ -45,6 +45,8 @@
   --traffic-red: #ff5f57;
   --traffic-yellow: #febc2e;
   --traffic-green: #28c840;
+  --timeline-left: 168px;
+  --timeline-gap: 56px;
 }
 
 @theme inline {

@@ -91,29 +91,43 @@ export type CareerItem = {
   role: string;
   period: string;
   logo: string | null;
-  photos: [string | null, string | null];
+  photos: [string, string] | null;
+  summary: string[];
   sections: CareerSection[];
-  stack: string[];
 };
+
+const ledPlatform =
+  "Arquitetei e desenvolvi uma plataforma web (Next.js, TypeScript, PostgreSQL) com controle de acesso para RH, Contas, TI e Técnicos de Campo, automatizando a gestão de colaboradores, pagamentos, ativos, licenças e processos de desenvolvimento.";
+const ledOnboarding =
+  "Automatizei a admissão e o desligamento de colaboradores com webhooks da Sólides e Microsoft Graph, criando ou bloqueando e-mails e atribuindo ou removendo licenças.";
+const ledPayroll =
+  "Automatizei o processamento e envio mensal da folha de pagamento para 350+ colaboradores via Microsoft Graph, reduzindo o tempo de trabalho de 6 horas para 10 minutos.";
+const ledPipeline =
+  "Implementei um pipeline de CI/CD com validação antes do deploy, evitando 50+ quedas da aplicação por falhas de build, e criei workflows com agentes e MCPs no Claude Code para agilizar o desenvolvimento.";
+const concentrixIntegration =
+  "Integrei uma planilha Excel na nuvem à ferramenta de análise de atendimento iX Hello, reduzindo o tempo de análise de 30 para 5 minutos por ligação.";
+const concentrixSpreadsheets =
+  "Estruturei e automatizei planilhas em Excel com fórmulas avançadas (PROCV), validação de dados e recursos visuais, facilitando a análise de informações e a tomada de decisões.";
 
 export const career: CareerItem[] = [
   {
     company: "THE LED",
-    role: "Jovem Aprendiz de TI",
-    period: "mai 2026 — atual",
-    logo: "/logos/theled.svg",
-    photos: [null, null],
+    role: "Jovem Aprendiz TI",
+    period: "MAI 2026",
+    logo: "/logos/theled.png",
+    photos: ["/fotos/theled-1.webp", "/fotos/theled-2.webp"],
+    summary: [ledPlatform, ledPayroll, ledOnboarding, ledPipeline],
     sections: [
       {
         title: "Desenvolvimento",
         items: [
-          "Arquitetei e desenvolvi uma plataforma web (Next.js, TypeScript, PostgreSQL) com controle de acesso para RH, Contas, TI e Técnicos de Campo, automatizando a gestão de colaboradores, pagamentos, ativos, licenças e processos de desenvolvimento.",
+          ledPlatform,
           "Desenvolvi a gestão de licenças (Adobe, AutoCAD, Vivo) e de ativos, integrada a Microsoft Graph, Deskmanager, RD Station e DocuSign, com atualização em tempo real e termo de responsabilidade por equipamento.",
-          "Automatizei a admissão e o desligamento de colaboradores com webhooks da Sólides e Microsoft Graph, criando ou bloqueando e-mails e atribuindo ou removendo licenças.",
-          "Automatizei o processamento e envio mensal da folha de pagamento para 350+ colaboradores via Microsoft Graph, reduzindo o tempo de trabalho de 6 horas para 10 minutos.",
+          ledOnboarding,
+          ledPayroll,
           "Desenvolvi uma PWA de registro de ponto com validação por geolocalização do local onde o colaborador está alocado.",
           "Criei um painel de auditoria com IA (API DeepSeek) para detectar oscilações e requisições anômalas.",
-          "Implementei um pipeline de CI/CD com validação antes do deploy, evitando 50+ quedas da aplicação por falhas de build, e criei workflows com agentes e MCPs no Claude Code para agilizar o desenvolvimento.",
+          ledPipeline,
         ],
       },
       {
@@ -128,44 +142,34 @@ export const career: CareerItem[] = [
         ],
       },
     ],
-    stack: [
-      "Next.js",
-      "TypeScript",
-      "PostgreSQL",
-      "Microsoft Graph",
-      "DocuSign",
-      "RD Station",
-      "Deskmanager",
-      "GitHub Actions",
-      "Claude Code",
-      "DeepSeek",
-    ],
   },
   {
     company: "Concentrix",
-    role: "Jovem Aprendiz de Operações",
-    period: "fev — mai 2026",
-    logo: "/logos/concentrix.svg",
-    photos: [null, null],
+    role: "Jovem Aprendiz Operações",
+    period: "FEV — MAI 2026",
+    logo: "/logos/concentrix.png",
+    photos: null,
+    summary: [concentrixIntegration, concentrixSpreadsheets],
     sections: [
       {
         items: [
-          "Integrei uma planilha Excel na nuvem à ferramenta de análise de atendimento iX Hello, reduzindo o tempo de análise de 30 para 5 minutos por ligação.",
-          "Estruturei e automatizei planilhas em Excel com fórmulas avançadas (PROCV), validação de dados e recursos visuais, facilitando a análise de informações e a tomada de decisões.",
+          concentrixIntegration,
+          concentrixSpreadsheets,
           "Desenvolvi apresentações executivas em PowerPoint com foco em clareza e hierarquia visual, seguindo as diretrizes de comunicação da empresa.",
           "Criei um projeto de comunicação em uma plataforma interna, divulgando novidades da empresa e do mercado, além de relatos de colaboradores, para todo o setor de Operações.",
         ],
       },
     ],
-    stack: ["Excel", "PowerPoint", "iX Hello"],
   },
 ];
 
 export const careerPage = {
   eyebrow: "carreira",
   title: "Por onde passei",
+  fullTitle: "Carreira completa",
+  fullDescription: "Tudo o que fiz em cada empresa, sem resumo.",
   resume: "Baixar currículo (PDF)",
-  about: "o que fiz",
+  seeFull: "Toda minha experiência",
 };
 
 export type VolunteerItem = {

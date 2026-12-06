@@ -1,4 +1,4 @@
-export function PageHeading({
+export function CabecalhoDePagina({
   eyebrow,
   title,
   description,
@@ -23,6 +23,6 @@ export function PageHeading({
   );
 }
 
-export function PageContainer({ children }: { children: React.ReactNode }) {
+export function ContainerDePagina({ children }: { children: React.ReactNode }) {
   return <div className="mx-auto w-full max-w-[1064px] px-5 pt-[170px] pb-40">{children}</div>;
 }

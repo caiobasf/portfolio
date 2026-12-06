@@ -70,7 +70,7 @@ type MorphCardProps = Omit<ComponentProps<typeof motion.div>, "animate" | "initi
   reduce: boolean;
 };
 
-export function MorphCard({ open, closed, opened, reduce, className, children, ...rest }: MorphCardProps) {
+export function CartaoMorfico({ open, closed, opened, reduce, className, children, ...rest }: MorphCardProps) {
   const size = open ? opened : closed;
   const dur = reduce ? 0 : open ? OPEN_S : CLOSE_S;
   const radius = open ? 22 : 26;
