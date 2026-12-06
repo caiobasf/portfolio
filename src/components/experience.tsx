@@ -39,7 +39,7 @@ export function Experience({
       <div className="md:self-stretch">
         <div className="flex flex-col items-start gap-3 md:sticky md:top-28">
           {item.logo ? (
-            <div data-timeline-logo className="h-16 w-full max-w-[168px] md:h-[88px]">
+            <div data-timeline-logo className="h-24 w-32 shrink-0">
               <img
                 src={item.logo}
                 alt={`Logo de ${item.company}`}
@@ -51,17 +51,16 @@ export function Experience({
               role="img"
               aria-label={`Logo de ${item.company}`}
               data-timeline-logo
-              className="grid size-16 shrink-0 place-items-center rounded-[18px] border border-line bg-bg-elevated font-mono text-[11px] text-fg-muted md:size-[88px] md:rounded-[22px]"
+              className="grid h-24 w-32 shrink-0 place-items-center rounded-[22px] border border-line bg-bg-elevated font-mono text-[11px] text-fg-muted"
             >
               [logo]
             </div>
           )}
           <div className="flex min-w-0 flex-col items-start gap-2">
             <h3 className="font-display text-[22px] leading-6 font-semibold [font-stretch:112%]">{item.company}</h3>
-            <span className="rounded-full bg-fg px-3 py-1 font-mono text-xs font-medium text-on-fg">
-              {item.period}
+            <span className="rounded-2xl bg-fg px-3 py-1.5 text-sm leading-5 font-semibold text-on-fg">
+              {item.role}
             </span>
-            <span className="text-sm leading-5 text-fg-muted">{item.role}</span>
           </div>
         </div>
       </div>
@@ -91,16 +90,6 @@ export function Experience({
               </ul>
             </div>
           ))}
-
-          {item.stack.length > 0 && (
-            <ul aria-label="Tecnologias" className="mt-1 flex flex-wrap gap-1.5">
-              {item.stack.map((s, i) => (
-                <li key={i} className="rounded-full bg-chip px-2.5 py-1 font-mono text-[11px]">
-                  {s}
-                </li>
-              ))}
-            </ul>
-          )}
         </div>
       </div>
     </article>

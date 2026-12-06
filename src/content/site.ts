@@ -94,7 +94,6 @@ export type CareerItem = {
   photos: [string | null, string | null];
   summary: string[];
   sections: CareerSection[];
-  stack: string[];
 };
 
 const ledPlatform =
@@ -143,18 +142,6 @@ export const career: CareerItem[] = [
         ],
       },
     ],
-    stack: [
-      "Next.js",
-      "TypeScript",
-      "PostgreSQL",
-      "Microsoft Graph",
-      "DocuSign",
-      "RD Station",
-      "Deskmanager",
-      "GitHub Actions",
-      "Claude Code",
-      "DeepSeek",
-    ],
   },
   {
     company: "Concentrix",
@@ -173,7 +160,6 @@ export const career: CareerItem[] = [
         ],
       },
     ],
-    stack: ["Excel", "PowerPoint", "iX Hello"],
   },
 ];
 
