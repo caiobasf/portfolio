@@ -91,7 +91,7 @@ export type CareerItem = {
   role: string;
   period: string;
   logo: string | null;
-  photos: [string | null, string | null];
+  photos: [string, string] | null;
   summary: string[];
   sections: CareerSection[];
 };
@@ -115,7 +115,7 @@ export const career: CareerItem[] = [
     role: "Jovem Aprendiz de TI",
     period: "mai 2026 — atual",
     logo: "/logos/theled.png",
-    photos: [null, null],
+    photos: ["/fotos/theled-1.webp", "/fotos/theled-2.webp"],
     summary: [ledPlatform, ledPayroll, ledOnboarding, ledPipeline],
     sections: [
       {
@@ -148,7 +148,7 @@ export const career: CareerItem[] = [
     role: "Jovem Aprendiz de Operações",
     period: "fev — mai 2026",
     logo: "/logos/concentrix.png",
-    photos: [null, null],
+    photos: null,
     summary: [concentrixIntegration, concentrixSpreadsheets],
     sections: [
       {

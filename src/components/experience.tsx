@@ -1,23 +1,13 @@
-import type { CSSProperties } from "react";
 import { careerPage, type CareerItem, type CareerSection } from "@/content/site";
 
-const stripes: CSSProperties = {
-  backgroundImage: "repeating-linear-gradient(135deg, var(--chip) 0 10px, transparent 10px 20px)",
-};
-
-function Photo({ src, label }: { src: string | null; label: string }) {
-  if (src) {
-    return <img src={src} alt={label} className="size-full rounded-2xl border border-line object-cover" />;
-  }
+function Photo({ src, label, position }: { src: string; label: string; position: string }) {
   return (
-    <div
-      role="img"
-      aria-label={label}
-      style={stripes}
-      className="flex size-full items-end rounded-2xl border border-line bg-bg-elevated p-3 font-mono text-[11px] text-fg-muted"
-    >
-      [foto de destaque]
-    </div>
+    <img
+      src={src}
+      alt={label}
+      className="size-full rounded-2xl border border-line object-cover"
+      style={{ objectPosition: position }}
+    />
   );
 }
 
@@ -66,13 +56,15 @@ export function Experience({
       </div>
 
       <div className="flex min-w-0 flex-col gap-5">
-        <div
-          className="grid grid-cols-[1.5fr_1fr] gap-3"
-          style={{ height: `clamp(120px, 38vw, ${photoHeight}px)` }}
-        >
-          <Photo src={item.photos[0]} label={`Foto de destaque 1 de ${item.company}`} />
-          <Photo src={item.photos[1]} label={`Foto de destaque 2 de ${item.company}`} />
-        </div>
+        {item.photos && (
+          <div
+            className="grid grid-cols-[1.5fr_1fr] gap-3"
+            style={{ height: `clamp(120px, 38vw, ${photoHeight}px)` }}
+          >
+            <Photo src={item.photos[0]} position="50% 22%" label={`Foto de destaque 1 de ${item.company}`} />
+            <Photo src={item.photos[1]} position="50% 50%" label={`Foto de destaque 2 de ${item.company}`} />
+          </div>
+        )}
 
         <div className="flex max-w-[46rem] flex-col gap-4">
           <span className="eyebrow text-[11px] tracking-[0.18em]">{careerPage.about}</span>

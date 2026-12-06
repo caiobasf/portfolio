@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { profile, socials, nav } from "@/content/site";
-import { ResumeLink } from "@/components/resume-link";
 import { scrollToY } from "@/lib/lenis";
 
 const noop = () => () => {};
@@ -31,7 +30,6 @@ export function Footer() {
             <p className="mt-1.5 text-[15px] text-fg-muted">
               {profile.role} · {profile.location}
             </p>
-            <ResumeLink className="mt-5 [&>svg]:size-[15px]">Currículo (PDF)</ResumeLink>
           </div>
 
           <nav aria-label="Links rápidos" className="flex flex-[0_1_160px] flex-col gap-2.5">
