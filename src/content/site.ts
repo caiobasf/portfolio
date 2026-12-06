@@ -112,7 +112,7 @@ const concentrixSpreadsheets =
 export const career: CareerItem[] = [
   {
     company: "THE LED",
-    role: "Jovem Aprendiz de TI",
+    role: "Jovem Aprendiz TI",
     period: "mai 2026 — atual",
     logo: "/logos/theled.png",
     photos: ["/fotos/theled-1.webp", "/fotos/theled-2.webp"],
@@ -145,7 +145,7 @@ export const career: CareerItem[] = [
   },
   {
     company: "Concentrix",
-    role: "Jovem Aprendiz de Operações",
+    role: "Jovem Aprendiz Operações",
     period: "fev — mai 2026",
     logo: "/logos/concentrix.png",
     photos: null,
@@ -169,7 +169,6 @@ export const careerPage = {
   fullTitle: "Carreira completa",
   fullDescription: "Tudo o que fiz em cada empresa, sem resumo.",
   resume: "Baixar currículo (PDF)",
-  about: "o que fiz",
   seeFull: "Ver carreira completa",
 };
 

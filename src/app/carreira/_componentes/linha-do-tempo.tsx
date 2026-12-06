@@ -4,7 +4,7 @@ import { useRef, type ReactNode } from "react";
 import { gsap, ScrollTrigger, refreshScrollTriggers, useGSAP } from "@/lib/gsap";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
-const LOGO_CENTER_PX = 112 + 48;
+const LOGO_CENTER_PX = 112 + 40;
 
 export function LinhaDoTempo({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
