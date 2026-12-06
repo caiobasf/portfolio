@@ -113,7 +113,7 @@ export const career: CareerItem[] = [
   {
     company: "THE LED",
     role: "Jovem Aprendiz TI",
-    period: "mai 2026 — atual",
+    period: "MAI 2026",
     logo: "/logos/theled.png",
     photos: ["/fotos/theled-1.webp", "/fotos/theled-2.webp"],
     summary: [ledPlatform, ledPayroll, ledOnboarding, ledPipeline],
@@ -146,7 +146,7 @@ export const career: CareerItem[] = [
   {
     company: "Concentrix",
     role: "Jovem Aprendiz Operações",
-    period: "fev — mai 2026",
+    period: "FEV — MAI 2026",
     logo: "/logos/concentrix.png",
     photos: null,
     summary: [concentrixIntegration, concentrixSpreadsheets],
