@@ -14,6 +14,7 @@ const TOTAL_BISCOITOS = 3;
 const MORDIDAS_POR_BISCOITO = 4;
 const TOTAL_MORDIDAS = TOTAL_BISCOITOS * MORDIDAS_POR_BISCOITO;
 const PASSO_MORDIDA_MS = 150;
+const ATRASO_DA_ENTRADA_MS = 400;
 const ease = [0.76, 0, 0.24, 1] as const;
 
 function mordida(graus: number, distancia: number, raio: number) {
@@ -33,6 +34,92 @@ const MORDIDAS = [
   mordida(200, 7, 9),
   [{ cx: 16, cy: 16, r: 18, graus: 90 }],
 ];
+
+type Variante = {
+  ruido: number[];
+  giro: number;
+  chips: [number, number, number, number, number][];
+  pintas: [number, number][];
+};
+
+const VARIANTES: Variante[] = [
+  {
+    ruido: [0.4, -0.5, 0.6, -0.2, 0.5, -0.6, 0.3, -0.4, 0.6, -0.3, 0.2, -0.5, 0.5, -0.2],
+    giro: -8,
+    chips: [
+      [10.5, 11, 2.3, 1.7, 20],
+      [20.5, 9.5, 1.8, 1.4, -30],
+      [21.5, 19.5, 2.4, 1.8, 40],
+      [11.5, 21, 1.9, 1.5, -15],
+      [16, 15.5, 1.5, 1.2, 10],
+    ],
+    pintas: [
+      [15, 7.5],
+      [25, 14],
+      [7.5, 16.5],
+      [17, 25],
+      [13, 12.5],
+      [24, 22],
+    ],
+  },
+  {
+    ruido: [-0.5, 0.5, -0.3, 0.6, -0.6, 0.2, -0.4, 0.5, -0.2, 0.6, -0.5, 0.3, -0.6, 0.4],
+    giro: 7,
+    chips: [
+      [12, 9.5, 2, 1.5, -25],
+      [21, 12, 2.4, 1.8, 35],
+      [9.5, 18.5, 2.2, 1.6, 15],
+      [18.5, 22, 1.8, 1.4, -40],
+      [15.5, 16, 1.4, 1.1, 0],
+      [23, 20, 1.2, 1, 25],
+    ],
+    pintas: [
+      [17, 7],
+      [7.5, 12],
+      [25, 16.5],
+      [13.5, 25],
+      [20, 17],
+    ],
+  },
+  {
+    ruido: [0.2, 0.6, -0.4, 0.3, -0.6, 0.5, -0.2, 0.4, -0.5, 0.6, -0.3, 0.2, 0.5, -0.6],
+    giro: -3,
+    chips: [
+      [11, 13, 2.4, 1.8, 30],
+      [19.5, 8.5, 1.7, 1.3, -20],
+      [20, 17.5, 2, 1.5, -35],
+      [14, 22, 2.2, 1.6, 20],
+      [24, 22.5, 1.1, 0.9, 0],
+      [9, 21, 1.1, 0.9, 40],
+    ],
+    pintas: [
+      [14, 7.5],
+      [24.5, 12.5],
+      [7.5, 18],
+      [19, 24.5],
+      [15.5, 15.5],
+      [11, 9],
+    ],
+  },
+];
+
+function corpoDoBiscoito(ruido: number[]) {
+  const n = ruido.length;
+  const pontos = ruido.map((d, i) => {
+    const angulo = (i / n) * Math.PI * 2;
+    return { x: 16 + Math.cos(angulo) * (13.7 + d), y: 16 + Math.sin(angulo) * (13.7 + d) };
+  });
+  const meio = (a: { x: number; y: number }, b: { x: number; y: number }) =>
+    `${((a.x + b.x) / 2).toFixed(2)} ${((a.y + b.y) / 2).toFixed(2)}`;
+  let d = `M${meio(pontos[n - 1], pontos[0])}`;
+  for (let i = 0; i < n; i++) {
+    const atual = pontos[i];
+    d += `Q${atual.x.toFixed(2)} ${atual.y.toFixed(2)} ${meio(atual, pontos[(i + 1) % n])}`;
+  }
+  return `${d}Z`;
+}
+
+const CORPOS = VARIANTES.map((v) => corpoDoBiscoito(v.ruido));
 
 const GOTAS_DE_MIGALHA = [
   { alcance: 10, desvio: -5 },
@@ -71,14 +158,15 @@ function assinarBoasVindas(aviso: () => void) {
   return () => observador.disconnect();
 }
 
-function Biscoito({ estado }: { estado: number }) {
+function Biscoito({ estado, variante }: { estado: number; variante: number }) {
   const id = useId();
+  const v = VARIANTES[variante];
   const buracos = MORDIDAS.slice(0, estado).flat();
   const ultima = estado > 0 ? MORDIDAS[estado - 1][1] : null;
 
   return (
-    <div key={estado} className={cn("relative size-7", estado > 0 && "biscoito-mordido")}>
-      <svg viewBox="0 0 32 32" className="size-full" aria-hidden>
+    <div key={estado} className={cn("relative size-9", estado > 0 && "biscoito-mordido")}>
+      <svg viewBox="0 0 32 32" className="size-full" style={{ rotate: `${v.giro}deg` }} aria-hidden>
         <defs>
           <mask id={id}>
             <rect width="32" height="32" fill="white" />
@@ -88,12 +176,33 @@ function Biscoito({ estado }: { estado: number }) {
           </mask>
         </defs>
         <g mask={`url(#${id})`}>
-          <circle cx="16" cy="16" r="14" className="fill-fg" />
-          <circle cx="11" cy="11" r="1.9" className="fill-bg" />
-          <circle cx="20.5" cy="10" r="1.6" className="fill-bg" />
-          <circle cx="21" cy="19" r="2" className="fill-bg" />
-          <circle cx="11" cy="21" r="1.7" className="fill-bg" />
-          <circle cx="16" cy="16" r="1.3" className="fill-bg" />
+          <path d={CORPOS[variante]} className="fill-fg" />
+          <circle
+            cx="16"
+            cy="16"
+            r="11.2"
+            fill="none"
+            strokeWidth="0.7"
+            strokeDasharray="1.6 2"
+            strokeLinecap="round"
+            className="stroke-bg opacity-25"
+          />
+          <path
+            d="M6.6 12.6A10.6 10.6 0 0 1 13 6"
+            fill="none"
+            strokeWidth="1.1"
+            strokeLinecap="round"
+            className="stroke-bg opacity-35"
+          />
+          {v.pintas.map(([x, y], i) => (
+            <circle key={i} cx={x} cy={y} r="0.55" className="fill-bg opacity-60" />
+          ))}
+          {v.chips.map(([x, y, rx, ry, giro], i) => (
+            <g key={i} transform={`rotate(${giro} ${x} ${y})`}>
+              <ellipse cx={x} cy={y} rx={rx} ry={ry} className="fill-bg" />
+              <ellipse cx={x - rx * 0.35} cy={y - ry * 0.35} rx={rx * 0.32} ry={ry * 0.28} className="fill-fg opacity-40" />
+            </g>
+          ))}
         </g>
       </svg>
       {ultima &&
@@ -160,9 +269,12 @@ export function BarraDeCookies() {
     const raiz = document.documentElement;
     const medir = () => raiz.style.setProperty("--barra-cookies", `${barra.offsetHeight}px`);
     const observador = new ResizeObserver(medir);
-    observador.observe(barra);
-    medir();
+    const espera = setTimeout(() => {
+      observador.observe(barra);
+      medir();
+    }, ATRASO_DA_ENTRADA_MS);
     return () => {
+      clearTimeout(espera);
       observador.disconnect();
       raiz.style.removeProperty("--barra-cookies");
     };
@@ -200,7 +312,7 @@ export function BarraDeCookies() {
       tampa?.toggleAttribute("data-aberta", true);
       const alvo = ranhura.getBoundingClientRect();
       const alvoX = alvo.left + alvo.width / 2;
-      const alvoY = alvo.top + 15;
+      const alvoY = alvo.top + 19;
 
       await Promise.all(
         biscoitosRef.current.map(async (el, i) => {
@@ -212,7 +324,7 @@ export function BarraDeCookies() {
             el,
             {
               x: [0, dx],
-              y: [0, -38, dy],
+              y: [0, -44, dy],
               rotate: [0, 300 + i * 60],
               scale: [1, 0.55],
               opacity: [1, 1, 0],
@@ -267,11 +379,11 @@ export function BarraDeCookies() {
           initial={{ y: "100%" }}
           animate={{ y: 0 }}
           exit={{ y: "100%" }}
-          transition={{ duration: 0.55, ease, delay: fase === "pergunta" ? 0.4 : 0 }}
+          transition={{ duration: 0.55, ease, delay: fase === "pergunta" ? ATRASO_DA_ENTRADA_MS / 1000 : 0 }}
           className="fixed inset-x-0 bottom-0 z-[46] border-t border-line bg-glass"
         >
           <div className="mx-auto flex w-full max-w-[1064px] flex-col gap-4 px-5 py-4 sm:flex-row sm:items-center sm:gap-6">
-            <div aria-hidden className="flex h-8 shrink-0 items-center">
+            <div aria-hidden className="flex h-10 shrink-0 items-center">
               <div className="flex gap-1.5">
                 {Array.from({ length: TOTAL_BISCOITOS }, (_, i) => (
                   <div
@@ -281,6 +393,7 @@ export function BarraDeCookies() {
                     }}
                   >
                     <Biscoito
+                      variante={i}
                       estado={fase === "aceitando" ? Math.min(Math.max(mordidas - i * MORDIDAS_POR_BISCOITO, 0), MORDIDAS_POR_BISCOITO) : 0}
                     />
                   </div>
@@ -289,7 +402,7 @@ export function BarraDeCookies() {
               <div
                 ref={ranhuraRef}
                 className={cn(
-                  "ml-10 h-8 w-7 transition-[opacity,translate] duration-300 ease-out",
+                  "ml-10 h-10 w-8 transition-[opacity,translate] duration-300 ease-out",
                   fase === "recusando" ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0",
                 )}
               >

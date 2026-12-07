@@ -65,7 +65,7 @@ export function DocaSocial() {
   return (
     <div
       data-dock
-      className="pointer-events-none fixed inset-x-0 bottom-4 z-40 flex translate-y-[calc(var(--barra-cookies,0px)*-1)] justify-center transition-[translate] duration-500 ease-out sm:bottom-6"
+      className="pointer-events-none fixed inset-x-0 bottom-4 z-40 flex justify-center sm:bottom-6"
     >
       <motion.nav
         aria-label="Redes sociais"
