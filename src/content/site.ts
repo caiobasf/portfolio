@@ -66,6 +66,15 @@ export const contact = {
   },
 };
 
+export const cookies = {
+  rotulo: "Aviso de cookies",
+  pergunta: "Posso usar cookies para lembrar suas preferências e melhorar a sua experiência?",
+  aceitar: "Aceitar",
+  recusar: "Recusar",
+  aceitos: "Cookies aceitos. Obrigado!",
+  recusados: "Cookies descartados. Tudo bem!",
+};
+
 export const greetings = [
   "Olá",
   "Hello",

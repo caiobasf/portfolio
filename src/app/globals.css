@@ -282,6 +282,42 @@ html.lenis body {
   }
 }
 
+@keyframes mordida {
+  0% {
+    transform: scale(1) rotate(0);
+  }
+  40% {
+    transform: scale(0.84) rotate(-9deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+.biscoito-mordido {
+  animation: mordida 0.17s ease-out;
+}
+@keyframes migalha {
+  from {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--mx), var(--my));
+  }
+}
+.migalha {
+  animation: migalha 0.55s cubic-bezier(0.2, 0.7, 0.4, 1) forwards;
+}
+.lixeira-tampa {
+  transform-box: view-box;
+  transform-origin: 3px 8px;
+  transition: transform 0.25s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.lixeira-tampa[data-aberta] {
+  transform: rotate(-34deg);
+}
+
 html[data-welcomed] [data-welcome] {
   display: none;
 }
