@@ -446,7 +446,11 @@ export const projects: Project[] = [
       "Realizei testes presenciais com mais de 100 usuários e coletei 10 feedbacks online.",
       "Recebi o feedback de um usuário que, pela primeira vez, conseguiu soletrar o próprio nome para a mãe, que tem deficiência auditiva.",
     ],
-    images: [],
+    images: [
+      "/projetos/libralizei-1.webp",
+      "/projetos/libralizei-2.webp",
+      "/projetos/libralizei-3.webp",
+    ],
     href: null,
     status: "Em produção",
   },
