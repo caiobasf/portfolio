@@ -112,7 +112,7 @@ function ProjectCard({
           </div>
         </div>
 
-        <div data-text style={f.text} className="flex min-h-0 min-w-0 flex-col justify-center gap-7 p-5 md:p-9">
+        <div data-text style={f.text} className="flex min-h-0 min-w-0 flex-col p-5 md:p-9">
           <div>
             <h3 className="font-display text-[26px] leading-[1.08] font-bold tracking-[-0.025em] [font-stretch:108%] md:text-[32px]">
               {project.name}
@@ -129,10 +129,10 @@ function ProjectCard({
             ) : (
               <p className="mt-2 font-mono text-xs tracking-[0.04em] text-fg-muted">{project.href}</p>
             )}
-            <p className="mt-3.5 text-[15px] leading-6 text-fg-muted md:text-base md:leading-[25px]">
-              {project.summary}
-            </p>
           </div>
+          <p className="my-auto py-6 text-[15px] leading-6 text-fg-muted md:text-base md:leading-[25px]">
+            {project.summary}
+          </p>
           <div className="self-start">
             <BotaoSublinhado
               href={link}
