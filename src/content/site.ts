@@ -280,7 +280,7 @@ export type CareerItem = {
 };
 
 const ledPlatform =
-  "Arquitetei e desenvolvi uma plataforma web (Next.js, TypeScript, PostgreSQL) com controle de acesso para RH, Contas, TI e Técnicos de Campo, automatizando a gestão de colaboradores, pagamentos, ativos, licenças e processos de desenvolvimento.";
+  "Arquitetei e desenvolvi uma plataforma web escalável (Next.js, TypeScript, PostgreSQL) para diversos setores internos, incluindo Financeiro, Departamento Pessoal, RH e Comercial.";
 const ledOnboarding =
   "Automatizei a admissão e o desligamento de colaboradores com webhooks da Sólides e Microsoft Graph, criando ou bloqueando e-mails e atribuindo ou removendo licenças.";
 const ledPayroll =
@@ -305,7 +305,7 @@ export const career: CareerItem[] = [
         title: "Desenvolvimento",
         items: [
           ledPlatform,
-          "Desenvolvi a gestão de licenças (Adobe, AutoCAD, Vivo) e de ativos, integrada a Microsoft Graph, Deskmanager, RD Station e DocuSign, com atualização em tempo real e termo de responsabilidade por equipamento.",
+          "Desenvolvi a gestão de licenças (Adobe, AutoCAD, Vivo) e de ativos, integrada a Microsoft Graph, Deskmanager, RD Station e DocuSign, com atualização em tempo real e termo de responsabilidade por equipamento. Identifiquei mais de 100 licenças ociosas, economizando cerca de R$ 5.000 por mês.",
           ledOnboarding,
           ledPayroll,
           "Desenvolvi uma PWA de registro de ponto com validação por geolocalização do local onde o colaborador está alocado.",
@@ -329,7 +329,7 @@ export const career: CareerItem[] = [
   {
     company: "Concentrix",
     role: "Jovem Aprendiz Operações",
-    period: "FEV — MAI 2026",
+    period: "NOV 2025 — MAI 2026",
     logo: "/logos/concentrix.png",
     photos: null,
     summary: [concentrixIntegration, concentrixSpreadsheets],
