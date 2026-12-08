@@ -381,7 +381,7 @@ export const studies = {
   },
   roadmapsTitle: "Roadmaps",
   roadmaps: [
-    { name: "[NOME DO ROADMAP]", status: "[STATUS]", note: "[Onde estou e o que vem a seguir.]" },
+    { name: "Backend", status: "[STATUS]", note: "[Onde estou e o que vem a seguir.]" },
     { name: "[NOME DO ROADMAP]", status: "[STATUS]", note: "[Onde estou e o que vem a seguir.]" },
   ] satisfies Roadmap[],
 };
