@@ -12,7 +12,7 @@ function table(a: number, t: readonly [number, number, number]) {
 }
 
 export type Frame = {
-  card: { transform: string; opacity: string; zIndex: string; visibility: string };
+  card: { transform: string; opacity: string; zIndex: string; visibility: "visible" | "hidden" };
   veil: { opacity: string };
   image: { transform: string };
   details: { transform: string };
