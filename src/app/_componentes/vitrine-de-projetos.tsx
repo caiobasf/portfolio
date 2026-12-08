@@ -78,7 +78,7 @@ function ProjectCard({
   onSelect: (i: number) => void;
 }) {
   const f = frame(wrapOffset(index, N));
-  const link = project.href.startsWith("[") ? undefined : project.href;
+  const link = project.href ?? undefined;
   const angle = ANGLES[index % ANGLES.length];
 
   return (
@@ -127,22 +127,21 @@ function ProjectCard({
                 {link.replace(/^https?:\/\//, "")}
               </a>
             ) : (
-              <p className="mt-2 font-mono text-xs tracking-[0.04em] text-fg-muted">{project.href}</p>
+              project.status && (
+                <p className="mt-2 font-mono text-xs tracking-[0.04em] text-fg-muted">{project.status}</p>
+              )
             )}
           </div>
           <p className="text-[15px] leading-6 text-fg-muted md:text-base md:leading-[25px]">
             {project.summary}
           </p>
-          <div className="mt-9 self-start lg:mt-14">
-            <BotaoSublinhado
-              href={link}
-              target={link ? "_blank" : undefined}
-              rel={link ? "noreferrer" : undefined}
-              aria-disabled={link ? undefined : true}
-            >
-              Ver projeto completo
-            </BotaoSublinhado>
-          </div>
+          {link && (
+            <div className="mt-9 self-start lg:mt-14">
+              <BotaoSublinhado href={link} target="_blank" rel="noreferrer">
+                Ver projeto completo
+              </BotaoSublinhado>
+            </div>
+          )}
         </div>
       </div>
 

@@ -385,7 +385,8 @@ export type Project = {
   name: string;
   summary: string;
   images: string[];
-  href: string;
+  href: string | null;
+  status: string | null;
 };
 
 export const projects: Project[] = [
@@ -399,6 +400,7 @@ export const projects: Project[] = [
       "/projetos/theled-ai-detalhe-2.webp",
     ],
     href: "https://theled.ai/",
+    status: null,
   },
   {
     name: "MarshallsClub",
@@ -409,14 +411,16 @@ export const projects: Project[] = [
       "/projetos/marshallsclub-2.webp",
       "/projetos/marshallsclub-3.webp",
     ],
-    href: "[LINK DO PROJETO]",
+    href: null,
+    status: "Em produção",
   },
   {
     name: "Libralizei",
     summary:
       "Plataforma web full stack feita em equipe de 4 pessoas, com autenticação e banco PostgreSQL com SQL sem ORM. Integra o MediaPipe a um pipeline em tempo real pela câmera, com 75% de precisão no reconhecimento de sinais, e foi testada com mais de 100 usuários.",
     images: [],
-    href: "[LINK DO PROJETO]",
+    href: null,
+    status: "Em produção",
   },
   {
     name: "Oracle Discovery Data",
@@ -428,6 +432,7 @@ export const projects: Project[] = [
       "/projetos/oracle-discovery-data-3.webp",
     ],
     href: "https://www.oraclefoundation.org/",
+    status: null,
   },
 ];
 
