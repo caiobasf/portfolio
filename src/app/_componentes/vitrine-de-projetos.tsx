@@ -123,7 +123,7 @@ function ProjectCard({
                 href={link}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-2 block font-mono text-xs tracking-[0.04em] break-all text-fg-muted hover:text-fg"
+                className="mt-2 block font-mono text-xs tracking-[0.04em] break-all text-fg-muted underline underline-offset-4 hover:text-fg"
               >
                 {link.replace(/^https?:\/\//, "")}
               </a>
