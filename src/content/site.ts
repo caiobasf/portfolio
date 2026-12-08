@@ -89,7 +89,6 @@ export type SecaoPrivacidade = {
 };
 
 export const privacidade = {
-  eyebrow: "privacidade · lgpd",
   title: "Privacidade e cookies",
   description:
     "Como este site trata os seus dados, o que diz a LGPD e por que eu só coleto o que você digita no formulário de contato.",
