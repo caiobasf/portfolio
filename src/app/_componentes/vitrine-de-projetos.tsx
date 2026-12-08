@@ -113,7 +113,7 @@ function ProjectCard({
         </div>
 
         <div data-text style={f.text} className="flex min-h-0 min-w-0 flex-col justify-center p-5 md:p-9">
-          <div className="mb-9">
+          <div className="mb-9 lg:mb-14">
             <h3 className="font-display text-[26px] leading-[1.08] font-bold tracking-[-0.025em] [font-stretch:108%] md:text-[32px]">
               {project.name}
             </h3>
@@ -133,7 +133,7 @@ function ProjectCard({
           <p className="text-[15px] leading-6 text-fg-muted md:text-base md:leading-[25px]">
             {project.summary}
           </p>
-          <div className="mt-9 self-start">
+          <div className="mt-9 self-start lg:mt-14">
             <BotaoSublinhado
               href={link}
               target={link ? "_blank" : undefined}
