@@ -7,11 +7,7 @@ export function SecaoPrivacidade({ secao }: { secao: DadosDaSecao }) {
   const idDoTitulo = `titulo-privacidade-${secao.id}`;
 
   return (
-    <section
-      id={`privacidade-${secao.id}`}
-      aria-labelledby={idDoTitulo}
-      className="scroll-mt-28 break-inside-avoid border-t border-line py-10"
-    >
+    <section aria-labelledby={idDoTitulo} className="break-inside-avoid border-t border-line py-10">
       <h2
         id={idDoTitulo}
         className="font-display text-[26px] leading-tight font-semibold tracking-[-0.02em] [font-stretch:110%] 2xl:text-[30px]"
