@@ -90,7 +90,7 @@ function ProjectCard({
       aria-label={`Projeto ${index + 1} de ${N}`}
       aria-hidden={!f.active}
       style={f.card}
-      className="relative [grid-area:1/1] h-full w-[84vw] overflow-hidden rounded-3xl border border-line bg-bg-elevated will-change-transform lg:w-[min(1000px,62vw)]"
+      className="relative [grid-area:1/1] h-full w-[84vw] overflow-hidden rounded-3xl border border-line bg-bg-elevated will-change-transform lg:w-[min(1280px,78vw)]"
     >
       {project.images[0] && (
         <div data-backdrop style={f.backdrop} aria-hidden className="absolute inset-0 z-0">
@@ -101,7 +101,7 @@ function ProjectCard({
         data-content
         style={f.content}
         inert={!f.active}
-        className="relative z-10 grid h-full grid-rows-[40%_1fr] lg:grid-cols-[minmax(0,1fr)_minmax(340px,380px)] lg:grid-rows-1"
+        className="relative z-10 grid h-full grid-rows-[40%_1fr] lg:grid-cols-[minmax(0,1fr)_minmax(280px,320px)] lg:grid-rows-1"
       >
         <div className="relative overflow-hidden border-b border-line lg:border-r lg:border-b-0">
           <div className="absolute inset-0">
@@ -120,7 +120,7 @@ function ProjectCard({
           </div>
         </div>
 
-        <div data-text style={f.text} className="flex min-h-0 min-w-0 flex-col justify-center p-5 md:p-9">
+        <div data-text style={f.text} className="flex min-h-0 min-w-0 flex-col justify-center p-5 md:p-9 lg:p-7">
           <div className="mb-9 lg:mb-14">
             <h3 className="font-display text-[26px] leading-[1.08] font-bold tracking-[-0.025em] [font-stretch:108%] md:text-[32px]">
               {project.name}
@@ -288,7 +288,7 @@ export function VitrineDeProjetos() {
           </h2>
         </header>
 
-        <div className="relative mt-[min(40px,4dvh)] grid h-[min(620px,calc(100dvh-210px))] min-h-[420px] place-items-center [perspective:1600px]">
+        <div className="relative mt-[min(40px,4dvh)] grid h-[min(680px,calc(100dvh-210px))] min-h-[420px] place-items-center [perspective:1600px]">
           {projects.map((p, i) => (
             <ProjectCard key={i} project={p} index={i} ativo={i === current} onSelect={goTo} />
           ))}
