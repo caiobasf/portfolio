@@ -58,6 +58,9 @@ export function Rodape() {
 
           <div className="flex flex-[0_1_180px] flex-col gap-2.5">
             <p className={heading}>extras</p>
+            <Link href="/privacidade" className={link}>
+              Privacidade e cookies
+            </Link>
             <button type="button" onClick={() => scrollToY(0)} className={`${link} cursor-pointer text-left`}>
               Voltar ao topo ↑
             </button>

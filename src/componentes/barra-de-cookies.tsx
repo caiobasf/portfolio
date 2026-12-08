@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { AnimatePresence, animate, motion } from "motion/react";
 import { cookies } from "@/content/site";
@@ -10,6 +11,7 @@ type Fase = "pergunta" | "aceitando" | "recusando" | "fim";
 
 const CHAVE = "cookies";
 const EVENTO = "cookies-escolha";
+const EVENTO_REDEFINIR = "cookies-redefinir";
 const TOTAL_BISCOITOS = 3;
 const MORDIDAS_POR_BISCOITO = 4;
 const TOTAL_MORDIDAS = TOTAL_BISCOITOS * MORDIDAS_POR_BISCOITO;
@@ -140,6 +142,14 @@ function salvarEscolha(escolha: Escolha) {
   try {
     localStorage.setItem(CHAVE, escolha);
   } catch {}
+  window.dispatchEvent(new Event(EVENTO));
+}
+
+export function redefinirEscolhaDeCookies() {
+  try {
+    localStorage.removeItem(CHAVE);
+  } catch {}
+  window.dispatchEvent(new Event(EVENTO_REDEFINIR));
   window.dispatchEvent(new Event(EVENTO));
 }
 
@@ -307,6 +317,15 @@ export function BarraDeCookies() {
   }, [visivel]);
 
   useEffect(() => {
+    const reiniciar = () => {
+      setFase("pergunta");
+      setMordidas(0);
+    };
+    window.addEventListener(EVENTO_REDEFINIR, reiniciar);
+    return () => window.removeEventListener(EVENTO_REDEFINIR, reiniciar);
+  }, []);
+
+  useEffect(() => {
     if (fase !== "aceitando") return;
     let passo = 0;
     const intervalo = setInterval(() => {
@@ -442,7 +461,19 @@ export function BarraDeCookies() {
               {texto}
             </p>
 
-            <div className="flex gap-2.5">
+            <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:gap-5">
+              <Link
+                href="/privacidade"
+                tabIndex={ocupado ? -1 : undefined}
+                aria-hidden={ocupado || undefined}
+                className={cn(
+                  "rounded text-center text-sm font-medium underline decoration-fg-muted underline-offset-4 transition-[opacity,color] duration-300 hover:decoration-fg",
+                  ocupado && "pointer-events-none opacity-0",
+                )}
+              >
+                {cookies.definicoes}
+              </Link>
+              <div className="flex gap-2.5">
               {(["recusados", "aceitos"] as const).map((qual) => {
                 const escolhido = ocupado && (qual === "aceitos") === (fase === "aceitando");
                 const rotulo = qual === "aceitos" ? cookies.aceitar : cookies.recusar;
@@ -472,6 +503,7 @@ export function BarraDeCookies() {
                   </button>
                 );
               })}
+              </div>
             </div>
           </div>
         </motion.section>
