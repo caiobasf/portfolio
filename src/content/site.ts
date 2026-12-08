@@ -408,7 +408,7 @@ export const projects: Project[] = [
       { slug: "microsoftgraph", name: "Microsoft Graph" },
       { slug: "deepseek", name: "API DeepSeek" },
     ],
-    href: "[LINK DO PROJETO]",
+    href: "https://theled.ai/",
   },
   {
     name: "MarshallsClub",
