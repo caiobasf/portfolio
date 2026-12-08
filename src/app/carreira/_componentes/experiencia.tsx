@@ -21,9 +21,9 @@ export function Experiencia({ item, variante }: { item: CareerItem; variante: Va
   return (
     <article className="grid grid-cols-1 gap-5 border-t border-line py-8 md:grid-cols-[var(--timeline-left)_minmax(0,1fr)] md:items-start md:gap-x-[var(--timeline-gap)]">
       <div className="md:self-stretch">
-        <div className="flex flex-col items-start gap-3 md:sticky md:top-28">
+        <div data-timeline-marker className="flex flex-col items-start gap-3 md:sticky md:top-28">
           {item.logo ? (
-            <div data-timeline-logo className="size-20 shrink-0">
+            <div className="size-20 shrink-0">
               <img
                 src={item.logo}
                 alt={`Logo de ${item.company}`}
@@ -34,7 +34,6 @@ export function Experiencia({ item, variante }: { item: CareerItem; variante: Va
             <div
               role="img"
               aria-label={`Logo de ${item.company}`}
-              data-timeline-logo
               className="grid size-20 shrink-0 place-items-center rounded-[18px] border border-line bg-bg-elevated font-mono text-[11px] text-fg-muted"
             >
               [logo]
