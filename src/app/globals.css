@@ -353,19 +353,31 @@ html.lenis body {
 .lixeira-entra {
   animation: lixeira-entra 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) 0.15s backwards;
 }
-@keyframes confirmar {
-  0% {
-    transform: scale(1);
+@keyframes entra-esquerda {
+  from {
+    opacity: 0;
+    transform: translateX(-72px);
   }
-  40% {
-    transform: scale(1.1);
-  }
-  100% {
-    transform: scale(1);
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
-.botao-confirmado {
-  animation: confirmar 0.4s ease-out;
+.entra-esquerda {
+  animation: entra-esquerda 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s backwards;
+}
+@keyframes entra-centro {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.entra-centro {
+  animation: entra-centro 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.3s backwards;
 }
 @keyframes traco-entra {
   from {

@@ -15,11 +15,11 @@ const EVENTO_REDEFINIR = "cookies-redefinir";
 const TOTAL_BISCOITOS = 3;
 const MORDIDAS_POR_BISCOITO = 4;
 const ATRASO_DA_ENTRADA_MS = 400;
-const INICIO_MS = 350;
+const INICIO_MS = 650;
 const PASSO_MORDIDA_MS = 180;
 const DURACAO_MORDIDA_MS = 300;
 const FIM_DA_MASTIGACAO_MS =
-  INICIO_MS + (TOTAL_BISCOITOS * MORDIDAS_POR_BISCOITO - 1) * PASSO_MORDIDA_MS + DURACAO_MORDIDA_MS + 550;
+  INICIO_MS + (TOTAL_BISCOITOS * MORDIDAS_POR_BISCOITO - 1) * PASSO_MORDIDA_MS + DURACAO_MORDIDA_MS + 450;
 const ease = [0.76, 0, 0.24, 1] as const;
 
 type Ponto = { x: number; y: number };
@@ -329,6 +329,9 @@ export function BarraDeCookies() {
   const ranhuraRef = useRef<HTMLDivElement>(null);
   const lixoRef = useRef<HTMLDivElement>(null);
   const tampaRef = useRef<SVGGElement>(null);
+  const caixaRef = useRef<HTMLDivElement>(null);
+  const botaoEscolhidoRef = useRef<HTMLButtonElement>(null);
+  const espacoRef = useRef<HTMLDivElement>(null);
 
   const visivel = boasVindasFeita && salvo !== "carregando" && fase !== "fim" && (salvo === null || fase !== "pergunta");
 
@@ -355,6 +358,26 @@ export function BarraDeCookies() {
     window.addEventListener(EVENTO_REDEFINIR, reiniciar);
     return () => window.removeEventListener(EVENTO_REDEFINIR, reiniciar);
   }, []);
+
+  useEffect(() => {
+    if (fase !== "aceitando" && fase !== "recusando") return;
+    const botao = botaoEscolhidoRef.current;
+    const caixa = caixaRef.current;
+    if (!botao || !caixa) return;
+    const espaco = espacoRef.current;
+    const origem = botao.getBoundingClientRect();
+    const destino = espaco && espaco.offsetParent !== null ? espaco.getBoundingClientRect() : caixa.getBoundingClientRect();
+    const dx = destino.left + destino.width / 2 - (origem.left + origem.width / 2);
+    const voo = animate(
+      botao,
+      { x: [0, dx], scale: [1, 1.1, 1] },
+      {
+        x: { duration: 0.85, delay: 0.2, ease: [0.65, 0, 0.35, 1] },
+        scale: { duration: 0.45, delay: 0.05, ease: "easeOut", times: [0, 0.4, 1] },
+      },
+    );
+    return () => voo.stop();
+  }, [fase]);
 
   useEffect(() => {
     if (fase !== "aceitando") return;
@@ -477,8 +500,11 @@ export function BarraDeCookies() {
           transition={{ duration: 0.55, ease, delay: fase === "pergunta" ? ATRASO_DA_ENTRADA_MS / 1000 : 0 }}
           className="fixed inset-x-0 bottom-0 z-[46] border-t border-line bg-glass"
         >
-          <div className="mx-auto flex w-full max-w-[1064px] flex-col gap-4 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
-            <div className="grid min-w-0 flex-1 items-center [&>*]:col-start-1 [&>*]:row-start-1">
+          <div
+            ref={caixaRef}
+            className="relative mx-auto flex w-full max-w-[1064px] flex-col gap-4 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-8"
+          >
+            <div className="flex min-w-0 flex-1 items-center">
               <div
                 aria-hidden={ocupado || undefined}
                 className={cn(
@@ -498,57 +524,65 @@ export function BarraDeCookies() {
                   {cookies.definicoes}
                 </Link>
               </div>
-
-              <div
-                className={cn(
-                  "flex min-h-12 min-w-0 items-center gap-5 transition-[opacity,transform] duration-300 ease-out",
-                  ocupado ? "translate-y-0 opacity-100 delay-150" : "pointer-events-none translate-y-2 opacity-0",
-                )}
-              >
-                <div aria-hidden className="flex shrink-0 gap-2">
-                  {Array.from({ length: TOTAL_BISCOITOS }, (_, i) => (
-                    <div
-                      key={i}
-                      ref={(el) => {
-                        biscoitosRef.current[i] = el;
-                      }}
-                    >
-                      <Biscoito indice={i} comendo={fase === "aceitando"} />
-                    </div>
-                  ))}
-                </div>
-                {fase === "recusando" && (
-                  <div ref={ranhuraRef} aria-hidden className="lixeira-entra h-12 w-11 shrink-0">
-                    <div ref={lixoRef} className="size-full">
-                      <Lixeira tampaRef={tampaRef} />
-                    </div>
-                  </div>
-                )}
-                <p aria-live="polite" className="min-w-0 flex-1 text-[15px] leading-snug font-medium">
-                  {legenda}
-                </p>
-              </div>
             </div>
 
-            <div className="flex shrink-0 gap-2.5">
+            <p aria-live="polite" className="sr-only">
+              {legenda}
+            </p>
+
+            {ocupado && (
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-x-5 top-4 bottom-[72px] flex flex-col items-center justify-center gap-3 sm:bottom-4 sm:flex-row sm:gap-6"
+              >
+                <div className="entra-esquerda flex items-center gap-5">
+                  <div className="flex shrink-0 gap-2">
+                    {Array.from({ length: TOTAL_BISCOITOS }, (_, i) => (
+                      <div
+                        key={i}
+                        ref={(el) => {
+                          biscoitosRef.current[i] = el;
+                        }}
+                      >
+                        <Biscoito indice={i} comendo={fase === "aceitando"} />
+                      </div>
+                    ))}
+                  </div>
+                  {fase === "recusando" && (
+                    <div ref={ranhuraRef} className="lixeira-entra h-12 w-11 shrink-0">
+                      <div ref={lixoRef} className="size-full">
+                        <Lixeira tampaRef={tampaRef} />
+                      </div>
+                    </div>
+                  )}
+                </div>
+                <p className="entra-centro text-center text-[15px] leading-snug font-medium sm:whitespace-nowrap">
+                  {legenda}
+                </p>
+                <div ref={espacoRef} className="hidden h-10 w-24 shrink-0 sm:block" />
+              </div>
+            )}
+
+            <div className="relative z-10 flex shrink-0 gap-2.5">
               {(["recusados", "aceitos"] as const).map((qual) => {
                 const escolhido = ocupado && (qual === "aceitos") === (fase === "aceitando");
                 const rotulo = qual === "aceitos" ? cookies.aceitar : cookies.recusar;
                 return (
                   <button
                     key={qual}
+                    ref={escolhido ? botaoEscolhidoRef : undefined}
                     type="button"
                     disabled={ocupado}
                     aria-label={escolhido ? rotulo : undefined}
                     onClick={() => escolher(qual)}
                     className={cn(
-                      "relative h-10 flex-1 cursor-pointer rounded-full px-5 text-sm font-medium transition-[opacity,scale,background-color] duration-300 sm:flex-none",
+                      "relative h-10 min-w-24 flex-1 cursor-pointer rounded-full px-5 text-sm font-medium transition-[opacity,scale,background-color] duration-300 sm:flex-none",
                       qual === "aceitos"
                         ? "bg-fg text-on-fg hover:opacity-80"
                         : "border border-line text-fg hover:bg-chip",
                       ocupado && "pointer-events-none",
                       ocupado && !escolhido && "scale-90 opacity-0",
-                      escolhido && "botao-confirmado opacity-100",
+                      escolhido && "opacity-100",
                     )}
                   >
                     <span className={cn("transition-opacity duration-150", escolhido && "opacity-0")}>{rotulo}</span>
