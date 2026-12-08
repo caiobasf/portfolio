@@ -7,9 +7,6 @@ import { cn } from "@/lib/cn";
 const INTERVALO_MS = 4500;
 const ZOOM_IN = 1.2;
 const DURACAO_ZOOM_IN = 1.3;
-const MARGEM_AFASTADO = 0.86;
-
-type Modo = "repouso" | "afastado" | "aproximado";
 
 type Movedor = {
   foto: HTMLImageElement;
@@ -20,7 +17,6 @@ type Movedor = {
 export function GaleriaDoProjeto({ imagens, nome, ativa }: { imagens: string[]; nome: string; ativa: boolean }) {
   const [atual, setAtual] = useState(0);
   const [parada, setParada] = useState(false);
-  const [aproximada, setAproximada] = useState(false);
   const raiz = useRef<HTMLDivElement>(null);
   const fotos = useRef<(HTMLImageElement | null)[]>([]);
   const atualRef = useRef(0);
@@ -41,7 +37,6 @@ export function GaleriaDoProjeto({ imagens, nome, ativa }: { imagens: string[]; 
       if (!el || !contextSafe) return;
 
       const naturais: ({ largura: number; altura: number } | null)[] = [];
-      let modo: Modo = "repouso";
       let movedor: Movedor | null = null;
       let ultimo = { x: 0, y: 0 };
 
@@ -81,12 +76,6 @@ export function GaleriaDoProjeto({ imagens, nome, ativa }: { imagens: string[]; 
       const observador = new ResizeObserver(ajustar);
       observador.observe(el);
 
-      const mostrarInteira = (foto: HTMLImageElement) => {
-        const escala =
-          Math.min(el.clientWidth / foto.offsetWidth, el.clientHeight / foto.offsetHeight) * MARGEM_AFASTADO;
-        gsap.to(foto, { scale: escala, duration: 0.7, ease: "power3.out", overwrite: "auto" });
-      };
-
       const posicionar = (clientX: number, clientY: number) => {
         if (!movedor) return;
         const caixa = el.getBoundingClientRect();
@@ -104,37 +93,21 @@ export function GaleriaDoProjeto({ imagens, nome, ativa }: { imagens: string[]; 
         const foto = fotos.current[i];
         if (!foto || !naturais[i]) return;
         setParada(true);
-        modo = "afastado";
         const config = { duration: 0.7, ease: "power3.out" };
         movedor = { foto, x: gsap.quickTo(foto, "x", config), y: gsap.quickTo(foto, "y", config) };
-        mostrarInteira(foto);
+        ultimo = { x: e.clientX, y: e.clientY };
+        gsap.to(foto, {
+          scale: ZOOM_IN,
+          duration: DURACAO_ZOOM_IN,
+          ease: "power2.out",
+          overwrite: "auto",
+          onUpdate: () => posicionar(ultimo.x, ultimo.y),
+        });
       });
 
       const mover = (e: PointerEvent) => {
-        if (modo === "aproximado") posicionar(e.clientX, e.clientY);
+        posicionar(e.clientX, e.clientY);
       };
-
-      const clicar = contextSafe((e: MouseEvent) => {
-        if (!movedor || modo === "repouso") return;
-        if (modo === "afastado") {
-          modo = "aproximado";
-          setAproximada(true);
-          ultimo = { x: e.clientX, y: e.clientY };
-          gsap.to(movedor.foto, {
-            scale: ZOOM_IN,
-            duration: DURACAO_ZOOM_IN,
-            ease: "power2.inOut",
-            overwrite: "auto",
-            onUpdate: () => posicionar(ultimo.x, ultimo.y),
-          });
-          return;
-        }
-        modo = "afastado";
-        setAproximada(false);
-        movedor.x(0);
-        movedor.y(0);
-        mostrarInteira(movedor.foto);
-      });
 
       const sair = contextSafe(() => {
         if (!movedor) return;
@@ -142,8 +115,6 @@ export function GaleriaDoProjeto({ imagens, nome, ativa }: { imagens: string[]; 
         movedor.x(0);
         movedor.y(0);
         movedor = null;
-        modo = "repouso";
-        setAproximada(false);
         gsap.to(foto, { scale: 1, duration: 0.6, ease: "power3.out", overwrite: "auto" });
         setParada(false);
       });
@@ -151,13 +122,11 @@ export function GaleriaDoProjeto({ imagens, nome, ativa }: { imagens: string[]; 
       el.addEventListener("pointerenter", entrar);
       el.addEventListener("pointermove", mover);
       el.addEventListener("pointerleave", sair);
-      el.addEventListener("click", clicar);
 
       return () => {
         el.removeEventListener("pointerenter", entrar);
         el.removeEventListener("pointermove", mover);
         el.removeEventListener("pointerleave", sair);
-        el.removeEventListener("click", clicar);
         observador.disconnect();
         removedores.forEach((remover) => remover?.());
       };
@@ -166,7 +135,7 @@ export function GaleriaDoProjeto({ imagens, nome, ativa }: { imagens: string[]; 
   );
 
   return (
-    <div ref={raiz} className={cn("absolute inset-0", parada && (aproximada ? "cursor-zoom-out" : "cursor-zoom-in"))}>
+    <div ref={raiz} className="absolute inset-0">
       {imagens.map((src, i) => (
         <img
           key={src}
