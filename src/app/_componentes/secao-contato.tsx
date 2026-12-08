@@ -133,10 +133,9 @@ export function SecaoContato() {
       className="mx-auto w-full max-w-[1064px] px-5 pt-[140px] pb-[120px]"
     >
       <div data-lock>
-        <p className="eyebrow text-xs">{contact.eyebrow}</p>
         <h2
           id="contato-titulo"
-          className="mt-4 font-display text-[clamp(32px,4.4vw,58px)] leading-[1.04] tracking-[-0.03em] [font-stretch:112%]"
+          className="font-display text-[clamp(32px,4.4vw,58px)] leading-[1.04] tracking-[-0.03em] [font-stretch:112%]"
         >
           <span className="block font-light">{contact.titleLight}</span>
           <span className="block font-extrabold">{contact.titleStrong}</span>

@@ -280,10 +280,14 @@ export function VitrineDeProjetos() {
       }}
       className="relative h-dvh min-h-[680px] overflow-hidden outline-offset-[-6px]"
     >
-      <div ref={stage} className="flex h-full flex-col justify-center overflow-hidden pt-16 will-change-transform">
-        <h2 className="sr-only">Projetos</h2>
+      <div ref={stage} className="h-full overflow-hidden will-change-transform">
+        <header className="px-5 pt-[min(88px,10dvh)] text-center">
+          <h2 className="font-display text-[clamp(28px,3vw,38px)] leading-none tracking-[-0.03em] [font-stretch:125%]">
+            <span className="font-light">O que eu</span> <span className="font-extrabold">construí</span>
+          </h2>
+        </header>
 
-        <div className="relative grid h-[min(820px,calc(100dvh-140px))] min-h-[420px] place-items-center [perspective:1600px]">
+        <div className="relative mt-[min(28px,3dvh)] grid h-[min(780px,calc(100dvh-190px))] min-h-[420px] place-items-center [perspective:1600px]">
           {projects.map((p, i) => (
             <ProjectCard key={i} project={p} index={i} ativo={i === current} onSelect={goTo} />
           ))}
