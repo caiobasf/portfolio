@@ -90,7 +90,7 @@ function ProjectCard({
       aria-label={`Projeto ${index + 1} de ${N}`}
       aria-hidden={!f.active}
       style={f.card}
-      className="relative [grid-area:1/1] h-full w-[84vw] overflow-hidden rounded-3xl border border-line bg-bg-elevated will-change-transform lg:w-[min(1280px,78vw)]"
+      className="relative [grid-area:1/1] h-full w-[84vw] overflow-hidden rounded-3xl border border-line bg-bg-elevated will-change-transform lg:w-[min(1440px,82vw)]"
     >
       {project.images[0] && (
         <div data-backdrop style={f.backdrop} aria-hidden className="absolute inset-0 z-0">
@@ -280,15 +280,10 @@ export function VitrineDeProjetos() {
       }}
       className="relative h-dvh min-h-[680px] overflow-hidden outline-offset-[-6px]"
     >
-      <div ref={stage} className="h-full overflow-hidden will-change-transform">
-        <header className="px-5 pt-[min(104px,11.5dvh)] text-center">
-          <p className="eyebrow text-xs">projetos</p>
-          <h2 className="mt-2.5 font-display text-[clamp(36px,4.4vw,52px)] leading-none tracking-[-0.03em] [font-stretch:125%]">
-            <span className="font-light">O que eu</span> <span className="font-extrabold">construí</span>
-          </h2>
-        </header>
+      <div ref={stage} className="flex h-full flex-col justify-center overflow-hidden pt-16 will-change-transform">
+        <h2 className="sr-only">Projetos</h2>
 
-        <div className="relative mt-[min(40px,4dvh)] grid h-[min(680px,calc(100dvh-210px))] min-h-[420px] place-items-center [perspective:1600px]">
+        <div className="relative grid h-[min(820px,calc(100dvh-140px))] min-h-[420px] place-items-center [perspective:1600px]">
           {projects.map((p, i) => (
             <ProjectCard key={i} project={p} index={i} ativo={i === current} onSelect={goTo} />
           ))}
