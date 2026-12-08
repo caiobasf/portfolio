@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { frame, mod, wrapOffset } from "@/lib/carousel";
 import { projects, type Project } from "@/content/site";
-import { FaixaDeTecnologias } from "@/app/_componentes/faixa-de-tecnologias";
+import { GaleriaDoProjeto } from "@/app/_componentes/galeria-do-projeto";
+import { BotaoSublinhado } from "@/componentes/botao-sublinhado";
 import { cn } from "@/lib/cn";
 
 const N = projects.length;
@@ -15,9 +16,8 @@ const ANGLES = [135, 45, 90, 0];
 type Parts = {
   card: HTMLElement;
   veil: HTMLElement;
-  image: HTMLElement;
-  details: HTMLElement;
   text: HTMLElement;
+  backdrop: HTMLElement | null;
   content: HTMLElement;
   overlay: HTMLElement;
   active: boolean;
@@ -71,15 +71,16 @@ function Arrow({ dir, onClick, label }: { dir: "prev" | "next"; onClick: () => v
 function ProjectCard({
   project,
   index,
+  ativo,
   onSelect,
 }: {
   project: Project;
   index: number;
+  ativo: boolean;
   onSelect: (i: number) => void;
 }) {
   const f = frame(wrapOffset(index, N));
-  const mono = "font-mono text-fg-muted";
-  const link = project.href.startsWith("[") ? undefined : project.href;
+  const link = project.href ?? undefined;
   const angle = ANGLES[index % ANGLES.length];
 
   return (
@@ -89,77 +90,61 @@ function ProjectCard({
       aria-label={`Projeto ${index + 1} de ${N}`}
       aria-hidden={!f.active}
       style={f.card}
-      className="relative [grid-area:1/1] h-full w-[84vw] overflow-hidden rounded-3xl border border-line bg-bg-elevated shadow-[0_40px_80px_-30px_rgb(0_0_0/var(--proj-shadow))] will-change-transform lg:w-[min(940px,66vw)]"
+      className="relative [grid-area:1/1] h-full w-[84vw] overflow-hidden rounded-3xl border border-line bg-bg-elevated will-change-transform lg:w-[min(1000px,62vw)]"
     >
+      {project.images[0] && (
+        <div data-backdrop style={f.backdrop} aria-hidden className="absolute inset-0 z-0">
+          <img src={project.images[0]} alt="" draggable={false} className="size-full object-cover" />
+        </div>
+      )}
       <div
         data-content
+        style={f.content}
         inert={!f.active}
-        className="grid h-full grid-rows-[40%_1fr] lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:grid-rows-1"
+        className="relative z-10 grid h-full grid-rows-[40%_1fr] lg:grid-cols-[minmax(0,1fr)_minmax(340px,380px)] lg:grid-rows-1"
       >
         <div className="relative overflow-hidden border-b border-line lg:border-r lg:border-b-0">
-          <div data-image style={f.image} className="absolute inset-0">
-            {project.cover ? (
-              <img src={project.cover} alt="" className="size-full object-cover" />
+          <div className="absolute inset-0">
+            {project.images.length ? (
+              <GaleriaDoProjeto imagens={project.images} nome={project.name} ativa={ativo} />
             ) : (
               <div
                 style={{
                   backgroundImage: `repeating-linear-gradient(${angle}deg, var(--line) 0 1px, transparent 1px 16px)`,
                 }}
-                className={cn(
-                  mono,
-                  "size-full bg-chip pt-8 pl-[calc(8%+20px)] text-[11px] tracking-[0.15em] lg:pt-[76px] lg:pl-[calc(8%+28px)]",
-                )}
+                className="size-full bg-chip pt-8 pl-[calc(8%+20px)] font-mono text-[11px] tracking-[0.15em] text-fg-muted lg:pt-[76px] lg:pl-[calc(8%+28px)]"
               >
                 [IMAGEM PRINCIPAL]
               </div>
             )}
           </div>
-          <div
-            data-details
-            style={f.details}
-            className="absolute right-7 bottom-7 hidden w-[42%] flex-col gap-3 lg:flex"
-          >
-            {project.details.map((d, k) => (
-              <div
-                key={k}
-                className={cn(
-                  mono,
-                  "grid aspect-[16/10] place-items-center overflow-hidden rounded-xl border border-line bg-bg-elevated text-[10px] tracking-[0.12em] shadow-soft",
-                )}
-              >
-                {d ? (
-                  <img src={d} alt="" className="size-full object-cover" />
-                ) : (
-                  `[DETALHE ${k + 1}]`
-                )}
-              </div>
-            ))}
-          </div>
         </div>
 
-        <div data-text style={f.text} className="flex min-h-0 min-w-0 flex-col justify-between p-5 md:p-9">
-          <div>
-            <p className={cn(mono, "text-xs")}>
-              {String(index + 1).padStart(2, "0")} · {project.year} · {project.type}
-            </p>
-            <h3 className="mt-3.5 font-display text-[26px] leading-[1.08] font-bold tracking-[-0.025em] [font-stretch:108%] md:text-[32px]">
+        <div data-text style={f.text} className="flex min-h-0 min-w-0 flex-col justify-center p-5 md:p-9">
+          <div className="mb-9 lg:mb-14">
+            <h3 className="font-display text-[26px] leading-[1.08] font-bold tracking-[-0.025em] [font-stretch:108%] md:text-[32px]">
               {project.name}
             </h3>
-            <p className="mt-3.5 text-[15px] leading-6 text-fg-muted md:text-base md:leading-[25px]">
-              {project.summary}
-            </p>
+            {link ? (
+              <a
+                href={link}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-2 block font-mono text-xs tracking-[0.04em] break-all text-fg-muted underline underline-offset-4 hover:text-fg"
+              >
+                {link.replace(/^https?:\/\//, "")}
+              </a>
+            ) : (
+              project.status && (
+                <p className="mt-2 font-mono text-xs tracking-[0.04em] text-fg-muted">{project.status}</p>
+              )
+            )}
           </div>
-          <div className="flex flex-col gap-5">
-            <FaixaDeTecnologias stack={project.stack} />
-            <a
-              href={link}
-              target={link ? "_blank" : undefined}
-              rel={link ? "noreferrer" : undefined}
-              aria-disabled={link ? undefined : true}
-              className="inline-flex h-11 items-center self-start rounded-full bg-fg px-[18px] text-[15px] font-semibold text-on-fg"
-            >
-              Ver projeto completo →
-            </a>
+          <p className="text-[15px] leading-6 text-fg-muted md:text-base md:leading-[25px]">
+            {project.summary}
+          </p>
+          <div className="mt-9 self-start lg:mt-14">
+            <BotaoSublinhado href={`/projetos/${project.slug}`}>Ver projeto completo</BotaoSublinhado>
           </div>
         </div>
       </div>
@@ -182,19 +167,19 @@ export function VitrineDeProjetos() {
   const section = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const parts = useRef<Parts[]>([]);
-  const state = useRef({ pos: 0, target: 0 });
+  const state = useRef({ pos: 0, target: 0, spread: 1 });
   const currentRef = useRef(0);
   const [current, setCurrent] = useState(0);
 
   const apply = () => {
-    const { pos } = state.current;
+    const { pos, spread } = state.current;
     parts.current.forEach((p, i) => {
-      const f = frame(wrapOffset(i - pos, N));
+      const f = frame(wrapOffset(i - pos, N), spread);
       Object.assign(p.card.style, f.card);
       Object.assign(p.veil.style, f.veil);
-      Object.assign(p.image.style, f.image);
-      Object.assign(p.details.style, f.details);
       Object.assign(p.text.style, f.text);
+      Object.assign(p.content.style, f.content);
+      if (p.backdrop) Object.assign(p.backdrop.style, f.backdrop);
       if (p.active !== f.active) {
         p.active = f.active;
         p.card.setAttribute("aria-hidden", String(!f.active));
@@ -213,14 +198,14 @@ export function VitrineDeProjetos() {
     parts.current = Array.from(section.current?.querySelectorAll<HTMLElement>("[data-card]") ?? []).map((card, i) => ({
       card,
       veil: card.querySelector<HTMLElement>("[data-veil]")!,
-      image: card.querySelector<HTMLElement>("[data-image]")!,
-      details: card.querySelector<HTMLElement>("[data-details]")!,
       text: card.querySelector<HTMLElement>("[data-text]")!,
+      backdrop: card.querySelector<HTMLElement>("[data-backdrop]"),
       content: card.querySelector<HTMLElement>("[data-content]")!,
       overlay: card.querySelector<HTMLElement>("[data-overlay]")!,
       active: i === 0,
     }));
     const pos = state.current;
+    apply();
     return () => {
       gsap.killTweensOf(pos);
     };
@@ -239,6 +224,20 @@ export function VitrineDeProjetos() {
           scrollTrigger: { trigger: section.current, start: "top bottom", end: "top top", scrub: true },
         },
       );
+      const suavizar = gsap.parseEase("power2.out");
+      ScrollTrigger.create({
+        trigger: section.current,
+        start: "top 90%",
+        end: "top 25%",
+        onUpdate: (self) => {
+          state.current.spread = suavizar(self.progress);
+          apply();
+        },
+        onRefresh: (self) => {
+          state.current.spread = suavizar(self.progress);
+          apply();
+        },
+      });
       ScrollTrigger.create({
         id: "projetos-pin",
         trigger: section.current,
@@ -289,9 +288,9 @@ export function VitrineDeProjetos() {
           </h2>
         </header>
 
-        <div className="relative mt-[min(62px,6dvh)] grid h-[min(540px,calc(100dvh-260px))] min-h-[400px] place-items-center">
+        <div className="relative mt-[min(40px,4dvh)] grid h-[min(620px,calc(100dvh-210px))] min-h-[420px] place-items-center [perspective:1600px]">
           {projects.map((p, i) => (
-            <ProjectCard key={i} project={p} index={i} onSelect={goTo} />
+            <ProjectCard key={i} project={p} index={i} ativo={i === current} onSelect={goTo} />
           ))}
 
           {N > 1 && (

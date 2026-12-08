@@ -1,6 +1,5 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { ListaDeExperiencias } from "@/app/carreira/_componentes/lista-de-experiencias";
+import { BotaoSublinhado } from "@/componentes/botao-sublinhado";
 import { careerPage } from "@/content/site";
 
 export function SecaoCarreira() {
@@ -21,19 +20,9 @@ export function SecaoCarreira() {
 
         <ListaDeExperiencias variante="resumo" />
 
-        <div className="border-t border-line pt-8">
-          <Link
-            href="/carreira"
-            className="group inline-flex h-14 items-center gap-3 rounded-full bg-fg px-8 text-base font-semibold whitespace-nowrap text-on-fg transition-opacity hover:opacity-85"
-          >
-            {careerPage.seeFull}
-            <ArrowRight
-              size={22}
-              strokeWidth={2.25}
-              aria-hidden
-              className="transition-transform group-hover:translate-x-1"
-            />
-          </Link>
+        <div aria-hidden="true" className="border-t border-line" />
+        <div data-botao-carreira className="mt-8 w-fit">
+          <BotaoSublinhado href="/carreira">{careerPage.seeFull}</BotaoSublinhado>
         </div>
       </div>
     </section>

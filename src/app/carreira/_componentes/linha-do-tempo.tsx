@@ -3,7 +3,7 @@
 import { useRef, type ReactNode } from "react";
 import { gsap, ScrollTrigger, refreshScrollTriggers, useGSAP } from "@/lib/gsap";
 
-const LOGO_CENTER_PX = 112 + 40;
+const STICKY_TOP_PX = 112;
 
 export function LinhaDoTempo({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
@@ -22,12 +22,16 @@ export function LinhaDoTempo({ children }: { children: ReactNode }) {
 
         const update = () => {
           const top = el.getBoundingClientRect().top;
-          const centers = Array.from(el.querySelectorAll<HTMLElement>("[data-timeline-logo]")).map((l) => {
-            const r = l.getBoundingClientRect();
-            return r.top + r.height / 2 - top;
-          });
-          if (!centers.length) return;
-          const y = gsap.utils.clamp(centers[0], centers[centers.length - 1], LOGO_CENTER_PX - top);
+          const rects = Array.from(el.querySelectorAll<HTMLElement>("[data-timeline-marker]")).map((m) =>
+            m.getBoundingClientRect(),
+          );
+          if (!rects.length) return;
+          const centers = rects.map((r) => r.top + r.height / 2 - top);
+          const y = gsap.utils.clamp(
+            centers[0],
+            centers[centers.length - 1],
+            STICKY_TOP_PX + rects[0].height / 2 - top,
+          );
           setDot(y);
           setFill(y / el.offsetHeight);
         };

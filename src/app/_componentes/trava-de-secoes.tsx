@@ -3,6 +3,18 @@
 import { gsap, ScrollTrigger, refreshScrollTriggers, useGSAP } from "@/lib/gsap";
 
 const CONTATO_VISIVEL_ANTES_DA_TRAVA = 0.55;
+const RAIO_DO_IMA_PX = 120;
+
+const posicaoAlinhadaComDoca = () => {
+  const botao = document.querySelector<HTMLElement>("[data-botao-carreira]");
+  const doca = document.querySelector<HTMLElement>("[data-dock]");
+  if (!botao || !doca || !window.matchMedia("(min-width: 1024px)").matches) return null;
+  const caixa = botao.getBoundingClientRect();
+  const barra = parseFloat(document.documentElement.style.getPropertyValue("--barra-cookies")) || 0;
+  const centroDoBotao = caixa.top + window.scrollY + caixa.height / 2;
+  const centroDaDoca = doca.offsetTop + doca.offsetHeight / 2 - barra;
+  return centroDoBotao - centroDaDoca;
+};
 
 const docTop = (selector: string) => {
   const el = document.querySelector<HTMLElement>(selector);
@@ -41,6 +53,8 @@ export function TravaDeSecoes() {
             snapTo: (value: number, self?: ScrollTrigger) => {
               const max = ScrollTrigger.maxScroll(window);
               const y = value * max;
+              const ima = posicaoAlinhadaComDoca();
+              if (ima != null && Math.abs(y - ima) <= RAIO_DO_IMA_PX) return Math.min(1, Math.max(0, ima / max));
               if (free && y > free[0] + 1 && y < free[1] - 1) return value;
               const marks = Object.values(master.labels)
                 .map((t) => t / master.duration())
