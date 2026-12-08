@@ -16,7 +16,7 @@ const TOTAL_BISCOITOS = 3;
 const MORDIDAS_POR_BISCOITO = 4;
 const ATRASO_DA_ENTRADA_MS = 400;
 const INICIO_MS = 350;
-const PASSO_MORDIDA_MS = 150;
+const PASSO_MORDIDA_MS = 180;
 const DURACAO_MORDIDA_MS = 300;
 const FIM_DA_MASTIGACAO_MS =
   INICIO_MS + (TOTAL_BISCOITOS * MORDIDAS_POR_BISCOITO - 1) * PASSO_MORDIDA_MS + DURACAO_MORDIDA_MS + 550;
@@ -38,7 +38,7 @@ function mordida(graus: number, distancia: number, raio: number) {
 const MORDIDAS = [
   mordida(-40, 14.5, 4.8),
   mordida(40, 12.5, 6.6),
-  mordida(200, 7, 9),
+  mordida(200, 8, 8),
   [{ cx: 16, cy: 16, r: 19, graus: 90 }],
 ];
 
@@ -243,7 +243,7 @@ function Biscoito({ indice, comendo }: { indice: number; comendo: boolean }) {
       </svg>
       {comendo &&
         MORDIDAS.slice(0, MORDIDAS_POR_BISCOITO).flatMap((circulos, k) => {
-          const centro = circulos[1];
+          const centro = circulos[Math.min(1, circulos.length - 1)];
           const rad = (centro.graus * Math.PI) / 180;
           return MIGALHAS.map((m, i) => (
             <span
@@ -414,6 +414,7 @@ export function BarraDeCookies() {
                 y: [0, 5, -64, dy],
                 rotate: [0, 0, 150 + i * 30, 330 + i * 50],
                 scale: [1, 1, 1, 0.5],
+                opacity: [1, 1, 1, 0],
                 scaleX: [1, 1.14, 0.96, 1],
                 scaleY: [1, 0.74, 1.1, 1],
               },
@@ -422,6 +423,7 @@ export function BarraDeCookies() {
                 y: faixa(["easeInOut", "easeOut", "easeIn"]),
                 rotate: faixa("linear"),
                 scale: faixa("easeIn"),
+                opacity: faixa("easeIn"),
                 scaleX: faixa("easeOut"),
                 scaleY: faixa("easeOut"),
               } as never,
