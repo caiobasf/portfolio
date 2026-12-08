@@ -228,6 +228,32 @@ function Biscoito({ estado, variante }: { estado: number; variante: number }) {
   );
 }
 
+function Confirmacao({ tipo }: { tipo: Escolha }) {
+  return (
+    <svg viewBox="0 0 24 24" className="size-6" fill="currentColor" aria-hidden>
+      {tipo === "aceitos" ? (
+        <>
+          <g transform="translate(5.5 11.5) rotate(45)">
+            <rect className="traco" y="-1.2" width="5.6" height="2.4" rx="1.2" />
+          </g>
+          <g transform="translate(9.46 15.46) rotate(-44)">
+            <rect className="traco traco-2" y="-1.2" width="11.6" height="2.4" rx="1.2" />
+          </g>
+        </>
+      ) : (
+        <>
+          <g transform="translate(6.3 6.3) rotate(45)">
+            <rect className="traco" y="-1.2" width="14.4" height="2.4" rx="1.2" />
+          </g>
+          <g transform="translate(17.7 6.3) rotate(135)">
+            <rect className="traco traco-2" y="-1.2" width="14.4" height="2.4" rx="1.2" />
+          </g>
+        </>
+      )}
+    </svg>
+  );
+}
+
 function Lixeira({ tampaRef }: { tampaRef: React.RefObject<SVGGElement | null> }) {
   return (
     <svg viewBox="0 0 28 32" className="size-full" aria-hidden fill="none" strokeLinecap="round" strokeLinejoin="round">
@@ -417,22 +443,35 @@ export function BarraDeCookies() {
             </p>
 
             <div className="flex gap-2.5">
-              <button
-                type="button"
-                disabled={ocupado}
-                onClick={() => escolher("recusados")}
-                className="h-10 flex-1 cursor-pointer rounded-full border border-line px-5 text-sm font-medium transition-colors hover:bg-chip disabled:pointer-events-none disabled:opacity-40 sm:flex-none"
-              >
-                {cookies.recusar}
-              </button>
-              <button
-                type="button"
-                disabled={ocupado}
-                onClick={() => escolher("aceitos")}
-                className="h-10 flex-1 cursor-pointer rounded-full bg-fg px-5 text-sm font-medium text-on-fg transition-opacity hover:opacity-80 disabled:pointer-events-none disabled:opacity-40 sm:flex-none"
-              >
-                {cookies.aceitar}
-              </button>
+              {(["recusados", "aceitos"] as const).map((qual) => {
+                const escolhido = ocupado && (qual === "aceitos") === (fase === "aceitando");
+                const rotulo = qual === "aceitos" ? cookies.aceitar : cookies.recusar;
+                return (
+                  <button
+                    key={qual}
+                    type="button"
+                    disabled={ocupado}
+                    aria-label={escolhido ? rotulo : undefined}
+                    onClick={() => escolher(qual)}
+                    className={cn(
+                      "relative h-10 flex-1 cursor-pointer rounded-full px-5 text-sm font-medium transition-[opacity,scale,background-color] duration-300 sm:flex-none",
+                      qual === "aceitos"
+                        ? "bg-fg text-on-fg hover:opacity-80"
+                        : "border border-line text-fg hover:bg-chip",
+                      ocupado && "pointer-events-none",
+                      ocupado && !escolhido && "scale-90 opacity-0",
+                      escolhido && "botao-confirmado opacity-100",
+                    )}
+                  >
+                    <span className={cn("transition-opacity duration-150", escolhido && "opacity-0")}>{rotulo}</span>
+                    {escolhido && (
+                      <span aria-hidden className="absolute inset-0 grid place-items-center">
+                        <Confirmacao tipo={qual} />
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
             </div>
           </div>
         </motion.section>

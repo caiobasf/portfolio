@@ -314,6 +314,36 @@ html.lenis body {
 .migalha {
   animation: migalha 0.55s cubic-bezier(0.2, 0.7, 0.4, 1) forwards;
 }
+@keyframes confirmar {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.botao-confirmado {
+  animation: confirmar 0.4s ease-out;
+}
+@keyframes traco-entra {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.traco {
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+  animation: traco-entra 0.2s cubic-bezier(0.4, 0, 0.2, 1) 0.1s both;
+}
+.traco-2 {
+  animation-delay: 0.28s;
+}
 .lixeira-tampa {
   transform-box: view-box;
   transform-origin: 3px 8px;
