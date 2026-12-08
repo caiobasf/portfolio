@@ -291,6 +291,10 @@ const concentrixIntegration =
   "Integrei uma planilha Excel na nuvem à ferramenta de análise de atendimento iX Hello, reduzindo o tempo de análise de 30 para 5 minutos por ligação.";
 const concentrixSpreadsheets =
   "Estruturei e automatizei planilhas em Excel com fórmulas avançadas (PROCV), validação de dados e recursos visuais, facilitando a análise de informações e a tomada de decisões.";
+const concentrixPresentations =
+  "Desenvolvi apresentações executivas em PowerPoint com foco em clareza e hierarquia visual, seguindo as diretrizes de comunicação da empresa.";
+const concentrixCommunication =
+  "Criei um projeto de comunicação em uma plataforma interna, divulgando novidades da empresa e do mercado, além de relatos de colaboradores, para todo o setor de Operações.";
 
 export const career: CareerItem[] = [
   {
@@ -332,14 +336,14 @@ export const career: CareerItem[] = [
     period: "NOV 2025 — MAI 2026",
     logo: "/logos/concentrix.png",
     photos: null,
-    summary: [concentrixIntegration, concentrixSpreadsheets],
+    summary: [concentrixIntegration, concentrixSpreadsheets, concentrixPresentations, concentrixCommunication],
     sections: [
       {
         items: [
           concentrixIntegration,
           concentrixSpreadsheets,
-          "Desenvolvi apresentações executivas em PowerPoint com foco em clareza e hierarquia visual, seguindo as diretrizes de comunicação da empresa.",
-          "Criei um projeto de comunicação em uma plataforma interna, divulgando novidades da empresa e do mercado, além de relatos de colaboradores, para todo o setor de Operações.",
+          concentrixPresentations,
+          concentrixCommunication,
         ],
       },
     ],
