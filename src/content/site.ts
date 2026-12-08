@@ -444,7 +444,11 @@ export const projects: Project[] = [
     name: "Oracle Discovery Data",
     summary:
       "Análise de mais de 1.000 dados reais coletados pela Oracle para uma pesquisa sobre o ODS 3 (Saúde e Bem-Estar), com dashboards interativos em BI. Apresentei também um protótipo de realidade aumentada para líderes da Oracle e para o presidente da Oracle no Brasil.",
-    images: [],
+    images: [
+      "/projetos/oracle-discovery-data-1.webp",
+      "/projetos/oracle-discovery-data-2.webp",
+      "/projetos/oracle-discovery-data-3.webp",
+    ],
     stack: [
       { slug: "python", name: "Python" },
       { slug: "oracleanalytics", name: "Oracle Analytics Cloud" },
