@@ -23,7 +23,7 @@ export function GaleriaDoProjeto({ imagens, nome, ativa }: { imagens: string[]; 
           alt={i === atual ? `Tela ${i + 1} de ${nome}` : ""}
           aria-hidden={i !== atual}
           className={cn(
-            "absolute inset-0 size-full object-contain p-5 transition-opacity lg:p-7 duration-[1400ms] ease-in-out",
+            "absolute inset-0 size-full object-cover transition-opacity duration-[1400ms] ease-in-out",
             i === atual ? "opacity-100" : "opacity-0",
           )}
         />
