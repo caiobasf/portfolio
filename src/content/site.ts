@@ -403,8 +403,8 @@ export const projects: Project[] = [
     type: "PLATAFORMA WEB COM IA",
     summary:
       "Plataforma web com controle de acesso para RH, Contas, TI e Técnicos de Campo. Automatiza a folha de 350+ colaboradores (de 6 horas para 10 minutos), identificou mais de 100 licenças ociosas (cerca de R$ 5.000 por mês) e tem um painel de auditoria com IA.",
-    cover: null,
-    details: semImagens,
+    cover: "/projetos/theled-ai-capa.webp",
+    details: ["/projetos/theled-ai-detalhe-1.webp", "/projetos/theled-ai-detalhe-2.webp"],
     stack: [
       { slug: "nextdotjs", name: "Next.js" },
       { slug: "typescript", name: "TypeScript" },
