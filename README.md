@@ -32,7 +32,7 @@ A conversa responde perguntas prontas sobre mim e avisa que não é IA. O termin
 | --- | --- |
 | ![Menu](screenshots/menu.png) | ![Tema claro](screenshots/tema-claro.png) |
 
-O menu abre num card. Nele ficam o botão de tema e o ⚡, que reduz as animações.
+O menu abre num card. Nele fica o botão de tema.
 
 ## No celular
 
@@ -48,7 +48,7 @@ O menu abre num card. Nele ficam o botão de tema e o ⚡, que reduz as animaç�
 - GSAP (ScrollTrigger) nas travas entre seções, na linha da carreira e no voo do dock. Lenis na rolagem suave.
 - Motion nas transições da interface.
 - Archivo, Urbanist e Geist Mono, servidas de `public/fonts`.
-- As animações ficam sempre ligadas, sem seguir o `prefers-reduced-motion` do sistema. Quem precisa reduz pelo botão ⚡ do menu, e todas respeitam essa escolha.
+- As animações ficam sempre ligadas, sem seguir o `prefers-reduced-motion` do sistema. Para manter a rolagem fluida, só `transform` e `opacity` se animam, sem `backdrop-filter` nem `blur` em elementos que se movem, e o giro da stack roda em CSS.
 - Textos e dados vivem num arquivo só, `src/content/site.ts`.
 
 ## Rodando

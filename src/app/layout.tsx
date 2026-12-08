@@ -5,6 +5,7 @@ import { Provedores, preloadScript } from "@/componentes/provedores";
 import { TelaDeBoasVindas } from "@/componentes/tela-de-boas-vindas";
 import { Cabecalho } from "@/componentes/cabecalho";
 import { DocaSocial } from "@/componentes/doca-social";
+import { BarraDeCookies } from "@/componentes/barra-de-cookies";
 import { Sobreposicoes } from "@/componentes/sobreposicoes";
 import { profile } from "@/content/site";
 
@@ -50,6 +51,7 @@ export default function LayoutRaiz({ children }: { children: React.ReactNode }) 
           <main className="overflow-clip">{children}</main>
           <Sobreposicoes />
           <DocaSocial />
+          <BarraDeCookies />
         </Provedores>
       </body>
     </html>

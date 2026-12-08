@@ -5,12 +5,10 @@ import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import { gsap, ScrollTrigger, refreshScrollTriggers } from "@/lib/gsap";
 import { setLenis } from "@/lib/lenis";
-import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 export function RolagemSuave() {
   const pathname = usePathname();
   const lenisRef = useRef<Lenis | null>(null);
-  const reduce = usePrefersReducedMotion();
 
   useEffect(() => {
     document.fonts?.ready.then(() => refreshScrollTriggers());
@@ -22,8 +20,6 @@ export function RolagemSuave() {
   }, []);
 
   useEffect(() => {
-    if (reduce) return;
-
     const lenis = new Lenis({ autoRaf: false, anchors: true });
     lenisRef.current = lenis;
     setLenis(lenis);
@@ -55,7 +51,7 @@ export function RolagemSuave() {
       lenisRef.current = null;
       setLenis(null);
     };
-  }, [reduce]);
+  }, []);
 
   useEffect(() => {
     lenisRef.current?.scrollTo(0, { immediate: true });

@@ -6,7 +6,6 @@ import { contact, socials, type SocialKey } from "@/content/site";
 import { IconeGitHub, IconeGmail, IconeInstagram, IconeLinkedIn } from "@/componentes/icones";
 import { FormularioContato } from "@/app/_componentes/formulario-contato";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 const icons: Record<SocialKey, React.ComponentType<{ className?: string }>> = {
   github: IconeGitHub,
@@ -70,11 +69,9 @@ function CopyButton({ text }: { text: string }) {
 
 export function SecaoContato() {
   const root = useRef<HTMLElement>(null);
-  const reduce = usePrefersReducedMotion();
 
   useGSAP(
     () => {
-      if (reduce) return;
       const section = root.current;
       const dock = document.querySelector<HTMLElement>("[data-dock]");
       if (!section || !dock) return;
@@ -125,7 +122,7 @@ export function SecaoContato() {
         gsap.set(dock, { clearProps: "opacity,transform" });
       };
     },
-    { scope: root, dependencies: [reduce], revertOnUpdate: true },
+    { scope: root, dependencies: [] },
   );
 
   return (

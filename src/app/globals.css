@@ -11,7 +11,7 @@
   --line: rgb(20 20 19 / 0.1);
   --chip: rgb(20 20 19 / 0.06);
   --chip-hover: rgb(20 20 19 / 0.1);
-  --glass: rgb(244 243 239 / 0.72);
+  --glass: rgb(244 243 239 / 0.92);
   --focus: #141413;
   --shadow: 0 10px 30px -12px rgb(20 20 19 / 0.25);
   --proj-shadow: 0.35;
@@ -27,7 +27,7 @@
   --line: rgb(238 235 221 / 0.1);
   --chip: rgb(238 235 221 / 0.07);
   --chip-hover: rgb(238 235 221 / 0.12);
-  --glass: rgb(14 15 14 / 0.7);
+  --glass: rgb(14 15 14 / 0.9);
   --focus: #eeebdd;
   --shadow: 0 10px 30px -12px rgb(0 0 0 / 0.7);
   --proj-shadow: 0.8;
@@ -47,6 +47,11 @@
   --traffic-green: #28c840;
   --timeline-left: 168px;
   --timeline-gap: 56px;
+}
+
+@theme {
+  --breakpoint-3xl: 120rem;
+  --breakpoint-4xl: 150rem;
 }
 
 @theme inline {
@@ -122,27 +127,26 @@ html.lenis body {
   from {
     opacity: 0;
     transform: translateY(14px);
-    filter: blur(6px);
   }
   to {
     opacity: 1;
     transform: none;
-    filter: none;
   }
 }
-@keyframes page-fade {
-  from {
-    opacity: 0;
-  }
+@keyframes marquee {
   to {
-    opacity: 1;
+    transform: translateX(-50%);
   }
+}
+.marquee-track {
+  animation: marquee 16s linear infinite;
+}
+.marquee-track[data-paused],
+[inert] .marquee-track {
+  animation-play-state: paused;
 }
 .page-in {
   animation: page-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-}
-html[data-motion="reduced"] .page-in {
-  animation: page-fade 0.2s ease backwards;
 }
 
 @keyframes hero-nudge {
@@ -156,9 +160,6 @@ html[data-motion="reduced"] .page-in {
 }
 .hero-arrow {
   animation: hero-nudge 1.7s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-}
-html[data-motion="reduced"] .hero-arrow {
-  animation: none;
 }
 
 .contact-plane {
@@ -284,6 +285,128 @@ html[data-motion="reduced"] .hero-arrow {
   80% {
     transform: translateX(3px);
   }
+}
+
+[data-dock] {
+  transform: translateY(calc(var(--barra-cookies, 0px) * -1));
+  transition: transform 0.55s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+@keyframes mastiga {
+  0% {
+    transform: scale(1) rotate(0);
+  }
+  35% {
+    transform: scale(0.9, 0.95) rotate(-7deg);
+  }
+  70% {
+    transform: scale(1.04) rotate(3deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+.biscoito-mastigando {
+  animation: mastiga var(--passo) ease-in-out 4 both;
+  animation-delay: var(--inicio);
+}
+.mordida-circulo {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0);
+}
+.biscoito-mastigando .mordida-circulo {
+  animation: mordida-cresce var(--duracao) cubic-bezier(0.25, 0.8, 0.3, 1) both;
+  animation-delay: var(--atraso);
+}
+@keyframes mordida-cresce {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes migalha {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--mx), var(--my));
+  }
+}
+.migalha {
+  opacity: 0;
+  animation: migalha 0.7s cubic-bezier(0.2, 0.7, 0.4, 1) both;
+  animation-delay: var(--atraso);
+}
+@keyframes lixeira-entra {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.lixeira-entra {
+  animation: lixeira-entra 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) 0.15s backwards;
+}
+@keyframes entra-esquerda {
+  from {
+    opacity: 0;
+    transform: translateX(-72px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.entra-esquerda {
+  animation: entra-esquerda 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s backwards;
+}
+@keyframes entra-centro {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.entra-centro {
+  animation: entra-centro 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.3s backwards;
+}
+@keyframes traco-entra {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.traco {
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+  animation: traco-entra 0.2s cubic-bezier(0.4, 0, 0.2, 1) 0.1s both;
+}
+.traco-2 {
+  animation-delay: 0.28s;
+}
+.lixeira-tampa {
+  transform-box: view-box;
+  transform-origin: 3px 8px;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.lixeira-tampa[data-aberta] {
+  transform: rotate(-64deg);
 }
 
 html[data-welcomed] [data-welcome] {
