@@ -385,26 +385,22 @@ export type StackItem = { slug: string; name: string };
 
 export type Project = {
   name: string;
-  year: string;
-  type: string;
   summary: string;
-  cover: string | null;
-  details: [string | null, string | null];
+  images: string[];
   stack: StackItem[];
   href: string;
 };
 
-const semImagens: [null, null] = [null, null];
-
 export const projects: Project[] = [
   {
     name: "THE LED AI",
-    year: "MAI 2026 — PRESENTE",
-    type: "PLATAFORMA WEB COM IA",
     summary:
       "Plataforma web com controle de acesso para RH, Contas, TI e Técnicos de Campo. Automatiza a folha de 350+ colaboradores (de 6 horas para 10 minutos), identificou mais de 100 licenças ociosas (cerca de R$ 5.000 por mês) e tem um painel de auditoria com IA.",
-    cover: "/projetos/theled-ai-capa.webp",
-    details: ["/projetos/theled-ai-detalhe-1.webp", "/projetos/theled-ai-detalhe-2.webp"],
+    images: [
+      "/projetos/theled-ai-capa.webp",
+      "/projetos/theled-ai-detalhe-1.webp",
+      "/projetos/theled-ai-detalhe-2.webp",
+    ],
     stack: [
       { slug: "nextdotjs", name: "Next.js" },
       { slug: "typescript", name: "TypeScript" },
@@ -416,12 +412,9 @@ export const projects: Project[] = [
   },
   {
     name: "MarshallsClub",
-    year: "JUL — NOV 2026",
-    type: "PWA MOBILE-FIRST",
     summary:
       "PWA para Marshalls (comissários de pista) do Brasil e do exterior, acessível pelo navegador, sem depender de loja de aplicativos. Telas no Figma, front-end em Next.js e API com PostgreSQL, com login, cadastro e gestão de equipamentos.",
-    cover: null,
-    details: semImagens,
+    images: [],
     stack: [
       { slug: "nextdotjs", name: "Next.js" },
       { slug: "typescript", name: "TypeScript" },
@@ -434,12 +427,9 @@ export const projects: Project[] = [
   },
   {
     name: "Libralizei",
-    year: "JAN — DEZ 2025",
-    type: "VISÃO COMPUTACIONAL",
     summary:
       "Plataforma web full stack feita em equipe de 4 pessoas, com autenticação e banco PostgreSQL com SQL sem ORM. Integra o MediaPipe a um pipeline em tempo real pela câmera, com 75% de precisão no reconhecimento de sinais, e foi testada com mais de 100 usuários.",
-    cover: null,
-    details: semImagens,
+    images: [],
     stack: [
       { slug: "typescript", name: "TypeScript" },
       { slug: "nextdotjs", name: "Next.js" },
@@ -452,12 +442,9 @@ export const projects: Project[] = [
   },
   {
     name: "Oracle Discovery Data",
-    year: "SET 2024",
-    type: "ANÁLISE DE DADOS",
     summary:
       "Análise de mais de 1.000 dados reais coletados pela Oracle para uma pesquisa sobre o ODS 3 (Saúde e Bem-Estar), com dashboards interativos em BI. Apresentei também um protótipo de realidade aumentada para líderes da Oracle e para o presidente da Oracle no Brasil.",
-    cover: null,
-    details: semImagens,
+    images: [],
     stack: [
       { slug: "python", name: "Python" },
       { slug: "oracleanalytics", name: "Oracle Analytics Cloud" },

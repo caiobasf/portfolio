@@ -5,6 +5,8 @@ import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { frame, mod, wrapOffset } from "@/lib/carousel";
 import { projects, type Project } from "@/content/site";
 import { FaixaDeTecnologias } from "@/app/_componentes/faixa-de-tecnologias";
+import { GaleriaDoProjeto } from "@/app/_componentes/galeria-do-projeto";
+import { BotaoSublinhado } from "@/componentes/botao-sublinhado";
 import { cn } from "@/lib/cn";
 
 const N = projects.length;
@@ -16,7 +18,6 @@ type Parts = {
   card: HTMLElement;
   veil: HTMLElement;
   image: HTMLElement;
-  details: HTMLElement;
   text: HTMLElement;
   content: HTMLElement;
   overlay: HTMLElement;
@@ -78,7 +79,6 @@ function ProjectCard({
   onSelect: (i: number) => void;
 }) {
   const f = frame(wrapOffset(index, N));
-  const mono = "font-mono text-fg-muted";
   const link = project.href.startsWith("[") ? undefined : project.href;
   const angle = ANGLES[index % ANGLES.length];
 
@@ -89,77 +89,63 @@ function ProjectCard({
       aria-label={`Projeto ${index + 1} de ${N}`}
       aria-hidden={!f.active}
       style={f.card}
-      className="relative [grid-area:1/1] h-full w-[84vw] overflow-hidden rounded-3xl border border-line bg-bg-elevated shadow-[0_40px_80px_-30px_rgb(0_0_0/var(--proj-shadow))] will-change-transform lg:w-[min(940px,66vw)]"
+      className="relative [grid-area:1/1] h-full w-[84vw] overflow-hidden rounded-3xl border border-line bg-bg-elevated shadow-[0_40px_80px_-30px_rgb(0_0_0/var(--proj-shadow))] will-change-transform lg:w-[min(1180px,86vw)]"
     >
       <div
         data-content
         inert={!f.active}
-        className="grid h-full grid-rows-[40%_1fr] lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:grid-rows-1"
+        className="grid h-full grid-rows-[40%_1fr] lg:grid-cols-[minmax(0,1fr)_minmax(340px,380px)] lg:grid-rows-1"
       >
         <div className="relative overflow-hidden border-b border-line lg:border-r lg:border-b-0">
           <div data-image style={f.image} className="absolute inset-0">
-            {project.cover ? (
-              <img src={project.cover} alt="" className="size-full object-cover" />
+            {project.images.length ? (
+              <GaleriaDoProjeto imagens={project.images} nome={project.name} />
             ) : (
               <div
                 style={{
                   backgroundImage: `repeating-linear-gradient(${angle}deg, var(--line) 0 1px, transparent 1px 16px)`,
                 }}
-                className={cn(
-                  mono,
-                  "size-full bg-chip pt-8 pl-[calc(8%+20px)] text-[11px] tracking-[0.15em] lg:pt-[76px] lg:pl-[calc(8%+28px)]",
-                )}
+                className="size-full bg-chip pt-8 pl-[calc(8%+20px)] font-mono text-[11px] tracking-[0.15em] text-fg-muted lg:pt-[76px] lg:pl-[calc(8%+28px)]"
               >
                 [IMAGEM PRINCIPAL]
               </div>
             )}
           </div>
-          <div
-            data-details
-            style={f.details}
-            className="absolute right-7 bottom-7 hidden w-[42%] flex-col gap-3 lg:flex"
-          >
-            {project.details.map((d, k) => (
-              <div
-                key={k}
-                className={cn(
-                  mono,
-                  "grid aspect-[16/10] place-items-center overflow-hidden rounded-xl border border-line bg-bg-elevated text-[10px] tracking-[0.12em] shadow-soft",
-                )}
-              >
-                {d ? (
-                  <img src={d} alt="" className="size-full object-cover" />
-                ) : (
-                  `[DETALHE ${k + 1}]`
-                )}
-              </div>
-            ))}
-          </div>
         </div>
 
         <div data-text style={f.text} className="flex min-h-0 min-w-0 flex-col justify-between p-5 md:p-9">
           <div>
-            <p className={cn(mono, "text-xs")}>
-              {String(index + 1).padStart(2, "0")} · {project.year} · {project.type}
-            </p>
-            <h3 className="mt-3.5 font-display text-[26px] leading-[1.08] font-bold tracking-[-0.025em] [font-stretch:108%] md:text-[32px]">
+            <h3 className="font-display text-[26px] leading-[1.08] font-bold tracking-[-0.025em] [font-stretch:108%] md:text-[32px]">
               {project.name}
             </h3>
+            {link ? (
+              <a
+                href={link}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-2 block font-mono text-xs tracking-[0.04em] break-all text-fg-muted hover:text-fg"
+              >
+                {link.replace(/^https?:\/\//, "")}
+              </a>
+            ) : (
+              <p className="mt-2 font-mono text-xs tracking-[0.04em] text-fg-muted">{project.href}</p>
+            )}
             <p className="mt-3.5 text-[15px] leading-6 text-fg-muted md:text-base md:leading-[25px]">
               {project.summary}
             </p>
           </div>
           <div className="flex flex-col gap-5">
             <FaixaDeTecnologias stack={project.stack} />
-            <a
-              href={link}
-              target={link ? "_blank" : undefined}
-              rel={link ? "noreferrer" : undefined}
-              aria-disabled={link ? undefined : true}
-              className="inline-flex h-11 items-center self-start rounded-full bg-fg px-[18px] text-[15px] font-semibold text-on-fg"
-            >
-              Ver projeto completo →
-            </a>
+            <div className="self-start">
+              <BotaoSublinhado
+                href={link}
+                target={link ? "_blank" : undefined}
+                rel={link ? "noreferrer" : undefined}
+                aria-disabled={link ? undefined : true}
+              >
+                Ver projeto completo
+              </BotaoSublinhado>
+            </div>
           </div>
         </div>
       </div>
@@ -193,7 +179,6 @@ export function VitrineDeProjetos() {
       Object.assign(p.card.style, f.card);
       Object.assign(p.veil.style, f.veil);
       Object.assign(p.image.style, f.image);
-      Object.assign(p.details.style, f.details);
       Object.assign(p.text.style, f.text);
       if (p.active !== f.active) {
         p.active = f.active;
@@ -214,7 +199,6 @@ export function VitrineDeProjetos() {
       card,
       veil: card.querySelector<HTMLElement>("[data-veil]")!,
       image: card.querySelector<HTMLElement>("[data-image]")!,
-      details: card.querySelector<HTMLElement>("[data-details]")!,
       text: card.querySelector<HTMLElement>("[data-text]")!,
       content: card.querySelector<HTMLElement>("[data-content]")!,
       overlay: card.querySelector<HTMLElement>("[data-overlay]")!,
@@ -289,7 +273,7 @@ export function VitrineDeProjetos() {
           </h2>
         </header>
 
-        <div className="relative mt-[min(62px,6dvh)] grid h-[min(540px,calc(100dvh-260px))] min-h-[400px] place-items-center">
+        <div className="relative mt-[min(40px,4dvh)] grid h-[min(620px,calc(100dvh-210px))] min-h-[420px] place-items-center">
           {projects.map((p, i) => (
             <ProjectCard key={i} project={p} index={i} onSelect={goTo} />
           ))}
