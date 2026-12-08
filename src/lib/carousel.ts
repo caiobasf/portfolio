@@ -14,7 +14,7 @@ function table(a: number, t: readonly [number, number, number]) {
 const SHIFT_PERCENT = [0, 72, 126] as const;
 const SCALE = [1, 0.84, 0.7] as const;
 const TILT_DEG = [0, 30, 44] as const;
-const VEIL = [0, 0.3, 0.75] as const;
+const VEIL = [0, 0.5, 0.85] as const;
 
 export type Frame = {
   card: { transform: string; opacity: string; zIndex: string; visibility: "visible" | "hidden" };
