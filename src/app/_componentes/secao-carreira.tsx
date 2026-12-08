@@ -21,12 +21,13 @@ export function SecaoCarreira() {
 
         <ListaDeExperiencias variante="resumo" />
 
-        <div className="border-t border-line pt-8">
+        <div aria-hidden="true" className="border-t border-line" />
+        <div className="mt-8 w-fit transition-transform duration-[550ms] ease-[cubic-bezier(0.76,0,0.24,1)] lg:sticky lg:bottom-[26px] lg:z-30 lg:translate-y-[calc(var(--barra-cookies,0px)*-1)]">
           <Link
             href="/carreira"
             className="group inline-flex h-14 items-center gap-3 rounded-full bg-fg px-8 text-base font-semibold whitespace-nowrap text-on-fg transition-opacity hover:opacity-85"
           >
-            {careerPage.seeFull}
+            <span className="underline underline-offset-4">{careerPage.seeFull}</span>
             <ArrowRight
               size={22}
               strokeWidth={2.25}
