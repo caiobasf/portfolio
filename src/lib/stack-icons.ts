@@ -55,6 +55,9 @@ import {
   siStripe,
   siCloudflare,
   siNetlify,
+  siDeepseek,
+  siMediapipe,
+  siPwa,
 } from "simple-icons";
 
 export type StackIcon = { title: string; path: string };
@@ -116,6 +119,9 @@ const icons: Record<string, StackIcon> = {
   stripe: siStripe,
   cloudflare: siCloudflare,
   netlify: siNetlify,
+  deepseek: siDeepseek,
+  mediapipe: siMediapipe,
+  pwa: siPwa,
 };
 
 export function getStackIcon(slug: string): StackIcon | undefined {

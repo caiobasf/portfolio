@@ -394,16 +394,79 @@ export type Project = {
   href: string;
 };
 
-export const projects: Project[] = [1, 2, 3, 4].map((n) => ({
-  name: `[Nome do projeto ${n}]`,
-  year: "[ANO]",
-  type: "[TIPO DE PROJETO]",
-  summary: "[Duas ou três linhas: o problema, o que você construiu e o resultado.]",
-  cover: null,
-  details: [null, null],
-  stack: [1, 2, 3, 4, 5, 6].map((k) => ({ slug: "[SLUG]", name: `[TECNOLOGIA ${k}]` })),
-  href: "[LINK DO PROJETO]",
-}));
+const semImagens: [null, null] = [null, null];
+
+export const projects: Project[] = [
+  {
+    name: "THE LED AI",
+    year: "MAI 2026 — PRESENTE",
+    type: "PLATAFORMA WEB COM IA",
+    summary:
+      "Plataforma web com controle de acesso para RH, Contas, TI e Técnicos de Campo. Automatiza a folha de 350+ colaboradores (de 6 horas para 10 minutos), identificou mais de 100 licenças ociosas (cerca de R$ 5.000 por mês) e tem um painel de auditoria com IA.",
+    cover: null,
+    details: semImagens,
+    stack: [
+      { slug: "nextdotjs", name: "Next.js" },
+      { slug: "typescript", name: "TypeScript" },
+      { slug: "postgresql", name: "PostgreSQL" },
+      { slug: "microsoftgraph", name: "Microsoft Graph" },
+      { slug: "deepseek", name: "API DeepSeek" },
+    ],
+    href: "[LINK DO PROJETO]",
+  },
+  {
+    name: "MarshallsClub",
+    year: "JUL — NOV 2026",
+    type: "PWA MOBILE-FIRST",
+    summary:
+      "PWA para Marshalls (comissários de pista) do Brasil e do exterior, acessível pelo navegador, sem depender de loja de aplicativos. Telas no Figma, front-end em Next.js e API com PostgreSQL, com login, cadastro e gestão de equipamentos.",
+    cover: null,
+    details: semImagens,
+    stack: [
+      { slug: "nextdotjs", name: "Next.js" },
+      { slug: "typescript", name: "TypeScript" },
+      { slug: "tailwindcss", name: "Tailwind CSS" },
+      { slug: "postgresql", name: "PostgreSQL" },
+      { slug: "pwa", name: "PWA" },
+      { slug: "figma", name: "Figma" },
+    ],
+    href: "[LINK DO PROJETO]",
+  },
+  {
+    name: "Libralizei",
+    year: "JAN — DEZ 2025",
+    type: "VISÃO COMPUTACIONAL",
+    summary:
+      "Plataforma web full stack feita em equipe de 4 pessoas, com autenticação e banco PostgreSQL com SQL sem ORM. Integra o MediaPipe a um pipeline em tempo real pela câmera, com 75% de precisão no reconhecimento de sinais, e foi testada com mais de 100 usuários.",
+    cover: null,
+    details: semImagens,
+    stack: [
+      { slug: "typescript", name: "TypeScript" },
+      { slug: "nextdotjs", name: "Next.js" },
+      { slug: "react", name: "React" },
+      { slug: "nodedotjs", name: "Node.js" },
+      { slug: "postgresql", name: "PostgreSQL" },
+      { slug: "mediapipe", name: "MediaPipe" },
+    ],
+    href: "[LINK DO PROJETO]",
+  },
+  {
+    name: "Oracle Discovery Data",
+    year: "SET 2024",
+    type: "ANÁLISE DE DADOS",
+    summary:
+      "Análise de mais de 1.000 dados reais coletados pela Oracle para uma pesquisa sobre o ODS 3 (Saúde e Bem-Estar), com dashboards interativos em BI. Apresentei também um protótipo de realidade aumentada para líderes da Oracle e para o presidente da Oracle no Brasil.",
+    cover: null,
+    details: semImagens,
+    stack: [
+      { slug: "python", name: "Python" },
+      { slug: "oracleanalytics", name: "Oracle Analytics Cloud" },
+      { slug: "visualizacaodedados", name: "Visualização de Dados" },
+      { slug: "bi", name: "Business Intelligence" },
+    ],
+    href: "[LINK DO PROJETO]",
+  },
+];
 
 export type ChatIntent = {
   id: string;
