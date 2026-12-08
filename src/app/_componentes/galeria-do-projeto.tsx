@@ -5,7 +5,8 @@ import { gsap, useGSAP } from "@/lib/gsap";
 import { cn } from "@/lib/cn";
 
 const INTERVALO_MS = 4500;
-const ZOOM_IN = 1.5;
+const ZOOM_IN = 1.2;
+const DURACAO_ZOOM_IN = 1.3;
 const MARGEM_AFASTADO = 0.94;
 
 type Modo = "repouso" | "afastado" | "aproximado";
@@ -21,6 +22,7 @@ export function GaleriaDoProjeto({ imagens, nome, ativa }: { imagens: string[]; 
   const [parada, setParada] = useState(false);
   const [aproximada, setAproximada] = useState(false);
   const modo = useRef<Modo>("repouso");
+  const ultimo = useRef({ x: 0, y: 0 });
   const raiz = useRef<HTMLDivElement>(null);
   const fotos = useRef<(HTMLImageElement | null)[]>([]);
   const naturais = useRef<({ largura: number; altura: number } | null)[]>([]);
@@ -95,8 +97,10 @@ export function GaleriaDoProjeto({ imagens, nome, ativa }: { imagens: string[]; 
     const caixa = el.getBoundingClientRect();
     const fx = gsap.utils.clamp(0, 1, (clientX - caixa.left) / caixa.width);
     const fy = gsap.utils.clamp(0, 1, (clientY - caixa.top) / caixa.height);
-    m.x((0.5 - fx) * Math.max(0, m.foto.offsetWidth * ZOOM_IN - caixa.width));
-    m.y((0.5 - fy) * Math.max(0, m.foto.offsetHeight * ZOOM_IN - caixa.height));
+    const escala = Number(gsap.getProperty(m.foto, "scale"));
+    ultimo.current = { x: clientX, y: clientY };
+    m.x((0.5 - fx) * Math.max(0, m.foto.offsetWidth * escala - caixa.width));
+    m.y((0.5 - fy) * Math.max(0, m.foto.offsetHeight * escala - caixa.height));
   };
 
   const entrar = contextSafe((e: PointerEvent<HTMLDivElement>) => {
@@ -120,8 +124,14 @@ export function GaleriaDoProjeto({ imagens, nome, ativa }: { imagens: string[]; 
     if (modo.current === "afastado") {
       modo.current = "aproximado";
       setAproximada(true);
-      gsap.to(m.foto, { scale: ZOOM_IN, duration: 0.7, ease: "power3.out", overwrite: "auto" });
-      posicionar(e.clientX, e.clientY);
+      ultimo.current = { x: e.clientX, y: e.clientY };
+      gsap.to(m.foto, {
+        scale: ZOOM_IN,
+        duration: DURACAO_ZOOM_IN,
+        ease: "power2.inOut",
+        overwrite: "auto",
+        onUpdate: () => posicionar(ultimo.current.x, ultimo.current.y),
+      });
       return;
     }
     modo.current = "afastado";
