@@ -404,7 +404,11 @@ export const projects: Project[] = [
     name: "MarshallsClub",
     summary:
       "PWA para Marshalls (comissários de pista) do Brasil e do exterior, acessível pelo navegador, sem depender de loja de aplicativos. Telas no Figma, front-end em Next.js e API com PostgreSQL, com login, cadastro e gestão de equipamentos.",
-    images: [],
+    images: [
+      "/projetos/marshallsclub-1.webp",
+      "/projetos/marshallsclub-2.webp",
+      "/projetos/marshallsclub-3.webp",
+    ],
     href: "[LINK DO PROJETO]",
   },
   {
