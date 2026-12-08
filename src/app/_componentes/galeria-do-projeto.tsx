@@ -7,7 +7,7 @@ import { cn } from "@/lib/cn";
 const INTERVALO_MS = 4500;
 const ZOOM_IN = 1.2;
 const DURACAO_ZOOM_IN = 1.3;
-const MARGEM_AFASTADO = 0.94;
+const MARGEM_AFASTADO = 0.86;
 
 type Modo = "repouso" | "afastado" | "aproximado";
 
