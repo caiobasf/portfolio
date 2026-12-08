@@ -71,10 +71,12 @@ function Arrow({ dir, onClick, label }: { dir: "prev" | "next"; onClick: () => v
 function ProjectCard({
   project,
   index,
+  ativo,
   onSelect,
 }: {
   project: Project;
   index: number;
+  ativo: boolean;
   onSelect: (i: number) => void;
 }) {
   const f = frame(wrapOffset(index, N));
@@ -98,7 +100,7 @@ function ProjectCard({
         <div className="relative overflow-hidden border-b border-line lg:border-r lg:border-b-0">
           <div data-image style={f.image} className="absolute inset-0">
             {project.images.length ? (
-              <GaleriaDoProjeto imagens={project.images} nome={project.name} />
+              <GaleriaDoProjeto imagens={project.images} nome={project.name} ativa={ativo} />
             ) : (
               <div
                 style={{
@@ -266,7 +268,7 @@ export function VitrineDeProjetos() {
 
         <div className="relative mt-[min(40px,4dvh)] grid h-[min(620px,calc(100dvh-210px))] min-h-[420px] place-items-center">
           {projects.map((p, i) => (
-            <ProjectCard key={i} project={p} index={i} onSelect={goTo} />
+            <ProjectCard key={i} project={p} index={i} ativo={i === current} onSelect={goTo} />
           ))}
 
           {N > 1 && (

@@ -34,7 +34,7 @@ export function frame(off: number): Frame {
       visibility: a < 1.625 ? "visible" : "hidden",
     },
     veil: { opacity: table(a, [0, 0.62, 1]).toFixed(3) },
-    image: { transform: `translate3d(${(off * -4).toFixed(3)}%,0,0) scale(1.1)` },
+    image: { transform: `translate3d(${(off * -4).toFixed(3)}%,0,0)` },
     text: {
       opacity: Math.max(0, 1 - a * 2.4).toFixed(3),
       transform: `translate3d(0,${(Math.min(a * 2.4, 1) * 22).toFixed(2)}px,0)`,
