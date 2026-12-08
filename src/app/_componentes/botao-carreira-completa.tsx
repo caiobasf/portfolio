@@ -3,11 +3,10 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
-import { CONTATO_VISIVEL_ANTES_DA_TRAVA } from "@/app/_componentes/trava-de-secoes";
 import { careerPage } from "@/content/site";
 
-const ATRACAO_COMECA_EM = 0.8;
-const TOLERANCIA_PX = 6;
+const CAPTURA_PX = 160;
+const DOCA_SAI_COM_CONTATO_EM = 0.78;
 
 export function BotaoCarreiraCompleta() {
   const wrapper = useRef<HTMLDivElement>(null);
@@ -25,23 +24,32 @@ export function BotaoCarreiraCompleta() {
         let y = 0;
         let preso = false;
 
-        const render = () => {
+        const medir = () => {
           const doca = document.querySelector<HTMLElement>("[data-dock]");
-          if (!doca) return;
+          if (!doca) return null;
           const caixa = el.getBoundingClientRect();
-          const caixaDoca = doca.getBoundingClientRect();
-          const centroNatural = caixa.top - y + caixa.height / 2;
-          const alvo = (caixaDoca.top + caixaDoca.height / 2 - centroNatural) * forca.valor;
+          const barra = parseFloat(document.documentElement.style.getPropertyValue("--barra-cookies")) || 0;
+          return {
+            natural: caixa.top - y + caixa.height / 2,
+            doca: doca.offsetTop + doca.offsetHeight / 2 - barra,
+          };
+        };
+
+        const render = () => {
+          const m = medir();
+          if (!m) return;
+          const alvo = (m.doca - m.natural) * forca.valor;
           if (Math.abs(alvo - y) < 0.1) return;
           y = alvo;
           setY(y);
         };
 
         const avaliar = () => {
+          const m = medir();
+          if (!m) return;
           const altura = document.documentElement.clientHeight;
           const fundo = section.getBoundingClientRect().bottom;
-          const repouso = altura * (1 - CONTATO_VISIVEL_ANTES_DA_TRAVA);
-          const dentro = fundo <= altura * ATRACAO_COMECA_EM && fundo >= repouso - TOLERANCIA_PX;
+          const dentro = fundo > altura * DOCA_SAI_COM_CONTATO_EM && m.natural <= m.doca + CAPTURA_PX;
           if (dentro === preso) return;
           preso = dentro;
           if (dentro) gsap.ticker.add(render);

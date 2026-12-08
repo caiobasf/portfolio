@@ -2,7 +2,7 @@
 
 import { gsap, ScrollTrigger, refreshScrollTriggers, useGSAP } from "@/lib/gsap";
 
-export const CONTATO_VISIVEL_ANTES_DA_TRAVA = 0.55;
+const CONTATO_VISIVEL_ANTES_DA_TRAVA = 0.55;
 
 const docTop = (selector: string) => {
   const el = document.querySelector<HTMLElement>(selector);
