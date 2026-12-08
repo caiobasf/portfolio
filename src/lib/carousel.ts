@@ -20,6 +20,8 @@ export type Frame = {
   card: { transform: string; opacity: string; zIndex: string; visibility: "visible" | "hidden" };
   veil: { opacity: string };
   text: { opacity: string; transform: string };
+  content: { opacity: string };
+  backdrop: { opacity: string };
   active: boolean;
 };
 
@@ -46,6 +48,8 @@ export function frame(off: number, spread = 1): Frame {
       opacity: Math.max(0, 1 - a * 2.4).toFixed(3),
       transform: `translate3d(0,${(Math.min(a * 2.4, 1) * 22).toFixed(2)}px,0)`,
     },
+    content: { opacity: Math.max(0, 1 - a * 2).toFixed(3) },
+    backdrop: { opacity: Math.min(1, a * 2).toFixed(3) },
     active,
   };
 }

@@ -1,11 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { cn } from "@/lib/cn";
 
 const INTERVALO_MS = 4500;
-const ZOOM = 1.18;
+const ZOOM_IN = 1.5;
+const MARGEM_AFASTADO = 0.94;
+
+type Modo = "repouso" | "afastado" | "aproximado";
 
 type Movedor = {
   foto: HTMLImageElement;
@@ -16,6 +19,8 @@ type Movedor = {
 export function GaleriaDoProjeto({ imagens, nome, ativa }: { imagens: string[]; nome: string; ativa: boolean }) {
   const [atual, setAtual] = useState(0);
   const [parada, setParada] = useState(false);
+  const [aproximada, setAproximada] = useState(false);
+  const modo = useRef<Modo>("repouso");
   const raiz = useRef<HTMLDivElement>(null);
   const fotos = useRef<(HTMLImageElement | null)[]>([]);
   const naturais = useRef<({ largura: number; altura: number } | null)[]>([]);
@@ -76,31 +81,62 @@ export function GaleriaDoProjeto({ imagens, nome, ativa }: { imagens: string[]; 
     { scope: raiz, dependencies: [imagens.length] },
   );
 
+  const mostrarInteira = contextSafe((foto: HTMLImageElement) => {
+    const el = raiz.current;
+    if (!el) return;
+    const escala = Math.min(el.clientWidth / foto.offsetWidth, el.clientHeight / foto.offsetHeight) * MARGEM_AFASTADO;
+    gsap.to(foto, { scale: escala, duration: 0.7, ease: "power3.out", overwrite: "auto" });
+  });
+
+  const posicionar = (clientX: number, clientY: number) => {
+    const m = movedor.current;
+    const el = raiz.current;
+    if (!m || !el) return;
+    const caixa = el.getBoundingClientRect();
+    const fx = gsap.utils.clamp(0, 1, (clientX - caixa.left) / caixa.width);
+    const fy = gsap.utils.clamp(0, 1, (clientY - caixa.top) / caixa.height);
+    m.x((0.5 - fx) * Math.max(0, m.foto.offsetWidth * ZOOM_IN - caixa.width));
+    m.y((0.5 - fy) * Math.max(0, m.foto.offsetHeight * ZOOM_IN - caixa.height));
+  };
+
   const entrar = contextSafe((e: PointerEvent<HTMLDivElement>) => {
     if (e.pointerType !== "mouse") return;
     const foto = fotos.current[atual];
     if (!foto || !naturais.current[atual]) return;
     setParada(true);
+    modo.current = "afastado";
     const config = { duration: 0.7, ease: "power3.out" };
     movedor.current = { foto, x: gsap.quickTo(foto, "x", config), y: gsap.quickTo(foto, "y", config) };
-    gsap.to(foto, { scale: ZOOM, duration: 0.6, ease: "power3.out", overwrite: "auto" });
+    mostrarInteira(foto);
   });
 
-  const mover = contextSafe((e: PointerEvent<HTMLDivElement>) => {
+  const mover = (e: PointerEvent<HTMLDivElement>) => {
+    if (modo.current === "aproximado") posicionar(e.clientX, e.clientY);
+  };
+
+  const clicar = contextSafe((e: MouseEvent<HTMLDivElement>) => {
     const m = movedor.current;
-    const el = raiz.current;
-    if (!m || !el) return;
-    const caixa = el.getBoundingClientRect();
-    const fx = gsap.utils.clamp(0, 1, (e.clientX - caixa.left) / caixa.width);
-    const fy = gsap.utils.clamp(0, 1, (e.clientY - caixa.top) / caixa.height);
-    m.x((0.5 - fx) * (m.foto.offsetWidth * ZOOM - caixa.width));
-    m.y((0.5 - fy) * (m.foto.offsetHeight * ZOOM - caixa.height));
+    if (!m || modo.current === "repouso") return;
+    if (modo.current === "afastado") {
+      modo.current = "aproximado";
+      setAproximada(true);
+      gsap.to(m.foto, { scale: ZOOM_IN, duration: 0.7, ease: "power3.out", overwrite: "auto" });
+      posicionar(e.clientX, e.clientY);
+      return;
+    }
+    modo.current = "afastado";
+    setAproximada(false);
+    m.x(0);
+    m.y(0);
+    mostrarInteira(m.foto);
   });
 
   const sair = contextSafe(() => {
     const m = movedor.current;
     if (!m) return;
     movedor.current = null;
+    modo.current = "repouso";
+    setAproximada(false);
     m.x(0);
     m.y(0);
     gsap.to(m.foto, { scale: 1, duration: 0.6, ease: "power3.out", overwrite: "auto" });
@@ -108,7 +144,14 @@ export function GaleriaDoProjeto({ imagens, nome, ativa }: { imagens: string[]; 
   });
 
   return (
-    <div ref={raiz} onPointerEnter={entrar} onPointerMove={mover} onPointerLeave={sair} className="absolute inset-0">
+    <div
+      ref={raiz}
+      onPointerEnter={entrar}
+      onPointerMove={mover}
+      onPointerLeave={sair}
+      onClick={clicar}
+      className={cn("absolute inset-0", parada && (aproximada ? "cursor-zoom-out" : "cursor-zoom-in"))}
+    >
       {imagens.map((src, i) => (
         <img
           key={src}

@@ -17,6 +17,7 @@ type Parts = {
   card: HTMLElement;
   veil: HTMLElement;
   text: HTMLElement;
+  backdrop: HTMLElement | null;
   content: HTMLElement;
   overlay: HTMLElement;
   active: boolean;
@@ -91,10 +92,16 @@ function ProjectCard({
       style={f.card}
       className="relative [grid-area:1/1] h-full w-[84vw] overflow-hidden rounded-3xl border border-line bg-bg-elevated will-change-transform lg:w-[min(1000px,62vw)]"
     >
+      {project.images[0] && (
+        <div data-backdrop style={f.backdrop} aria-hidden className="absolute inset-0 z-0">
+          <img src={project.images[0]} alt="" draggable={false} className="size-full object-cover" />
+        </div>
+      )}
       <div
         data-content
+        style={f.content}
         inert={!f.active}
-        className="grid h-full grid-rows-[40%_1fr] lg:grid-cols-[minmax(0,1fr)_minmax(340px,380px)] lg:grid-rows-1"
+        className="relative z-10 grid h-full grid-rows-[40%_1fr] lg:grid-cols-[minmax(0,1fr)_minmax(340px,380px)] lg:grid-rows-1"
       >
         <div className="relative overflow-hidden border-b border-line lg:border-r lg:border-b-0">
           <div className="absolute inset-0">
@@ -171,6 +178,8 @@ export function VitrineDeProjetos() {
       Object.assign(p.card.style, f.card);
       Object.assign(p.veil.style, f.veil);
       Object.assign(p.text.style, f.text);
+      Object.assign(p.content.style, f.content);
+      if (p.backdrop) Object.assign(p.backdrop.style, f.backdrop);
       if (p.active !== f.active) {
         p.active = f.active;
         p.card.setAttribute("aria-hidden", String(!f.active));
@@ -190,6 +199,7 @@ export function VitrineDeProjetos() {
       card,
       veil: card.querySelector<HTMLElement>("[data-veil]")!,
       text: card.querySelector<HTMLElement>("[data-text]")!,
+      backdrop: card.querySelector<HTMLElement>("[data-backdrop]"),
       content: card.querySelector<HTMLElement>("[data-content]")!,
       overlay: card.querySelector<HTMLElement>("[data-overlay]")!,
       active: i === 0,
