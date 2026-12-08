@@ -135,13 +135,9 @@ function ProjectCard({
           <p className="text-[15px] leading-6 text-fg-muted md:text-base md:leading-[25px]">
             {project.summary}
           </p>
-          {link && (
-            <div className="mt-9 self-start lg:mt-14">
-              <BotaoSublinhado href={link} target="_blank" rel="noreferrer">
-                Ver projeto completo
-              </BotaoSublinhado>
-            </div>
-          )}
+          <div className="mt-9 self-start lg:mt-14">
+            <BotaoSublinhado href={`/projetos/${project.slug}`}>Ver projeto completo</BotaoSublinhado>
+          </div>
         </div>
       </div>
 

@@ -382,8 +382,11 @@ export const volunteeringPage = {
 };
 
 export type Project = {
+  slug: string;
   name: string;
+  period: string;
   summary: string;
+  highlights: string[];
   images: string[];
   href: string | null;
   status: string | null;
@@ -391,9 +394,18 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "the-led-ai",
     name: "THE LED AI",
+    period: "MAI 2026 — PRESENTE",
     summary:
       "Plataforma web com controle de acesso para RH, Contas, TI e Técnicos de Campo. Automatiza a folha de 350+ colaboradores (de 6 horas para 10 minutos), identificou mais de 100 licenças ociosas (cerca de R$ 5.000 por mês) e tem um painel de auditoria com IA.",
+    highlights: [
+      "Arquitetei e desenvolvi uma plataforma web escalável (Next.js, TypeScript, PostgreSQL) com controle de acesso para RH, Contas, TI e Técnicos de Campo, automatizando a gestão de colaboradores, pagamentos, ativos, licenças e processos de desenvolvimento.",
+      "Desenvolvi a gestão de licenças (Adobe, AutoCAD, Vivo) e de ativos, integrada a Microsoft Graph, Deskmanager, RD Station e DocuSign. Identifiquei mais de 100 licenças ociosas, economizando cerca de R$ 5.000 por mês.",
+      "Automatizei o processamento e envio mensal da folha de pagamento para 350+ colaboradores via Microsoft Graph, reduzindo o tempo de trabalho de 6 horas para 10 minutos.",
+      "Criei um painel de auditoria com IA (API DeepSeek) para detectar oscilações e requisições anômalas.",
+      "Reforcei a segurança da plataforma: detectei mais de 100 requisições de bots maliciosos e 4 tentativas de invasão por força bruta, com bloqueio por IP, sem nenhuma invasão bem-sucedida.",
+    ],
     images: [
       "/projetos/theled-ai-capa.webp",
       "/projetos/theled-ai-detalhe-1.webp",
@@ -403,9 +415,17 @@ export const projects: Project[] = [
     status: null,
   },
   {
+    slug: "marshallsclub",
     name: "MarshallsClub",
+    period: "JUL — NOV 2026",
     summary:
       "PWA para Marshalls (comissários de pista) do Brasil e do exterior, acessível pelo navegador, sem depender de loja de aplicativos. Telas no Figma, front-end em Next.js e API com PostgreSQL, com login, cadastro e gestão de equipamentos.",
+    highlights: [
+      "Concebi e prototipei uma PWA mobile-first para Marshalls (comissários de pista) do Brasil e do exterior, com fluxos para celular e desktop acessíveis pelo navegador, sem depender de loja de aplicativos.",
+      "Projetei as telas no Figma e implementei o front-end em Next.js, TypeScript e Tailwind CSS, com fluxos de login, cadastro e gerenciamento de equipamentos em layout responsivo.",
+      "Arquitetei a solução com front-end e back-end em repositórios separados, dentro de uma organização no GitHub, e uma API conectada ao PostgreSQL, com migrações (migrations) de banco e testes de build.",
+      "Defini o escopo do protótipo a partir de dois objetivos: organizar os fluxos internos de voluntários e aproximar fãs de automobilismo dos bastidores das corridas.",
+    ],
     images: [
       "/projetos/marshallsclub-1.webp",
       "/projetos/marshallsclub-2.webp",
@@ -415,17 +435,32 @@ export const projects: Project[] = [
     status: "Em produção",
   },
   {
+    slug: "libralizei",
     name: "Libralizei",
+    period: "JAN — DEZ 2025",
     summary:
       "Plataforma web full stack feita em equipe de 4 pessoas, com autenticação e banco PostgreSQL com SQL sem ORM. Integra o MediaPipe a um pipeline em tempo real pela câmera, com 75% de precisão no reconhecimento de sinais, e foi testada com mais de 100 usuários.",
+    highlights: [
+      "Desenvolvi, em equipe de 4 pessoas, a plataforma web full stack, incluindo autenticação e login, e defini a arquitetura e a modelagem do banco PostgreSQL, com consultas SQL sem ORM.",
+      "Treinei a rede neural de reconhecimento de sinais e integrei o MediaPipe a um pipeline em tempo real pela câmera, alcançando 75% de precisão no reconhecimento de palavras escolhidas e letras do alfabeto.",
+      "Realizei testes presenciais com mais de 100 usuários e coletei 10 feedbacks online.",
+      "Recebi o feedback de um usuário que, pela primeira vez, conseguiu soletrar o próprio nome para a mãe, que tem deficiência auditiva.",
+    ],
     images: [],
     href: null,
     status: "Em produção",
   },
   {
+    slug: "oracle-discovery-data",
     name: "Oracle Discovery Data",
+    period: "SET 2024",
     summary:
       "Análise de mais de 1.000 dados reais coletados pela Oracle para uma pesquisa sobre o ODS 3 (Saúde e Bem-Estar), com dashboards interativos em BI. Apresentei também um protótipo de realidade aumentada para líderes da Oracle e para o presidente da Oracle no Brasil.",
+    highlights: [
+      "Desenvolvi a análise de mais de 1.000 dados reais coletados pela Oracle, integrando Python ao Oracle Analytics Cloud (OAC) para estruturar os indicadores de uma pesquisa sobre o ODS 3 (Saúde e Bem-Estar).",
+      "Dei suporte à apresentação dos dados por meio de dashboards interativos no OAC, traduzindo a análise em indicadores de Business Intelligence (BI) para a equipe e a liderança.",
+      "Apresentei, para líderes da Oracle e para o presidente da Oracle no Brasil, o protótipo de uma solução de realidade aumentada para exercícios físicos, recebendo elogios e a perspectiva de um possível novo negócio para o grupo.",
+    ],
     images: [
       "/projetos/oracle-discovery-data-1.webp",
       "/projetos/oracle-discovery-data-2.webp",
