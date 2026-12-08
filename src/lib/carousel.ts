@@ -11,45 +11,40 @@ function table(a: number, t: readonly [number, number, number]) {
   return t[2];
 }
 
-const PEEK_PX = [0, 30, 54] as const;
-const SCALE = [1, 0.96, 0.92] as const;
-const OPACITY = [1, 1, 0] as const;
-const VEIL = [0, 1, 1] as const;
-const TAB_SHIFT_PERCENT = 22;
+const SHIFT_PERCENT = [0, 72, 126] as const;
+const SCALE = [1, 0.84, 0.7] as const;
+const TILT_DEG = [0, 30, 44] as const;
+const VEIL = [0, 0.3, 0.75] as const;
 
 export type Frame = {
   card: { transform: string; opacity: string; zIndex: string; visibility: "visible" | "hidden" };
   veil: { opacity: string };
-  image: { transform: string };
   text: { opacity: string; transform: string };
-  tab: { opacity: string; transform: string; visibility: "visible" | "hidden" };
   active: boolean;
 };
 
 export function frame(off: number, spread = 1): Frame {
   const a = Math.abs(off);
+  const side = Math.sign(off);
   const active = a < 0.5;
   const z = String(Math.round(100 - a * 10));
-  const y = -table(a, PEEK_PX) * spread;
+  const x = side * table(a, SHIFT_PERCENT) * spread;
+  const tilt = -side * table(a, TILT_DEG) * spread;
   const scale = 1 - (1 - table(a, SCALE)) * spread;
+  const emerge = 1 - (1 - spread) * Math.min(1, a * 2);
+  const fade = a <= 1 ? 1 : Math.max(0, 1 - (a - 1) * 1.6);
 
   return {
     card: {
-      transform: `translate3d(0,${y.toFixed(2)}px,0) scale(${scale.toFixed(4)})`,
-      opacity: table(a, OPACITY).toFixed(3),
+      transform: `translate3d(${x.toFixed(3)}%,0,0) rotateY(${tilt.toFixed(3)}deg) scale(${scale.toFixed(4)})`,
+      opacity: (fade * emerge).toFixed(3),
       zIndex: z,
-      visibility: a < 1.99 ? "visible" : "hidden",
+      visibility: a < 1.625 ? "visible" : "hidden",
     },
     veil: { opacity: table(a, VEIL).toFixed(3) },
-    image: { transform: `translate3d(${(off * -4).toFixed(3)}%,0,0)` },
     text: {
       opacity: Math.max(0, 1 - a * 2.4).toFixed(3),
       transform: `translate3d(0,${(Math.min(a * 2.4, 1) * 22).toFixed(2)}px,0)`,
-    },
-    tab: {
-      opacity: (Math.min(1, a * 2) * spread).toFixed(3),
-      transform: `translate3d(${(off * TAB_SHIFT_PERCENT).toFixed(2)}%,0,0)`,
-      visibility: active ? "hidden" : "visible",
     },
     active,
   };
