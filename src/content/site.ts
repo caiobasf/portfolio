@@ -359,6 +359,33 @@ export const careerPage = {
   seeFull: "Veja toda minha experiência",
 };
 
+export type Roadmap = {
+  name: string;
+  status: string;
+  note: string;
+};
+
+export const studies = {
+  title: "Meus estudos",
+  description: "O que estou estudando agora e por onde estou indo.",
+  main: {
+    institution: "Harvard",
+    name: "CS50",
+    course: "Introdução à Ciência da Computação",
+    href: "https://cs50.harvard.edu/x/",
+    status: "Em andamento",
+    totalModules: 11,
+    completedModules: 0,
+    currentModule: "Módulo 1 · Scratch",
+    certificate: "O certificado verificável entra aqui quando eu concluir.",
+  },
+  roadmapsTitle: "Roadmaps",
+  roadmaps: [
+    { name: "[NOME DO ROADMAP]", status: "[STATUS]", note: "[Onde estou e o que vem a seguir.]" },
+    { name: "[NOME DO ROADMAP]", status: "[STATUS]", note: "[Onde estou e o que vem a seguir.]" },
+  ] satisfies Roadmap[],
+};
+
 export type VolunteerItem = {
   organization: string;
   role: string;
