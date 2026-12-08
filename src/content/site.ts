@@ -68,7 +68,8 @@ export const contact = {
 
 export const cookies = {
   rotulo: "Aviso de cookies",
-  pergunta: "Posso usar cookies para lembrar suas preferências e melhorar a sua experiência?",
+  pergunta: "Posso usar cookies para melhorar a sua experiência?",
+  info: "Só coleto o que você digita no formulário de contato (nome, e-mail e mensagem) e guardo a sua escolha de cookies no navegador.",
   aceitar: "Aceitar",
   recusar: "Recusar",
   definicoes: "Definições de cookies",

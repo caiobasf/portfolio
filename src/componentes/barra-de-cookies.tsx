@@ -14,10 +14,15 @@ const EVENTO = "cookies-escolha";
 const EVENTO_REDEFINIR = "cookies-redefinir";
 const TOTAL_BISCOITOS = 3;
 const MORDIDAS_POR_BISCOITO = 4;
-const TOTAL_MORDIDAS = TOTAL_BISCOITOS * MORDIDAS_POR_BISCOITO;
-const PASSO_MORDIDA_MS = 150;
 const ATRASO_DA_ENTRADA_MS = 400;
+const INICIO_MS = 350;
+const PASSO_MORDIDA_MS = 150;
+const DURACAO_MORDIDA_MS = 300;
+const FIM_DA_MASTIGACAO_MS =
+  INICIO_MS + (TOTAL_BISCOITOS * MORDIDAS_POR_BISCOITO - 1) * PASSO_MORDIDA_MS + DURACAO_MORDIDA_MS + 550;
 const ease = [0.76, 0, 0.24, 1] as const;
+
+type Ponto = { x: number; y: number };
 
 function mordida(graus: number, distancia: number, raio: number) {
   const angulo = (graus * Math.PI) / 180;
@@ -31,10 +36,16 @@ function mordida(graus: number, distancia: number, raio: number) {
 }
 
 const MORDIDAS = [
-  mordida(-40, 14.5, 4.6),
-  mordida(40, 12.5, 6.4),
+  mordida(-40, 14.5, 4.8),
+  mordida(40, 12.5, 6.6),
   mordida(200, 7, 9),
-  [{ cx: 16, cy: 16, r: 18, graus: 90 }],
+  [{ cx: 16, cy: 16, r: 19, graus: 90 }],
+];
+
+const MIGALHAS = [
+  { alcance: 9, desvio: -6, queda: 12 },
+  { alcance: 14, desvio: 0, queda: 18 },
+  { alcance: 19, desvio: 6, queda: 24 },
 ];
 
 type Variante = {
@@ -107,12 +118,11 @@ const VARIANTES: Variante[] = [
 
 function corpoDoBiscoito(ruido: number[]) {
   const n = ruido.length;
-  const pontos = ruido.map((d, i) => {
+  const pontos: Ponto[] = ruido.map((d, i) => {
     const angulo = (i / n) * Math.PI * 2;
     return { x: 16 + Math.cos(angulo) * (13.7 + d), y: 16 + Math.sin(angulo) * (13.7 + d) };
   });
-  const meio = (a: { x: number; y: number }, b: { x: number; y: number }) =>
-    `${((a.x + b.x) / 2).toFixed(2)} ${((a.y + b.y) / 2).toFixed(2)}`;
+  const meio = (a: Ponto, b: Ponto) => `${((a.x + b.x) / 2).toFixed(2)} ${((a.y + b.y) / 2).toFixed(2)}`;
   let d = `M${meio(pontos[n - 1], pontos[0])}`;
   for (let i = 0; i < n; i++) {
     const atual = pontos[i];
@@ -122,12 +132,6 @@ function corpoDoBiscoito(ruido: number[]) {
 }
 
 const CORPOS = VARIANTES.map((v) => corpoDoBiscoito(v.ruido));
-
-const GOTAS_DE_MIGALHA = [
-  { alcance: 10, desvio: -5 },
-  { alcance: 15, desvio: 0 },
-  { alcance: 20, desvio: 5 },
-];
 
 function lerEscolha(): Escolha | null {
   try {
@@ -168,25 +172,47 @@ function assinarBoasVindas(aviso: () => void) {
   return () => observador.disconnect();
 }
 
-function Biscoito({ estado, variante }: { estado: number; variante: number }) {
+function Biscoito({ indice, comendo }: { indice: number; comendo: boolean }) {
   const id = useId();
-  const v = VARIANTES[variante];
-  const buracos = MORDIDAS.slice(0, estado).flat();
-  const ultima = estado > 0 ? MORDIDAS[estado - 1][1] : null;
+  const v = VARIANTES[indice];
+  const primeiraMordida = indice * MORDIDAS_POR_BISCOITO;
 
   return (
-    <div key={estado} className={cn("relative size-9", estado > 0 && "biscoito-mordido")}>
+    <div
+      className={cn("relative size-11", comendo && "biscoito-mastigando")}
+      style={
+        {
+          "--inicio": `${INICIO_MS + primeiraMordida * PASSO_MORDIDA_MS}ms`,
+          "--passo": `${PASSO_MORDIDA_MS}ms`,
+        } as React.CSSProperties
+      }
+    >
       <svg viewBox="0 0 32 32" className="size-full" style={{ rotate: `${v.giro}deg` }} aria-hidden>
         <defs>
           <mask id={id}>
             <rect width="32" height="32" fill="white" />
-            {buracos.map((b, i) => (
-              <circle key={i} cx={b.cx} cy={b.cy} r={b.r} fill="black" />
-            ))}
+            {MORDIDAS.slice(0, MORDIDAS_POR_BISCOITO).map((circulos, k) =>
+              circulos.map((c, j) => (
+                <circle
+                  key={`${k}-${j}`}
+                  cx={c.cx}
+                  cy={c.cy}
+                  r={c.r}
+                  fill="black"
+                  className="mordida-circulo"
+                  style={
+                    {
+                      "--atraso": `${INICIO_MS + (primeiraMordida + k) * PASSO_MORDIDA_MS}ms`,
+                      "--duracao": `${DURACAO_MORDIDA_MS}ms`,
+                    } as React.CSSProperties
+                  }
+                />
+              )),
+            )}
           </mask>
         </defs>
         <g mask={`url(#${id})`}>
-          <path d={CORPOS[variante]} className="fill-fg" />
+          <path d={CORPOS[indice]} className="fill-fg" />
           <circle
             cx="16"
             cy="16"
@@ -215,24 +241,26 @@ function Biscoito({ estado, variante }: { estado: number; variante: number }) {
           ))}
         </g>
       </svg>
-      {ultima &&
-        GOTAS_DE_MIGALHA.map((g, i) => {
-          const rad = (ultima.graus * Math.PI) / 180;
-          return (
+      {comendo &&
+        MORDIDAS.slice(0, MORDIDAS_POR_BISCOITO).flatMap((circulos, k) => {
+          const centro = circulos[1];
+          const rad = (centro.graus * Math.PI) / 180;
+          return MIGALHAS.map((m, i) => (
             <span
-              key={i}
+              key={`${k}-${i}`}
               aria-hidden
               className="migalha absolute size-[3px] rounded-full bg-fg"
               style={
                 {
-                  left: `${(ultima.cx / 32) * 100}%`,
-                  top: `${(ultima.cy / 32) * 100}%`,
-                  "--mx": `${Math.cos(rad) * g.alcance + g.desvio}px`,
-                  "--my": `${Math.sin(rad) * g.alcance + 14}px`,
+                  left: `${(centro.cx / 32) * 100}%`,
+                  top: `${(centro.cy / 32) * 100}%`,
+                  "--mx": `${Math.cos(rad) * m.alcance + m.desvio}px`,
+                  "--my": `${Math.sin(rad) * m.alcance + m.queda}px`,
+                  "--atraso": `${INICIO_MS + (primeiraMordida + k) * PASSO_MORDIDA_MS + 40 * i}ms`,
                 } as React.CSSProperties
               }
             />
-          );
+          ));
         })}
     </div>
   );
@@ -266,7 +294,14 @@ function Confirmacao({ tipo }: { tipo: Escolha }) {
 
 function Lixeira({ tampaRef }: { tampaRef: React.RefObject<SVGGElement | null> }) {
   return (
-    <svg viewBox="0 0 28 32" className="size-full" aria-hidden fill="none" strokeLinecap="round" strokeLinejoin="round">
+    <svg
+      viewBox="0 0 28 32"
+      className="size-full overflow-visible"
+      aria-hidden
+      fill="none"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
       <path
         d="M5 11 7 28.5A2 2 0 0 0 9 30.5H19A2 2 0 0 0 21 28.5L23 11Z"
         className="fill-bg stroke-fg"
@@ -289,7 +324,6 @@ export function BarraDeCookies() {
     () => false,
   );
   const [fase, setFase] = useState<Fase>("pergunta");
-  const [mordidas, setMordidas] = useState(0);
   const barraRef = useRef<HTMLElement>(null);
   const biscoitosRef = useRef<(HTMLDivElement | null)[]>([]);
   const ranhuraRef = useRef<HTMLDivElement>(null);
@@ -317,30 +351,16 @@ export function BarraDeCookies() {
   }, [visivel]);
 
   useEffect(() => {
-    const reiniciar = () => {
-      setFase("pergunta");
-      setMordidas(0);
-    };
+    const reiniciar = () => setFase("pergunta");
     window.addEventListener(EVENTO_REDEFINIR, reiniciar);
     return () => window.removeEventListener(EVENTO_REDEFINIR, reiniciar);
   }, []);
 
   useEffect(() => {
     if (fase !== "aceitando") return;
-    let passo = 0;
-    const intervalo = setInterval(() => {
-      passo += 1;
-      setMordidas(passo);
-      if (passo >= TOTAL_MORDIDAS) clearInterval(intervalo);
-    }, PASSO_MORDIDA_MS);
-    return () => clearInterval(intervalo);
-  }, [fase]);
-
-  useEffect(() => {
-    if (mordidas < TOTAL_MORDIDAS) return;
-    const espera = setTimeout(() => setFase("fim"), 700);
+    const espera = setTimeout(() => setFase("fim"), FIM_DA_MASTIGACAO_MS);
     return () => clearTimeout(espera);
-  }, [mordidas]);
+  }, [fase]);
 
   useEffect(() => {
     if (fase !== "recusando") return;
@@ -349,15 +369,33 @@ export function BarraDeCookies() {
     const lixo = lixoRef.current;
     const ranhura = ranhuraRef.current;
     const animacoes: { stop: () => void }[] = [];
+    const temporizadores: ReturnType<typeof setTimeout>[] = [];
 
-    const esperar = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+    const esperar = (ms: number) =>
+      new Promise<void>((resolve) => {
+        temporizadores.push(setTimeout(resolve, ms));
+      });
+
+    const quicar = () => {
+      if (!lixo) return;
+      animacoes.push(
+        animate(lixo, { scaleX: [1, 1.12, 0.96, 1], scaleY: [1, 0.84, 1.06, 1] }, { duration: 0.42, ease: "easeOut" }),
+      );
+    };
 
     const jogar = async () => {
       if (!lixo || !ranhura) return;
+      await esperar(INICIO_MS + 150);
+      if (cancelado) return;
       tampa?.toggleAttribute("data-aberta", true);
+      await esperar(450);
+      if (cancelado) return;
+
       const alvo = ranhura.getBoundingClientRect();
       const alvoX = alvo.left + alvo.width / 2;
-      const alvoY = alvo.top + 19;
+      const alvoY = alvo.top + alvo.height * 0.55;
+      const duracao = 0.85;
+      const tempos = [0, 0.14, 0.52, 1];
 
       await Promise.all(
         biscoitosRef.current.map(async (el, i) => {
@@ -365,35 +403,44 @@ export function BarraDeCookies() {
           const origem = el.getBoundingClientRect();
           const dx = alvoX - (origem.left + origem.width / 2);
           const dy = alvoY - (origem.top + origem.height / 2);
-          const voo = animate(
-            el,
-            {
-              x: [0, dx],
-              y: [0, -44, dy],
-              rotate: [0, 300 + i * 60],
-              scale: [1, 0.55],
-              opacity: [1, 1, 0],
-            },
-            {
-              delay: 0.35 + i * 0.24,
-              duration: 0.6,
-              x: { duration: 0.6, ease: "linear" },
-              y: { duration: 0.6, times: [0, 0.42, 1], ease: ["easeOut", "easeIn"] },
-              rotate: { duration: 0.6, ease: "linear" },
-              scale: { duration: 0.6, ease: "easeIn" },
-              opacity: { duration: 0.6, times: [0, 0.8, 1], ease: "linear" },
-            },
+          const atraso = i * 0.2;
+          const faixa = (ease: unknown) => ({ duration: duracao, delay: atraso, times: tempos, ease });
+
+          animacoes.push(
+            animate(
+              el,
+              {
+                x: [0, 0, dx * 0.442, dx],
+                y: [0, 5, -64, dy],
+                rotate: [0, 0, 150 + i * 30, 330 + i * 50],
+                scale: [1, 1, 1, 0.5],
+                scaleX: [1, 1.14, 0.96, 1],
+                scaleY: [1, 0.74, 1.1, 1],
+              },
+              {
+                x: faixa("linear"),
+                y: faixa(["easeInOut", "easeOut", "easeIn"]),
+                rotate: faixa("linear"),
+                scale: faixa("easeIn"),
+                scaleX: faixa("easeOut"),
+                scaleY: faixa("easeOut"),
+              } as never,
+            ),
           );
-          animacoes.push(voo);
-          await voo;
+
+          await esperar((atraso + duracao * 0.9) * 1000);
           if (cancelado) return;
-          animacoes.push(animate(lixo, { scale: [1, 1.14, 1] }, { duration: 0.2 }));
+          quicar();
         }),
       );
       if (cancelado) return;
-      await esperar(250);
+      await esperar(380);
+      if (cancelado) return;
       tampa?.removeAttribute("data-aberta");
-      await esperar(650);
+      await esperar(500);
+      if (cancelado) return;
+      animacoes.push(animate(ranhura, { opacity: [1, 0], y: [0, 8], scale: [1, 0.8] }, { duration: 0.35, ease: "easeIn" }));
+      await esperar(550);
       if (!cancelado) setFase("fim");
     };
 
@@ -401,6 +448,7 @@ export function BarraDeCookies() {
 
     return () => {
       cancelado = true;
+      temporizadores.forEach(clearTimeout);
       animacoes.forEach((a) => a.stop());
     };
   }, [fase]);
@@ -411,8 +459,8 @@ export function BarraDeCookies() {
     setFase(escolha === "aceitos" ? "aceitando" : "recusando");
   };
 
-  const texto = fase === "aceitando" ? cookies.aceitos : fase === "recusando" ? cookies.recusados : cookies.pergunta;
   const ocupado = fase !== "pergunta";
+  const legenda = fase === "aceitando" ? cookies.aceitos : fase === "recusando" ? cookies.recusados : "";
 
   return (
     <AnimatePresence>
@@ -427,53 +475,60 @@ export function BarraDeCookies() {
           transition={{ duration: 0.55, ease, delay: fase === "pergunta" ? ATRASO_DA_ENTRADA_MS / 1000 : 0 }}
           className="fixed inset-x-0 bottom-0 z-[46] border-t border-line bg-glass"
         >
-          <div className="mx-auto flex w-full max-w-[1064px] flex-col gap-4 px-5 py-4 sm:flex-row sm:items-center sm:gap-6">
-            <div aria-hidden className="flex h-10 shrink-0 items-center">
-              <div className="flex gap-1.5">
-                {Array.from({ length: TOTAL_BISCOITOS }, (_, i) => (
-                  <div
-                    key={i}
-                    ref={(el) => {
-                      biscoitosRef.current[i] = el;
-                    }}
-                  >
-                    <Biscoito
-                      variante={i}
-                      estado={fase === "aceitando" ? Math.min(Math.max(mordidas - i * MORDIDAS_POR_BISCOITO, 0), MORDIDAS_POR_BISCOITO) : 0}
-                    />
-                  </div>
-                ))}
-              </div>
+          <div className="mx-auto flex w-full max-w-[1064px] flex-col gap-4 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
+            <div className="grid min-w-0 flex-1 items-center [&>*]:col-start-1 [&>*]:row-start-1">
               <div
-                ref={ranhuraRef}
+                aria-hidden={ocupado || undefined}
                 className={cn(
-                  "ml-10 h-10 w-8 transition-[opacity,translate] duration-300 ease-out",
-                  fase === "recusando" ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0",
+                  "flex min-w-0 flex-wrap items-center gap-x-5 gap-y-3 transition-[opacity,transform] duration-300 ease-out",
+                  ocupado && "pointer-events-none -translate-y-2 opacity-0",
                 )}
               >
-                <div ref={lixoRef} className="size-full">
-                  <Lixeira tampaRef={tampaRef} />
+                <div className="min-w-[220px] flex-1">
+                  <p className="text-[15px] leading-snug font-medium">{cookies.pergunta}</p>
+                  <p className="mt-1 text-[13px] leading-snug text-fg-muted">{cookies.info}</p>
                 </div>
+                <Link
+                  href="/privacidade"
+                  tabIndex={ocupado ? -1 : undefined}
+                  className="inline-flex h-8 shrink-0 items-center rounded-full border border-line px-3.5 text-[13px] font-medium transition-colors hover:bg-chip"
+                >
+                  {cookies.definicoes}
+                </Link>
+              </div>
+
+              <div
+                className={cn(
+                  "flex min-h-12 min-w-0 items-center gap-5 transition-[opacity,transform] duration-300 ease-out",
+                  ocupado ? "translate-y-0 opacity-100 delay-150" : "pointer-events-none translate-y-2 opacity-0",
+                )}
+              >
+                <div aria-hidden className="flex shrink-0 gap-2">
+                  {Array.from({ length: TOTAL_BISCOITOS }, (_, i) => (
+                    <div
+                      key={i}
+                      ref={(el) => {
+                        biscoitosRef.current[i] = el;
+                      }}
+                    >
+                      <Biscoito indice={i} comendo={fase === "aceitando"} />
+                    </div>
+                  ))}
+                </div>
+                {fase === "recusando" && (
+                  <div ref={ranhuraRef} aria-hidden className="lixeira-entra h-12 w-11 shrink-0">
+                    <div ref={lixoRef} className="size-full">
+                      <Lixeira tampaRef={tampaRef} />
+                    </div>
+                  </div>
+                )}
+                <p aria-live="polite" className="min-w-0 flex-1 text-[15px] leading-snug font-medium">
+                  {legenda}
+                </p>
               </div>
             </div>
 
-            <p aria-live="polite" className="min-w-0 flex-1 text-[15px] leading-snug">
-              {texto}
-            </p>
-
-            <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:gap-5">
-              <Link
-                href="/privacidade"
-                tabIndex={ocupado ? -1 : undefined}
-                aria-hidden={ocupado || undefined}
-                className={cn(
-                  "rounded text-center text-sm font-medium underline decoration-fg-muted underline-offset-4 transition-[opacity,color] duration-300 hover:decoration-fg",
-                  ocupado && "pointer-events-none opacity-0",
-                )}
-              >
-                {cookies.definicoes}
-              </Link>
-              <div className="flex gap-2.5">
+            <div className="flex shrink-0 gap-2.5">
               {(["recusados", "aceitos"] as const).map((qual) => {
                 const escolhido = ocupado && (qual === "aceitos") === (fase === "aceitando");
                 const rotulo = qual === "aceitos" ? cookies.aceitar : cookies.recusar;
@@ -503,7 +558,6 @@ export function BarraDeCookies() {
                   </button>
                 );
               })}
-              </div>
             </div>
           </div>
         </motion.section>
