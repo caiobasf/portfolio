@@ -24,9 +24,9 @@ export function SecaoCarreira() {
         <div data-botao-carreira className="mt-8 w-fit">
           <Link
             href="/carreira"
-            className="group inline-flex h-14 items-center rounded-full bg-fg px-8 text-base font-semibold whitespace-nowrap text-on-fg transition-opacity hover:opacity-85"
+            className="group inline-flex h-14 items-center rounded-full bg-fg px-8 text-base font-semibold whitespace-nowrap text-on-fg"
           >
-            <span className="underline-offset-4 group-hover:underline group-focus-visible:underline">
+            <span className="relative inline-block leading-5 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-500 after:ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:after:scale-x-100 group-focus-visible:after:scale-x-100">
               {careerPage.seeFull}
             </span>
           </Link>
