@@ -455,7 +455,7 @@ export const projects: Project[] = [
       { slug: "visualizacaodedados", name: "Visualização de Dados" },
       { slug: "bi", name: "Business Intelligence" },
     ],
-    href: "[LINK DO PROJETO]",
+    href: "https://www.oraclefoundation.org/",
   },
 ];
 
