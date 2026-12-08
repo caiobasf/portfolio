@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { frame, mod, wrapOffset } from "@/lib/carousel";
 import { projects, type Project } from "@/content/site";
-import { FaixaDeTecnologias } from "@/app/_componentes/faixa-de-tecnologias";
 import { GaleriaDoProjeto } from "@/app/_componentes/galeria-do-projeto";
 import { BotaoSublinhado } from "@/componentes/botao-sublinhado";
 import { cn } from "@/lib/cn";
@@ -113,7 +112,7 @@ function ProjectCard({
           </div>
         </div>
 
-        <div data-text style={f.text} className="flex min-h-0 min-w-0 flex-col justify-between p-5 md:p-9">
+        <div data-text style={f.text} className="flex min-h-0 min-w-0 flex-col justify-center gap-7 p-5 md:p-9">
           <div>
             <h3 className="font-display text-[26px] leading-[1.08] font-bold tracking-[-0.025em] [font-stretch:108%] md:text-[32px]">
               {project.name}
@@ -134,18 +133,15 @@ function ProjectCard({
               {project.summary}
             </p>
           </div>
-          <div className="flex flex-col gap-5">
-            <FaixaDeTecnologias stack={project.stack} />
-            <div className="self-start">
-              <BotaoSublinhado
-                href={link}
-                target={link ? "_blank" : undefined}
-                rel={link ? "noreferrer" : undefined}
-                aria-disabled={link ? undefined : true}
-              >
-                Ver projeto completo
-              </BotaoSublinhado>
-            </div>
+          <div className="self-start">
+            <BotaoSublinhado
+              href={link}
+              target={link ? "_blank" : undefined}
+              rel={link ? "noreferrer" : undefined}
+              aria-disabled={link ? undefined : true}
+            >
+              Ver projeto completo
+            </BotaoSublinhado>
           </div>
         </div>
       </div>

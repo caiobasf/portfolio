@@ -381,13 +381,10 @@ export const volunteeringPage = {
   description: "[CONTEXTO] Uma linha sobre o que move você fora do trabalho.",
 };
 
-export type StackItem = { slug: string; name: string };
-
 export type Project = {
   name: string;
   summary: string;
   images: string[];
-  stack: StackItem[];
   href: string;
 };
 
@@ -401,13 +398,6 @@ export const projects: Project[] = [
       "/projetos/theled-ai-detalhe-1.webp",
       "/projetos/theled-ai-detalhe-2.webp",
     ],
-    stack: [
-      { slug: "nextdotjs", name: "Next.js" },
-      { slug: "typescript", name: "TypeScript" },
-      { slug: "postgresql", name: "PostgreSQL" },
-      { slug: "microsoftgraph", name: "Microsoft Graph" },
-      { slug: "deepseek", name: "API DeepSeek" },
-    ],
     href: "https://theled.ai/",
   },
   {
@@ -415,14 +405,6 @@ export const projects: Project[] = [
     summary:
       "PWA para Marshalls (comissários de pista) do Brasil e do exterior, acessível pelo navegador, sem depender de loja de aplicativos. Telas no Figma, front-end em Next.js e API com PostgreSQL, com login, cadastro e gestão de equipamentos.",
     images: [],
-    stack: [
-      { slug: "nextdotjs", name: "Next.js" },
-      { slug: "typescript", name: "TypeScript" },
-      { slug: "tailwindcss", name: "Tailwind CSS" },
-      { slug: "postgresql", name: "PostgreSQL" },
-      { slug: "pwa", name: "PWA" },
-      { slug: "figma", name: "Figma" },
-    ],
     href: "[LINK DO PROJETO]",
   },
   {
@@ -430,14 +412,6 @@ export const projects: Project[] = [
     summary:
       "Plataforma web full stack feita em equipe de 4 pessoas, com autenticação e banco PostgreSQL com SQL sem ORM. Integra o MediaPipe a um pipeline em tempo real pela câmera, com 75% de precisão no reconhecimento de sinais, e foi testada com mais de 100 usuários.",
     images: [],
-    stack: [
-      { slug: "typescript", name: "TypeScript" },
-      { slug: "nextdotjs", name: "Next.js" },
-      { slug: "react", name: "React" },
-      { slug: "nodedotjs", name: "Node.js" },
-      { slug: "postgresql", name: "PostgreSQL" },
-      { slug: "mediapipe", name: "MediaPipe" },
-    ],
     href: "[LINK DO PROJETO]",
   },
   {
@@ -448,12 +422,6 @@ export const projects: Project[] = [
       "/projetos/oracle-discovery-data-1.webp",
       "/projetos/oracle-discovery-data-2.webp",
       "/projetos/oracle-discovery-data-3.webp",
-    ],
-    stack: [
-      { slug: "python", name: "Python" },
-      { slug: "oracleanalytics", name: "Oracle Analytics Cloud" },
-      { slug: "visualizacaodedados", name: "Visualização de Dados" },
-      { slug: "bi", name: "Business Intelligence" },
     ],
     href: "https://www.oraclefoundation.org/",
   },

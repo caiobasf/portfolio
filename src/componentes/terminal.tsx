@@ -95,7 +95,7 @@ export function Terminal() {
         print("out", ...career.map((c) => `  ${c.period.padEnd(16)} ${c.role} @ ${c.company}`));
         return go("/#carreira", "carreira");
       case "projetos":
-        print("out", ...projects.map((p) => `  ${p.name.padEnd(14)} [${p.stack.map((s) => s.name).join(", ")}]`));
+        print("out", ...projects.map((p) => `  ${p.name}`));
         return go("/#projetos", "projetos");
       case "voluntariado":
         print("out", ...volunteering.map((v) => `  ${v.period.padEnd(14)} ${v.role} @ ${v.organization}`));

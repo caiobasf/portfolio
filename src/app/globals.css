@@ -133,18 +133,6 @@ html.lenis body {
     transform: none;
   }
 }
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-.marquee-track {
-  animation: marquee 16s linear infinite;
-}
-.marquee-track[data-paused],
-[inert] .marquee-track {
-  animation-play-state: paused;
-}
 .page-in {
   animation: page-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
