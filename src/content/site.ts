@@ -35,6 +35,17 @@ export const notFoundPage = {
   back: "Voltar para o início",
 };
 
+export const search = {
+  trigger: "Pesquisar",
+  label: "Pesquisar no site",
+  placeholder: "Busque por projeto, empresa, tecnologia…",
+  sections: "Ir para a seção",
+  empty: "Nada encontrado para",
+  emptyHint: "Tente outra palavra, como Next.js, THE LED, PostgreSQL ou CS50.",
+  close: "Fechar pesquisa",
+  hints: { navigate: "navegar", open: "abrir", close: "fechar" },
+};
+
 export type NavItem = { label: string; href: string };
 
 export const nav: NavItem[] = [
