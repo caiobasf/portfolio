@@ -80,7 +80,7 @@ export function Apresentacao() {
           </a>
         </div>
 
-        <div ref={moldura} className="will-change-transform lg:justify-self-center">
+        <div ref={moldura} className="will-change-transform lg:justify-self-end">
           <figure className="relative aspect-[2/3] w-[min(76vw,340px)] overflow-hidden rounded-3xl border border-line bg-chip lg:h-[min(66dvh,700px)] lg:w-auto">
             <img
               ref={foto}
