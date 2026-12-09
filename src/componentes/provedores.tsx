@@ -20,18 +20,14 @@ export const preloadScript = `
 
 type UICtx = {
   chatOpen: boolean;
-  terminalOpen: boolean;
   setChatOpen: (v: boolean) => void;
-  setTerminalOpen: (v: boolean) => void;
   toggleChat: () => void;
-  toggleTerminal: () => void;
 };
 const UIContext = createContext<UICtx | null>(null);
 
 export function Provedores({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<Theme>("light");
   const [chatOpen, setChatOpen] = useState(false);
-  const [terminalOpen, setTerminalOpen] = useState(false);
 
   useEffect(() => {
     setThemeState(document.documentElement.classList.contains("dark") ? "dark" : "light");
@@ -49,36 +45,22 @@ export function Provedores({ children }: { children: React.ReactNode }) {
     setTheme(document.documentElement.classList.contains("dark") ? "light" : "dark");
   }, [setTheme]);
 
-  const openChat = useCallback((v: boolean) => {
-    setChatOpen(v);
-    if (v) setTerminalOpen(false);
-  }, []);
-  const openTerminal = useCallback((v: boolean) => {
-    setTerminalOpen(v);
-    if (v) setChatOpen(false);
-  }, []);
-  const toggleChat = useCallback(() => openChat(!chatOpen), [openChat, chatOpen]);
-  const toggleTerminal = useCallback(() => openTerminal(!terminalOpen), [openTerminal, terminalOpen]);
+  const toggleChat = useCallback(() => setChatOpen((aberto) => !aberto), []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         toggleChat();
-      } else if (e.ctrlKey && !e.metaKey && !e.altKey && (e.code === "Backquote" || e.key === "`")) {
-        e.preventDefault();
-        toggleTerminal();
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [toggleChat, toggleTerminal]);
+  }, [toggleChat]);
 
   return (
     <ThemeContext.Provider value={{ theme, setTheme, toggleTheme }}>
-      <UIContext.Provider
-        value={{ chatOpen, terminalOpen, setChatOpen: openChat, setTerminalOpen: openTerminal, toggleChat, toggleTerminal }}
-      >
+      <UIContext.Provider value={{ chatOpen, setChatOpen, toggleChat }}>
         <RolagemSuave />
         {children}
       </UIContext.Provider>

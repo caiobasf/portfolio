@@ -570,8 +570,3 @@ export const chat = {
   fallback:
     "Ainda não sei responder isso — sou só um chat com respostas prontas. Tente uma das sugestões abaixo.",
 };
-
-export const terminalBanner = [
-  `caiobasf os v0.1 — digite "help" para ver os comandos.`,
-  `dica: alguns comandos não aparecem no help. 👀`,
-];

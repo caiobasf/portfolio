@@ -1,6 +1,6 @@
 # CAIOBASF
 
-Portfólio de Caio Ferreira, desenvolvedor fullstack. A landing tem animações presas à rolagem, tema claro e escuro e um terminal que abre pelo teclado. Sobre e voluntariado têm página própria.
+Portfólio de Caio Ferreira, desenvolvedor fullstack. A landing tem animações presas à rolagem e tema claro e escuro. Sobre e voluntariado têm página própria.
 
 ![Landing do portfólio](screenshots/hero.png)
 
@@ -16,15 +16,11 @@ Canais diretos e um formulário. O envio passa pelo Resend e, sem a chave config
 
 ![Seção de contato](screenshots/contato.png)
 
-## Conversa e terminal
+## Conversa
 
-Dois atalhos de teclado para quem quiser explorar.
+A conversa rápida abre com `Ctrl + K` (`⌘ K`) e responde perguntas prontas sobre mim, avisando que não é IA.
 
-| `Ctrl + K` (`⌘ K`): conversa rápida | ``Ctrl + ` ``: terminal |
-| --- | --- |
-| ![Conversa rápida](screenshots/conversa.png) | ![Terminal](screenshots/terminal.png) |
-
-A conversa responde perguntas prontas sobre mim e avisa que não é IA. O terminal tem `whoami`, `social`, `theme`, `history` e outros comandos, e alguns nem aparecem no `help`.
+![Conversa rápida](screenshots/conversa.png)
 
 ## Menu e tema
 
