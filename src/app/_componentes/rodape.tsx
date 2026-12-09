@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { profile } from "@/content/site";
 
@@ -18,9 +17,6 @@ export function Rodape() {
         <p suppressHydrationWarning>
           © {year} {profile.name}. Todos os direitos reservados.
         </p>
-        <Link href="/privacidade" className="underline-offset-4 transition-colors hover:text-fg hover:underline">
-          Privacidade e cookies
-        </Link>
       </div>
     </footer>
   );

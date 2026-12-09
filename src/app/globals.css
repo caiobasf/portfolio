@@ -257,11 +257,6 @@ html.lenis body {
   }
 }
 
-[data-dock] {
-  transform: translateY(calc(var(--barra-cookies, 0px) * -1));
-  transition: transform 0.55s cubic-bezier(0.76, 0, 0.24, 1);
-}
-
 @keyframes mastiga {
   0% {
     transform: scale(1) rotate(0);

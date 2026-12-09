@@ -4,7 +4,6 @@ import { useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { contact, socials, type SocialKey } from "@/content/site";
 import { IconeGitHub, IconeGmail, IconeInstagram, IconeLinkedIn } from "@/componentes/icones";
-import { FormularioContato } from "@/app/_componentes/formulario-contato";
 import { gsap, useGSAP } from "@/lib/gsap";
 
 const icons: Record<SocialKey, React.ComponentType<{ className?: string }>> = {
@@ -132,18 +131,18 @@ export function SecaoContato() {
       aria-labelledby="contato-titulo"
       className="mx-auto w-full max-w-[1320px] px-5 pt-[140px] pb-[120px] lg:px-12"
     >
-      <div data-lock>
-        <h2
-          id="contato-titulo"
-          className="font-display text-[clamp(32px,4.4vw,58px)] leading-[1.04] tracking-[-0.03em] [font-stretch:112%]"
-        >
-          <span className="block font-light">{contact.titleLight}</span>
-          <span className="block font-extrabold">{contact.titleStrong}</span>
-        </h2>
-      </div>
+      <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-start lg:gap-20">
+        <div data-lock>
+          <h2
+            id="contato-titulo"
+            className="font-display text-[clamp(32px,4.4vw,58px)] leading-[1.04] tracking-[-0.03em] [font-stretch:112%]"
+          >
+            <span className="block font-light">{contact.titleLight}</span>
+            <span className="block font-extrabold">{contact.titleStrong}</span>
+          </h2>
+        </div>
 
-      <div className="mt-14 flex flex-wrap items-start gap-6">
-        <div className="min-w-0 flex-[1_1_380px]">
+        <div className="mt-14 min-w-0 lg:mt-3">
           <ul className="border-t border-line">
             {contact.channels.map((c) => {
               const Icon = icons[c.key];
@@ -185,10 +184,6 @@ export function SecaoContato() {
               );
             })}
           </ul>
-        </div>
-
-        <div data-lock="section" className="relative min-w-0 flex-[1_1_380px]">
-          <FormularioContato />
         </div>
       </div>
     </section>

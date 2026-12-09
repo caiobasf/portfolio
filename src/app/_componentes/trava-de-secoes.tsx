@@ -10,9 +10,8 @@ const posicaoAlinhadaComDoca = () => {
   const doca = document.querySelector<HTMLElement>("[data-dock]");
   if (!botao || !doca || !window.matchMedia("(min-width: 1024px)").matches) return null;
   const caixa = botao.getBoundingClientRect();
-  const barra = parseFloat(document.documentElement.style.getPropertyValue("--barra-cookies")) || 0;
   const centroDoBotao = caixa.top + window.scrollY + caixa.height / 2;
-  const centroDaDoca = doca.offsetTop + doca.offsetHeight / 2 - barra;
+  const centroDaDoca = doca.offsetTop + doca.offsetHeight / 2;
   return centroDoBotao - centroDaDoca;
 };
 
