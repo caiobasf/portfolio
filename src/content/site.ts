@@ -22,10 +22,10 @@ export const hero = {
 export type NavItem = { label: string; href: string };
 
 export const nav: NavItem[] = [
-  { label: "Sobre", href: "/sobre" },
-  { label: "Carreira", href: "/#carreira" },
   { label: "Projetos", href: "/#projetos" },
-  { label: "Voluntariado", href: "/voluntariado" },
+  { label: "Carreira", href: "/#carreira" },
+  { label: "Estudos", href: "/#estudos" },
+  { label: "Contato", href: "/#contato" },
 ];
 
 export type SocialKey = "github" | "linkedin" | "gmail" | "instagram";
@@ -353,10 +353,9 @@ export const career: CareerItem[] = [
 export const careerPage = {
   eyebrow: "carreira",
   title: "Por onde passei",
-  fullTitle: "Carreira completa",
-  fullDescription: "Tudo o que fiz em cada empresa, sem resumo.",
   resume: "Baixar currículo (PDF)",
   seeFull: "Veja toda minha experiência",
+  seeLess: "Mostrar só o resumo",
 };
 
 export type Roadmap = {
@@ -384,30 +383,7 @@ export const studies = {
   ] satisfies Roadmap[],
 };
 
-export type VolunteerItem = {
-  organization: string;
-  role: string;
-  period: string;
-  highlights: string[];
-};
-
-export const volunteering: VolunteerItem[] = [
-  {
-    organization: "[ORGANIZAÇÃO]",
-    role: "[FUNÇÃO]",
-    period: "[ANO] — [ANO]",
-    highlights: ["[O que você fez e o que mudou por causa disso.]"],
-  },
-];
-
-export const volunteeringPage = {
-  eyebrow: "voluntariado",
-  title: "Trabalho voluntário",
-  description: "[CONTEXTO] Uma linha sobre o que move você fora do trabalho.",
-};
-
 export type Project = {
-  slug: string;
   name: string;
   period: string;
   summary: string;
@@ -419,7 +395,6 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "the-led-ai",
     name: "THE LED AI",
     period: "MAI 2026 — PRESENTE",
     summary:
@@ -440,7 +415,6 @@ export const projects: Project[] = [
     status: null,
   },
   {
-    slug: "marshallsclub",
     name: "MarshallsClub",
     period: "JUL — NOV 2026",
     summary:
@@ -460,7 +434,6 @@ export const projects: Project[] = [
     status: "Em produção",
   },
   {
-    slug: "libralizei",
     name: "Libralizei",
     period: "JAN — DEZ 2025",
     summary:
@@ -480,7 +453,6 @@ export const projects: Project[] = [
     status: "Em produção",
   },
   {
-    slug: "oracle-discovery-data",
     name: "Oracle Discovery Data",
     period: "SET 2024",
     summary:
@@ -514,7 +486,6 @@ const chatIntents: ChatIntent[] = [
     suggestion: "Quem é você?",
     keywords: ["quem", "sobre", "apresenta", "bio", "nome", "idade"],
     answer: `Sou ${profile.name}, ${profile.role.toLowerCase()} no ${profile.location}. ${profile.bio}`,
-    link: { label: "Ver bio completa", href: "/sobre" },
   },
   {
     id: "carreira",
@@ -535,12 +506,6 @@ const chatIntents: ChatIntent[] = [
     suggestion: "Qual sua stack?",
     keywords: ["stack", "tecnologia", "linguagem", "ferramenta", "react", "next", "typescript"],
     answer: "[STACK] Liste aqui suas principais tecnologias.",
-  },
-  {
-    id: "voluntariado",
-    keywords: ["volunt", "ong", "social", "comunidade"],
-    answer: "Também faço trabalhos voluntários — estão todos na página de voluntariado.",
-    link: { label: "Abrir voluntariado", href: "/voluntariado" },
   },
   {
     id: "contato",

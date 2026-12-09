@@ -5,7 +5,6 @@ import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { frame, mod, wrapOffset } from "@/lib/carousel";
 import { projects, type Project } from "@/content/site";
 import { GaleriaDoProjeto } from "@/app/_componentes/galeria-do-projeto";
-import { BotaoSublinhado } from "@/componentes/botao-sublinhado";
 import { cn } from "@/lib/cn";
 
 const N = projects.length;
@@ -143,9 +142,6 @@ function ProjectCard({
           <p className="text-[15px] leading-6 text-fg-muted md:text-base md:leading-[25px]">
             {project.summary}
           </p>
-          <div className="mt-9 self-start lg:mt-14">
-            <BotaoSublinhado href={`/projetos/${project.slug}`}>Ver projeto completo</BotaoSublinhado>
-          </div>
         </div>
       </div>
 
