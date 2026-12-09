@@ -5,7 +5,7 @@ function CartaoDeProjeto({ project, index }: { project: Project; index: number }
   const link = project.href ?? undefined;
 
   return (
-    <article data-lock className="rounded-3xl border border-line bg-bg-elevated p-2.5 md:p-3">
+    <article data-lock className="relative h-full rounded-3xl border border-line bg-bg-elevated p-2.5 md:p-3">
       <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-chip">
         <GaleriaDoProjeto imagens={project.images} nome={project.name} ativa />
         <span className="pointer-events-none absolute top-3 left-3 z-10 rounded-full bg-bg px-3.5 py-1.5 text-[13px] leading-4 font-medium">
@@ -21,23 +21,31 @@ function CartaoDeProjeto({ project, index }: { project: Project; index: number }
           <span className="font-mono text-xs text-fg-muted">{String(index + 1).padStart(2, "0")}</span>
         </div>
 
-        <p className="mt-2.5 text-[15px] leading-6 text-fg-muted">{project.summary}</p>
-
         {link ? (
           <a
             href={link}
             target="_blank"
             rel="noreferrer"
-            className="mt-4 inline-block font-mono text-xs tracking-[0.04em] break-all text-fg-muted underline underline-offset-4 hover:text-fg"
+            className="mt-1.5 inline-block font-mono text-xs tracking-[0.04em] break-all text-fg-muted underline underline-offset-4 hover:text-fg"
           >
             {link.replace(/^https?:\/\//, "")}
           </a>
         ) : (
           project.status && (
-            <p className="mt-4 font-mono text-xs tracking-[0.04em] text-fg-muted">{project.status}</p>
+            <p className="mt-1.5 font-mono text-xs tracking-[0.04em] text-fg-muted">{project.status}</p>
           )
         )}
+
+        <p className="mt-4 line-clamp-(--linhas) min-h-[calc(var(--linhas)*1.5rem)] text-[15px] leading-6 text-fg-muted">
+          {project.summary}
+        </p>
       </div>
+
+      <span
+        data-veu
+        aria-hidden
+        className="pointer-events-none absolute inset-0 z-20 rounded-3xl bg-scrim opacity-0 transition-opacity duration-300"
+      />
     </article>
   );
 }
@@ -55,7 +63,7 @@ export function SecaoProjetos() {
           </h2>
         </div>
 
-        <ul className="mt-10 grid gap-5 md:grid-cols-2 lg:gap-6">
+        <ul className="mt-10 grid gap-5 [--linhas:9] min-[22.5rem]:[--linhas:7] min-[30rem]:[--linhas:5] sm:[--linhas:4] md:grid-cols-2 md:[--linhas:7] min-[55rem]:[--linhas:6] lg:gap-6 lg:[--linhas:5] xl:[--linhas:4] [&:has(li:is(:hover,:focus-within))>li:not(:hover,:focus-within)_[data-veu]]:opacity-100">
           {projects.map((project, i) => (
             <li key={project.name} className="min-w-0">
               <CartaoDeProjeto project={project} index={i} />
