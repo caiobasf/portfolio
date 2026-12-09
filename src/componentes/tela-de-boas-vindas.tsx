@@ -37,14 +37,18 @@ export function TelaDeBoasVindas() {
     const start = performance.now();
     let raf = 0;
     let lastIndex = 0;
+    let lastValue = -1;
     let exitTimer: ReturnType<typeof setTimeout>;
 
     const tick = (now: number) => {
       const t = now - start;
       const p = Math.min(t / TOTAL, 1);
       const value = Math.round((1 - Math.pow(1 - p, 3)) * 100);
-      if (counterRef.current) counterRef.current.textContent = `${value}%`;
-      if (barRef.current) barRef.current.style.transform = `scaleX(${value / 100})`;
+      if (value !== lastValue) {
+        lastValue = value;
+        if (counterRef.current) counterRef.current.textContent = `${value}%`;
+        if (barRef.current) barRef.current.style.transform = `scaleX(${value / 100})`;
+      }
       const i = Math.min(t < FIRST_HOLD ? 0 : 1 + Math.floor((t - FIRST_HOLD) / STEP), greetings.length - 1);
       if (i !== lastIndex) {
         lastIndex = i;
@@ -95,8 +99,8 @@ export function TelaDeBoasVindas() {
             0%
           </div>
 
-          <div className="absolute inset-x-0 bottom-0 h-0.5 bg-line">
-            <div ref={barRef} className="h-full origin-left scale-x-0 bg-fg" />
+          <div className="absolute inset-x-0 bottom-0 h-1 bg-line">
+            <div ref={barRef} style={{ transform: "scaleX(0)" }} className="h-full origin-left bg-fg will-change-transform" />
           </div>
 
           <svg
