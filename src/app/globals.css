@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #f5f2ec;
-  --bg-elevated: #d9d2c6;
-  --fg: #4e4034;
-  --fg-muted: #6b5847;
-  --on-fg: #f5f2ec;
-  --line: #b7a996;
-  --chip: rgb(78 64 52 / 0.07);
-  --chip-hover: rgb(78 64 52 / 0.12);
-  --glass: rgb(245 242 236 / 0.92);
-  --focus: #4e4034;
-  --shadow: 0 10px 30px -12px rgb(78 64 52 / 0.3);
+  --bg: #fafaf8;
+  --bg-elevated: #dadada;
+  --fg: #0f1012;
+  --fg-muted: #43464b;
+  --on-fg: #fafaf8;
+  --line: #b0b3b8;
+  --chip: rgb(15 16 18 / 0.07);
+  --chip-hover: rgb(15 16 18 / 0.12);
+  --glass: rgb(250 250 248 / 0.92);
+  --focus: #0f1012;
+  --shadow: 0 10px 30px -12px rgb(15 16 18 / 0.3);
   --timeline-left: 168px;
   --timeline-gap: 56px;
   color-scheme: light;
