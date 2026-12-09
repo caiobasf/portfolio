@@ -1,15 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
-import { Search } from "lucide-react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { cn } from "@/lib/cn";
-import { Busca } from "@/componentes/busca";
+import { CampoDeBusca } from "@/componentes/busca";
 import { CartaoMenu } from "@/componentes/cartao-menu";
 import { AlternarTema } from "@/componentes/alternar-tema";
-import { nav, search } from "@/content/site";
+import { nav } from "@/content/site";
 
 const FOLGA_DA_HERO_PX = 100;
+
+const coresDoAnel = ["stroke-google-verde", "stroke-google-amarelo", "stroke-google-vermelho", "stroke-google-azul"];
 
 const estaNaHero = () => {
   const hero = document.getElementById("inicio");
@@ -32,8 +33,6 @@ const transicao =
 export function Cabecalho() {
   const naHero = useSyncExternalStore(acompanharRolagem, estaNaHero, naoSaiuNoServidor);
   const [menuAberto, setMenuAberto] = useState(false);
-  const [buscaAberta, setBuscaAberta] = useState(false);
-  const fecharBusca = useCallback(() => setBuscaAberta(false), []);
 
   useEffect(() => {
     const fecharForaDaHero = () => {
@@ -41,17 +40,6 @@ export function Cabecalho() {
     };
     window.addEventListener("scroll", fecharForaDaHero, { passive: true });
     return () => window.removeEventListener("scroll", fecharForaDaHero);
-  }, []);
-
-  useEffect(() => {
-    const abrirComBarra = (e: KeyboardEvent) => {
-      if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
-      if ((e.target as HTMLElement).closest("input, textarea, select, [contenteditable='true']")) return;
-      e.preventDefault();
-      setBuscaAberta(true);
-    };
-    window.addEventListener("keydown", abrirComBarra);
-    return () => window.removeEventListener("keydown", abrirComBarra);
   }, []);
 
   return (
@@ -63,20 +51,8 @@ export function Cabecalho() {
           !naHero && "invisible -translate-y-4 opacity-0",
         )}
       >
-        <div className="relative flex items-start justify-between gap-4 px-5 pt-4 md:px-10 md:pt-6">
-          <div className="flex h-[52px] items-center lg:h-11">
-            <button
-              type="button"
-              onClick={() => setBuscaAberta(true)}
-              aria-label={search.label}
-              aria-keyshortcuts="/"
-              className="pointer-events-auto inline-flex h-11 cursor-pointer items-center gap-2.5 rounded-full border border-line px-4 text-[15px] font-medium text-fg-muted transition-colors hover:bg-chip hover:text-fg"
-            >
-              <Search size={16} strokeWidth={2} aria-hidden />
-              {search.trigger}
-              <kbd className="hidden rounded border border-line px-1.5 font-mono text-[11px] leading-5 sm:inline">/</kbd>
-            </button>
-          </div>
+        <div className="relative mx-auto flex w-full max-w-[1320px] items-start justify-between gap-4 px-5 pt-4 md:px-10 md:pt-6 lg:px-12">
+          <CampoDeBusca className="pointer-events-auto mt-1 min-w-0 flex-1 sm:max-w-[280px] sm:flex-none lg:mt-0 lg:w-[280px]" />
 
           <nav
             aria-label="Seções"
@@ -102,15 +78,30 @@ export function Cabecalho() {
               <a
                 href="#sobre"
                 aria-label="Conheça mais sobre mim"
-                className="size-11 shrink-0 overflow-hidden rounded-full border border-line transition-opacity duration-150 hover:opacity-80"
+                className="relative grid size-12 shrink-0 place-items-center rounded-full transition-opacity duration-150 hover:opacity-80"
               >
+                <svg viewBox="0 0 48 48" aria-hidden className="absolute inset-0 size-full rotate-[52deg]">
+                  {coresDoAnel.map((cor, i) => (
+                    <circle
+                      key={cor}
+                      cx="24"
+                      cy="24"
+                      r="22.5"
+                      pathLength="100"
+                      strokeDasharray="21 79"
+                      strokeDashoffset={-25 * i}
+                      strokeLinecap="round"
+                      className={`fill-none stroke-[2.5] ${cor}`}
+                    />
+                  ))}
+                </svg>
                 <img
                   src="/fotos/caio-perfil.webp"
                   alt=""
-                  width={176}
-                  height={176}
+                  width={192}
+                  height={192}
                   draggable={false}
-                  className="size-full object-cover"
+                  className="size-[38px] rounded-full object-cover"
                 />
               </a>
             </div>
@@ -122,7 +113,6 @@ export function Cabecalho() {
         </div>
       </header>
 
-      <Busca aberta={buscaAberta} aoFechar={fecharBusca} />
     </>
   );
 }

@@ -15,6 +15,10 @@
   --focus: #141413;
   --shadow: 0 10px 30px -12px rgb(20 20 19 / 0.25);
   --scrim: rgb(20 20 19 / 0.62);
+  --google-azul: #4285f4;
+  --google-vermelho: #ea4335;
+  --google-amarelo: #fbbc05;
+  --google-verde: #34a853;
   color-scheme: light;
 }
 
@@ -31,6 +35,10 @@
   --focus: #eeebdd;
   --shadow: 0 10px 30px -12px rgb(0 0 0 / 0.7);
   --scrim: rgb(0 0 0 / 0.62);
+  --google-azul: #4285f4;
+  --google-vermelho: #ea4335;
+  --google-amarelo: #fbbc05;
+  --google-verde: #34a853;
   color-scheme: dark;
 }
 
@@ -57,6 +65,10 @@
   --color-glass: var(--glass);
   --color-focus: var(--focus);
   --color-scrim: var(--scrim);
+  --color-google-azul: var(--google-azul);
+  --color-google-vermelho: var(--google-vermelho);
+  --color-google-amarelo: var(--google-amarelo);
+  --color-google-verde: var(--google-verde);
   --font-sans: var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono-face), ui-monospace, SFMono-Regular, monospace;
   --font-display: var(--font-display-face), var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;
