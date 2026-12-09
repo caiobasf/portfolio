@@ -15,7 +15,7 @@ import {
 } from "@/componentes/cartao-morfico";
 
 const CLOSED = { w: 52, h: 52 };
-const OPEN_H = 340;
+const OPEN_H = 392;
 
 export function CartaoMenu({
   open,

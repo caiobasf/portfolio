@@ -19,9 +19,17 @@ export const hero = {
   more: "Conheça mais sobre mim",
 };
 
+export const about = {
+  titleLight: "Um pouco sobre",
+  titleStrong: "quem eu sou",
+  facts: { name: "Nome", role: "Função", location: "Local", now: "Agora" },
+  topics: "posso falar sobre",
+};
+
 export type NavItem = { label: string; href: string };
 
 export const nav: NavItem[] = [
+  { label: "Sobre", href: "/#sobre" },
   { label: "Projetos", href: "/#projetos" },
   { label: "Carreira", href: "/#carreira" },
   { label: "Estudos", href: "/#estudos" },
@@ -288,6 +296,7 @@ const chatIntents: ChatIntent[] = [
     suggestion: "Quem é você?",
     keywords: ["quem", "sobre", "apresenta", "bio", "nome", "idade"],
     answer: `Sou ${profile.name}, ${profile.role.toLowerCase()} no ${profile.location}. ${profile.bio}`,
+    link: { label: "Ver sobre mim", href: "/#sobre" },
   },
   {
     id: "carreira",

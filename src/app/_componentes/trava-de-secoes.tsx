@@ -54,7 +54,7 @@ export function TravaDeSecoes() {
               const y = value * max;
               const ima = posicaoAlinhadaComDoca();
               if (ima != null && Math.abs(y - ima) <= RAIO_DO_IMA_PX) return Math.min(1, Math.max(0, ima / max));
-              if (free && y > free[0] + 1 && y < free[1] - 1) return value;
+              if (free.some(([inicio, fim]) => y > inicio + 1 && y < fim - 1)) return value;
               const marks = Object.values(master.labels)
                 .map((t) => t / master.duration())
                 .sort((a, b) => a - b);
@@ -70,19 +70,25 @@ export function TravaDeSecoes() {
       });
       master.to({}, { duration: 1 });
 
-      let free: [number, number] | null = null;
+      let free: [number, number][] = [];
 
       const place = () => {
         const max = ScrollTrigger.maxScroll(window);
         if (max <= 0) return;
         const pin = ScrollTrigger.getById("projetos-pin");
+        const aboutTop = docTop("#sobre");
         const careerTop = docTop("#carreira");
         const contactTop = docTop("#contato");
         const careerEnd =
           careerTop != null && contactTop != null ? Math.max(careerTop, contactTop - window.innerHeight * (1 - CONTATO_VISIVEL_ANTES_DA_TRAVA)) : null;
-        free = careerTop != null && careerEnd != null ? [careerTop, careerEnd] : null;
+        const ranges: [number | null | undefined, number | null | undefined][] = [
+          [aboutTop, pin?.start],
+          [careerTop, careerEnd],
+        ];
+        free = ranges.filter((r): r is [number, number] => r[0] != null && r[1] != null);
         const points: [string, number | null | undefined][] = [
           ["hero", 0],
+          ["sobre", aboutTop],
           ["projetos", pin?.start],
           ["projetos-fim", pin?.end],
           ["carreira", careerTop],

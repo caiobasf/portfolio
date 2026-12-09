@@ -1,4 +1,5 @@
 import { Apresentacao } from "@/app/_componentes/apresentacao";
+import { SecaoSobre } from "@/app/_componentes/secao-sobre";
 import { VitrineDeProjetos } from "@/app/_componentes/vitrine-de-projetos";
 import { SecaoCarreira } from "@/app/_componentes/secao-carreira";
 import { SecaoEstudos } from "@/app/_componentes/secao-estudos";
@@ -10,6 +11,7 @@ export default function PaginaInicial() {
   return (
     <>
       <Apresentacao />
+      <SecaoSobre />
       <VitrineDeProjetos />
       <SecaoCarreira />
       <SecaoEstudos />
