@@ -4,6 +4,9 @@ import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { hero } from "@/content/site";
 
+const botao =
+  "inline-flex h-[60px] min-w-[172px] items-center justify-center rounded-full px-8 text-[15px] font-medium whitespace-nowrap transition-colors duration-200";
+
 export function Apresentacao() {
   const secao = useRef<HTMLElement>(null);
   const moldura = useRef<HTMLDivElement>(null);
@@ -34,23 +37,51 @@ export function Apresentacao() {
     <section
       ref={secao}
       aria-label="Apresentação"
-      className="mx-auto flex min-h-dvh w-full max-w-[1320px] flex-col px-5 pt-32 pb-[132px] sm:pt-[150px] sm:pb-[56px] lg:px-12"
+      className="mx-auto flex min-h-dvh w-full max-w-[1320px] flex-col px-5 pt-32 pb-[132px] sm:pt-[150px] sm:pb-16 lg:px-12"
     >
-      <div className="grid flex-1 items-center gap-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16">
-        <div className="min-w-0">
-          <p className="text-[clamp(18px,1.8vw,24px)] tracking-[-0.01em] text-fg-muted">{hero.greeting}</p>
-
-          <h1 className="mt-3.5 font-display text-[clamp(88px,12.5vw,200px)] leading-[0.9] font-extrabold tracking-[-0.04em] [font-stretch:125%]">
-            {hero.name}
+      <div className="grid flex-1 items-center gap-14 lg:grid-cols-2 lg:gap-16">
+        <div className="min-w-0 lg:pl-[8%]">
+          <h1 className="max-w-[30rem] font-display text-[clamp(34px,4.2vw,56px)] leading-[1.14] font-light tracking-[-0.025em] [font-stretch:112%]">
+            {hero.lead} <strong className="font-bold">{hero.leadStrong}</strong>
           </h1>
 
-          <p className="mt-7 max-w-[34rem] font-display text-[clamp(20px,2.3vw,30px)] leading-[1.3] font-light tracking-[-0.02em] [font-stretch:112%] sm:mt-10">
-            {hero.lead} <strong className="font-bold">{hero.leadStrong}</strong>
-          </p>
+          <div className="mt-10 flex flex-col items-start gap-3.5">
+            <a
+              href={hero.primary.href}
+              className={`${botao} bg-fg text-on-fg hover:bg-fg-muted focus-visible:outline-offset-4`}
+            >
+              {hero.primary.label}
+            </a>
+            <a
+              href={hero.secondary.href}
+              className={`${botao} border border-line hover:bg-chip focus-visible:outline-offset-4`}
+            >
+              {hero.secondary.label}
+            </a>
+          </div>
+
+          <a
+            href="#sobre"
+            className="group mt-14 inline-flex items-center gap-5 rounded-full text-base font-medium focus-visible:outline-offset-[6px]"
+          >
+            <span className="grid size-[46px] shrink-0 place-items-center rounded-full border border-line transition-colors duration-200 group-hover:bg-chip">
+              <svg
+                viewBox="0 0 22 64"
+                aria-hidden
+                className="hero-arrow h-6 w-[9px] fill-none stroke-current stroke-[3]"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M11 4v54" />
+                <path d="m3 50 8 8 8-8" />
+              </svg>
+            </span>
+            {hero.more}
+          </a>
         </div>
 
-        <div ref={moldura} className="will-change-transform lg:justify-self-end">
-          <figure className="relative aspect-[2/3] w-[min(76vw,340px)] overflow-hidden rounded-3xl border border-line bg-chip lg:h-[min(62dvh,680px)] lg:w-auto">
+        <div ref={moldura} className="will-change-transform lg:justify-self-center">
+          <figure className="relative aspect-[2/3] w-[min(76vw,340px)] overflow-hidden rounded-3xl border border-line bg-chip lg:h-[min(66dvh,700px)] lg:w-auto">
             <img
               ref={foto}
               src="/fotos/caio.webp"
@@ -64,23 +95,6 @@ export function Apresentacao() {
           </figure>
         </div>
       </div>
-
-      <a
-        href="#projetos"
-        className="mt-12 inline-flex items-center gap-3.5 self-start rounded text-[15px] font-medium transition-opacity duration-150 hover:opacity-65 focus-visible:outline-offset-[6px] sm:gap-[18px] sm:text-base"
-      >
-        <svg
-          viewBox="0 0 22 64"
-          aria-hidden
-          className="hero-arrow h-14 w-5 fill-none stroke-current stroke-2 sm:h-16 sm:w-[22px]"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="M11 2v58" />
-          <path d="m3 52 8 8 8-8" />
-        </svg>
-        {hero.more}
-      </a>
     </section>
   );
 }

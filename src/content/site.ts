@@ -12,10 +12,10 @@ export const profile = {
 };
 
 export const hero = {
-  greeting: "Olá, meu nome é",
-  name: "Caio",
   lead: "Eu planejo, desenvolvo e publico",
-  leadStrong: "softwares que fazem a diferença",
+  leadStrong: "softwares que fazem a diferença.",
+  primary: { label: "Ver projetos", href: "#projetos" },
+  secondary: { label: "Falar comigo", href: "#contato" },
   more: "Conheça mais sobre mim",
 };
 
