@@ -5,7 +5,7 @@ import { careerPage } from "@/content/site";
 export function SecaoCarreira() {
   return (
     <section id="carreira" aria-labelledby="carreira-titulo" className="relative">
-      <div className="mx-auto w-full max-w-[1064px] px-5 pt-[104px] pb-28">
+      <div className="mx-auto w-full max-w-[1320px] px-5 pt-[104px] pb-28 lg:px-12">
         <div data-lock className="mb-5 flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2

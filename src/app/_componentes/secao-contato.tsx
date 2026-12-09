@@ -130,7 +130,7 @@ export function SecaoContato() {
       id="contato"
       ref={root}
       aria-labelledby="contato-titulo"
-      className="mx-auto w-full max-w-[1064px] px-5 pt-[140px] pb-[120px]"
+      className="mx-auto w-full max-w-[1320px] px-5 pt-[140px] pb-[120px] lg:px-12"
     >
       <div data-lock>
         <h2

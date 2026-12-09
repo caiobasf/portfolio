@@ -41,7 +41,7 @@ export function SecaoEstudos() {
 
   return (
     <section id="estudos" aria-labelledby="estudos-titulo" className="relative">
-      <div className="mx-auto w-full max-w-[1064px] px-5 pt-6">
+      <div className="mx-auto w-full max-w-[1320px] px-5 pt-6 lg:px-12">
         <div data-lock>
           <h2
             id="estudos-titulo"
