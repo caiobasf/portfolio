@@ -12,6 +12,7 @@ export const profile = {
 };
 
 export const hero = {
+  intro: "Olá, meu nome é Caio, sou desenvolvedor há 3 anos!",
   lead: "Eu planejo, desenvolvo e publico",
   leadStrong: "softwares que fazem a diferença.",
   primary: { label: "Ver projetos", href: "#projetos" },
@@ -36,14 +37,10 @@ export const notFoundPage = {
 };
 
 export const search = {
-  trigger: "Pesquisar",
   label: "Pesquisar no site",
-  placeholder: "Busque por projeto, empresa, tecnologia…",
-  sections: "Ir para a seção",
+  placeholder: "Pesquisar palavras-chave",
   empty: "Nada encontrado para",
-  emptyHint: "Tente outra palavra, como Next.js, THE LED, PostgreSQL ou CS50.",
-  close: "Fechar pesquisa",
-  hints: { navigate: "navegar", open: "abrir", close: "fechar" },
+  emptyHint: "Tente outra palavra, como Next.js, PostgreSQL ou CS50.",
 };
 
 export type NavItem = { label: string; href: string };

@@ -40,9 +40,27 @@ export function Apresentacao() {
       aria-label="Apresentação"
       className="mx-auto flex min-h-dvh w-full max-w-[1320px] flex-col px-5 pt-32 pb-[132px] sm:pt-[150px] sm:pb-16 lg:px-12"
     >
-      <div className="grid flex-1 items-center gap-14 lg:grid-cols-2 lg:gap-16">
-        <div className="min-w-0 lg:pl-[8%]">
-          <h1 className="max-w-[30rem] font-display text-[clamp(34px,4.2vw,56px)] leading-[1.14] font-light tracking-[-0.025em] [font-stretch:112%]">
+      <div className="grid flex-1 items-center gap-14 lg:grid-cols-[auto_minmax(0,36rem)] lg:justify-center lg:gap-16 xl:gap-24">
+        <div ref={moldura} className="w-fit max-w-full will-change-transform max-lg:order-last lg:justify-self-start">
+          <figure className="relative aspect-[3/4] w-[min(80vw,360px)] overflow-hidden rounded-3xl border border-line bg-chip lg:h-[clamp(420px,58dvh,680px)] lg:w-auto">
+            <img
+              ref={foto}
+              src="/fotos/caio.webp"
+              alt="Caio Ferreira de óculos e camiseta clara, com cabelo cacheado, olhando para a câmera, com uma parede neutra ao fundo"
+              width={863}
+              height={1184}
+              fetchPriority="high"
+              draggable={false}
+              className="size-full object-cover will-change-transform"
+            />
+          </figure>
+          <p className="mt-5 w-0 min-w-full font-display text-[clamp(18px,1.6vw,22px)] leading-[1.3] font-light tracking-[-0.01em] [font-stretch:108%]">
+            {hero.intro}
+          </p>
+        </div>
+
+        <div className="min-w-0">
+          <h1 className="max-w-[34rem] font-display text-[clamp(34px,3.4vw,60px)] leading-[1.14] font-light tracking-[-0.025em] [font-stretch:112%]">
             {hero.lead} <strong className="font-bold">{hero.leadStrong}</strong>
           </h1>
 
@@ -79,21 +97,6 @@ export function Apresentacao() {
             </span>
             {hero.more}
           </a>
-        </div>
-
-        <div ref={moldura} className="will-change-transform lg:justify-self-end">
-          <figure className="relative aspect-[3/4] w-[min(80vw,360px)] overflow-hidden rounded-3xl border border-line bg-chip lg:h-[min(62dvh,640px)] lg:w-auto">
-            <img
-              ref={foto}
-              src="/fotos/caio.webp"
-              alt="Caio Ferreira de óculos e camiseta clara, com cabelo cacheado, olhando para a câmera, com uma parede neutra ao fundo"
-              width={863}
-              height={1184}
-              fetchPriority="high"
-              draggable={false}
-              className="size-full object-cover will-change-transform"
-            />
-          </figure>
         </div>
       </div>
     </section>
