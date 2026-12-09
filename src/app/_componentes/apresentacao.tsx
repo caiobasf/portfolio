@@ -66,7 +66,7 @@ export function Apresentacao() {
       </div>
 
       <a
-        href="#sobre"
+        href="#projetos"
         className="mt-12 inline-flex items-center gap-3.5 self-start rounded text-[15px] font-medium transition-opacity duration-150 hover:opacity-65 focus-visible:outline-offset-[6px] sm:gap-[18px] sm:text-base"
       >
         <svg

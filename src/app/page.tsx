@@ -11,9 +11,9 @@ export default function PaginaInicial() {
   return (
     <>
       <Apresentacao />
-      <SecaoSobre />
       <VitrineDeProjetos />
       <SecaoCarreira />
+      <SecaoSobre />
       <SecaoEstudos />
       <SecaoContato />
       <Rodape />

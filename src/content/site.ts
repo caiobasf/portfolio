@@ -38,9 +38,9 @@ export const notFoundPage = {
 export type NavItem = { label: string; href: string };
 
 export const nav: NavItem[] = [
-  { label: "Sobre", href: "/#sobre" },
   { label: "Projetos", href: "/#projetos" },
   { label: "Carreira", href: "/#carreira" },
+  { label: "Sobre", href: "/#sobre" },
   { label: "Estudos", href: "/#estudos" },
   { label: "Contato", href: "/#contato" },
 ];

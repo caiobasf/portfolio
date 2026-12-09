@@ -12,7 +12,7 @@ export function SecaoSobre() {
     <section
       id="sobre"
       aria-labelledby="sobre-titulo"
-      className="mx-auto w-full max-w-[1320px] px-5 pt-[120px] pb-[120px] lg:px-12"
+      className="mx-auto w-full max-w-[1320px] scroll-mt-24 px-5 pt-6 pb-28 lg:px-12"
     >
       <div data-lock>
         <h2
