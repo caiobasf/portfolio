@@ -1,6 +1,6 @@
 # CAIOBASF
 
-Portfólio de Caio Ferreira, desenvolvedor fullstack. É uma página só, com seções para o recrutador chegar direto onde quer: sobre, projetos, carreira, estudos e contato. Tem animações presas à rolagem, uma paleta única em tons de terra e uma tela 404 própria.
+Portfólio de Caio Ferreira, desenvolvedor fullstack. É uma página só, com seções para o recrutador chegar direto onde quer: sobre, projetos, carreira, estudos e contato. Tem animações presas à rolagem, tema claro e escuro, com a paleta em preto e branco suave e uma tela 404 própria.
 
 ![Landing do portfólio](screenshots/hero.png)
 
@@ -26,7 +26,7 @@ A conversa rápida abre com `Ctrl + K` (`⌘ K`) e responde perguntas prontas so
 
 ![Menu](screenshots/menu.png)
 
-Na hero, o header mostra nome, função e local, mais as seções. Ao rolar, ele troca isso pela logo e pelo menu, que abre num card com as mesmas seções.
+Na hero, o header mostra o nome à esquerda, as seções no centro e o botão de tema na ponta. Ao rolar, ele troca isso pela logo e pelo menu, que abre num card com as mesmas seções.
 
 ## No celular
 
