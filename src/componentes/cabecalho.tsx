@@ -7,7 +7,6 @@ import { scrollToY } from "@/lib/lenis";
 import { cn } from "@/lib/cn";
 import { Logo } from "@/componentes/logo";
 import { CartaoMenu } from "@/componentes/cartao-menu";
-import { AlternarTema } from "@/componentes/alternar-tema";
 import { nav, profile } from "@/content/site";
 
 const LIMITE_DA_HERO_PX = 80;
@@ -75,7 +74,7 @@ export function Cabecalho() {
           <nav
             aria-label="Seções"
             className={cn(
-              "pointer-events-auto absolute right-0 hidden items-center gap-2 lg:flex",
+              "pointer-events-auto absolute right-0 hidden items-center lg:flex",
               transicao,
               rolou && "invisible -translate-y-2 opacity-0",
             )}
@@ -92,7 +91,6 @@ export function Cabecalho() {
                 </li>
               ))}
             </ul>
-            <AlternarTema />
           </nav>
 
           <div className={cn("relative size-[52px]", transicao, !rolou && "lg:invisible lg:-translate-y-2 lg:opacity-0")}>

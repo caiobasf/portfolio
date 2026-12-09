@@ -11,7 +11,7 @@ const eslintConfig = defineConfig([
     },
   },
   {
-    files: ["src/componentes/provedores.tsx", "src/componentes/tela-de-boas-vindas.tsx"],
+    files: ["src/componentes/tela-de-boas-vindas.tsx"],
     rules: {
       "react-hooks/set-state-in-effect": "off",
     },
