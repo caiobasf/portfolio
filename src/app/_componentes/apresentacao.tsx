@@ -81,13 +81,13 @@ export function Apresentacao() {
         </div>
 
         <div ref={moldura} className="will-change-transform lg:justify-self-end">
-          <figure className="relative aspect-[2/3] w-[min(76vw,340px)] overflow-hidden rounded-3xl border border-line bg-chip lg:h-[min(66dvh,700px)] lg:w-auto">
+          <figure className="relative aspect-[4/5] w-[min(80vw,360px)] overflow-hidden rounded-3xl border border-line bg-chip lg:h-[min(62dvh,640px)] lg:w-auto">
             <img
               ref={foto}
               src="/fotos/caio.webp"
-              alt="Caio Ferreira de óculos e jaqueta preta e vermelha, olhando para o lado, com prédios iluminados ao fundo à noite"
-              width={900}
-              height={1350}
+              alt="Caio Ferreira de óculos, fones de ouvido e camiseta preta, olhando para a câmera, com uma parede clara ao fundo"
+              width={423}
+              height={491}
               fetchPriority="high"
               draggable={false}
               className="size-full object-cover will-change-transform"
