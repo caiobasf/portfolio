@@ -36,6 +36,7 @@ export function Apresentacao() {
   return (
     <section
       ref={secao}
+      id="inicio"
       aria-label="Apresentação"
       className="mx-auto flex min-h-dvh w-full max-w-[1320px] flex-col px-5 pt-32 pb-[132px] sm:pt-[150px] sm:pb-16 lg:px-12"
     >
