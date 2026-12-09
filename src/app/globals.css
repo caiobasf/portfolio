@@ -132,6 +132,20 @@ html.lenis body {
   animation: hero-nudge 1.7s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
 
+@keyframes flutuar {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-5%) rotate(-5deg);
+  }
+}
+.zero-flutuando {
+  display: inline-block;
+  animation: flutuar 3.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
 .contact-plane {
   position: absolute;
   left: 6%;

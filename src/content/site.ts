@@ -26,6 +26,15 @@ export const about = {
   topics: "posso falar sobre",
 };
 
+export const notFoundPage = {
+  eyebrow: "erro 404",
+  title: "Página não encontrada",
+  titleLight: "Essa página não existe",
+  titleStrong: "ou mudou de lugar.",
+  description: "O endereço que você abriu não leva a lugar nenhum. O portfólio inteiro está na página inicial.",
+  back: "Voltar para o início",
+};
+
 export type NavItem = { label: string; href: string };
 
 export const nav: NavItem[] = [
