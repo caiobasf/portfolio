@@ -24,11 +24,26 @@ export function SecaoSobre() {
         </h2>
       </div>
 
-      <div className="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-20">
-        <p className="max-w-[40rem] text-[clamp(18px,1.6vw,22px)] leading-[1.55]">{profile.bio}</p>
+      <div className="mt-14 grid gap-12 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] lg:items-start lg:gap-20">
+        <figure
+          data-lock
+          className="relative aspect-[3/4] w-[min(80vw,360px)] overflow-hidden rounded-3xl border border-line bg-chip lg:w-full"
+        >
+          <img
+            src="/fotos/caio-sobre.webp"
+            alt="Caio Ferreira de óculos, boné vermelho e moletom cinza, de braços cruzados, em uma loja de roupas"
+            width={1200}
+            height={1600}
+            loading="lazy"
+            draggable={false}
+            className="size-full object-cover"
+          />
+        </figure>
 
         <div className="min-w-0">
-          <dl className="grid grid-cols-[96px_minmax(0,1fr)] gap-y-3 border-t border-line pt-6 text-[15px] leading-6">
+          <p className="max-w-[40rem] text-[clamp(18px,1.6vw,22px)] leading-[1.55]">{profile.bio}</p>
+
+          <dl className="mt-12 grid max-w-[40rem] grid-cols-[96px_minmax(0,1fr)] gap-y-3 border-t border-line pt-6 text-[15px] leading-6">
             {fatos.map((fato) => (
               <div key={fato.rotulo} className="col-span-2 grid grid-cols-subgrid">
                 <dt className="text-fg-muted">{fato.rotulo}</dt>
