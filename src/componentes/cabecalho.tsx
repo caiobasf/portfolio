@@ -7,6 +7,7 @@ import { scrollToY } from "@/lib/lenis";
 import { cn } from "@/lib/cn";
 import { Logo } from "@/componentes/logo";
 import { CartaoMenu } from "@/componentes/cartao-menu";
+import { AlternarTema } from "@/componentes/alternar-tema";
 import { nav, profile } from "@/content/site";
 
 const LIMITE_DA_HERO_PX = 80;
@@ -37,7 +38,7 @@ export function Cabecalho() {
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
-      <div className="flex items-start justify-between gap-4 px-5 pt-4 md:px-10 md:pt-6">
+      <div className="relative flex items-start justify-between gap-4 px-5 pt-4 md:px-10 md:pt-6">
         <div className="relative h-[52px] min-w-0">
           <Link
             href="/"
@@ -61,37 +62,58 @@ export function Cabecalho() {
               rolou && "invisible translate-y-2 opacity-0",
             )}
           >
-            <p className="font-display text-[17px] leading-5 font-semibold tracking-[-0.01em] [font-stretch:112%] md:text-lg">
+            <p className="font-display text-xl leading-6 font-medium tracking-[-0.01em] [font-stretch:108%]">
               {profile.name}
-            </p>
-            <p className="font-mono text-[11px] leading-4 tracking-[0.04em] text-fg-muted">
-              {profile.role} · {profile.location}
             </p>
           </div>
         </div>
 
+        <nav
+          aria-label="Seções"
+          className={cn(
+            "pointer-events-auto absolute top-4 left-1/2 hidden h-[52px] -translate-x-1/2 items-center md:top-6 lg:flex",
+            transicao,
+            rolou && "invisible -translate-y-2 opacity-0",
+          )}
+        >
+          <ul className="flex items-center">
+            {nav.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="inline-flex h-10 items-center rounded px-4 text-[15px] font-medium text-fg-muted transition-colors hover:text-fg"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
         <div className="relative flex h-[52px] items-center">
-          <nav
-            aria-label="Seções"
+          <div
             className={cn(
-              "pointer-events-auto absolute right-0 hidden items-center lg:flex",
+              "pointer-events-auto absolute right-0 hidden items-center gap-3 lg:flex",
               transicao,
               rolou && "invisible -translate-y-2 opacity-0",
             )}
           >
-            <ul className="flex items-center gap-0.5">
-              {nav.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="inline-flex h-10 items-center rounded-full px-4 text-[15px] font-medium transition-colors hover:bg-chip"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+            <AlternarTema />
+            <a
+              href="#sobre"
+              aria-label="Conheça mais sobre mim"
+              className="size-11 shrink-0 overflow-hidden rounded-full border border-line transition-opacity duration-150 hover:opacity-80"
+            >
+              <img
+                src="/fotos/caio-perfil.webp"
+                alt=""
+                width={176}
+                height={176}
+                draggable={false}
+                className="size-full object-cover"
+              />
+            </a>
+          </div>
 
           <div className={cn("relative size-[52px]", transicao, !rolou && "lg:invisible lg:-translate-y-2 lg:opacity-0")}>
             <CartaoMenu open={menuAberto} onOpenChange={setMenuAberto} />

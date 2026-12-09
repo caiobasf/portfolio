@@ -1,20 +1,43 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --bg: #fafaf8;
-  --bg-elevated: #dadada;
-  --fg: #0f1012;
-  --fg-muted: #43464b;
-  --on-fg: #fafaf8;
-  --line: #b0b3b8;
-  --chip: rgb(15 16 18 / 0.07);
-  --chip-hover: rgb(15 16 18 / 0.12);
-  --glass: rgb(250 250 248 / 0.92);
-  --focus: #0f1012;
-  --shadow: 0 10px 30px -12px rgb(15 16 18 / 0.3);
+  --bg: #f4f3ef;
+  --bg-elevated: #ffffff;
+  --fg: #141413;
+  --fg-muted: #6f6e69;
+  --on-fg: #f4f3ef;
+  --line: rgb(20 20 19 / 0.1);
+  --chip: rgb(20 20 19 / 0.06);
+  --chip-hover: rgb(20 20 19 / 0.1);
+  --glass: rgb(244 243 239 / 0.92);
+  --focus: #141413;
+  --shadow: 0 10px 30px -12px rgb(20 20 19 / 0.25);
+  --scrim: rgb(20 20 19 / 0.62);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0e0f0e;
+  --bg-elevated: #1a1b1a;
+  --fg: #eeebdd;
+  --fg-muted: #8c8b84;
+  --on-fg: #0e0f0e;
+  --line: rgb(238 235 221 / 0.1);
+  --chip: rgb(238 235 221 / 0.07);
+  --chip-hover: rgb(238 235 221 / 0.12);
+  --glass: rgb(14 15 14 / 0.9);
+  --focus: #eeebdd;
+  --shadow: 0 10px 30px -12px rgb(0 0 0 / 0.7);
+  --scrim: rgb(0 0 0 / 0.62);
+  color-scheme: dark;
+}
+
+:root,
+.dark {
   --timeline-left: 168px;
   --timeline-gap: 56px;
-  color-scheme: light;
 }
 
 @theme {
@@ -33,6 +56,7 @@
   --color-chip-hover: var(--chip-hover);
   --color-glass: var(--glass);
   --color-focus: var(--focus);
+  --color-scrim: var(--scrim);
   --font-sans: var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono-face), ui-monospace, SFMono-Regular, monospace;
   --font-display: var(--font-display-face), var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;

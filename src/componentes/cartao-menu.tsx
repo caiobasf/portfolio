@@ -5,6 +5,7 @@ import { useRef } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { nav } from "@/content/site";
+import { AlternarTema } from "@/componentes/alternar-tema";
 import {
   CONTENT_DELAY_S,
   CartaoMorfico,
@@ -14,7 +15,7 @@ import {
 } from "@/componentes/cartao-morfico";
 
 const CLOSED = { w: 52, h: 52 };
-const OPEN_H = 332;
+const OPEN_H = 392;
 
 export function CartaoMenu({
   open,
@@ -116,6 +117,12 @@ export function CartaoMenu({
                   );
                 })}
               </ul>
+
+              <div aria-hidden className="mx-3.5 my-2 h-px bg-line" />
+
+              <div className="flex items-center justify-end pt-1.5 pr-1.5 pb-1">
+                <AlternarTema comTexto />
+              </div>
             </nav>
           </motion.div>
         )}
