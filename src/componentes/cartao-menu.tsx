@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, Moon, Sun } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { nav } from "@/content/site";
-import { useTheme } from "@/componentes/provedores";
+import { AlternarTema } from "@/componentes/alternar-tema";
 import {
   CONTENT_DELAY_S,
   CartaoMorfico,
@@ -13,23 +13,15 @@ import {
   useDismiss,
   useFocusOnOpen,
 } from "@/componentes/cartao-morfico";
-import { cn } from "@/lib/cn";
 
 const CLOSED = { w: 52, h: 52 };
 const OPEN_H = 340;
 
-function isCurrent(href: string, pathname: string) {
-  if (href === "/#projetos") return pathname === "/";
-  return pathname === href || pathname.startsWith(`${href}/`);
-}
-
 export function CartaoMenu({
   open,
-  pathname,
   onOpenChange,
 }: {
   open: boolean;
-  pathname: string;
   onOpenChange: (open: boolean) => void;
 }) {
   const cardRef = useRef<HTMLDivElement>(null);
@@ -94,7 +86,6 @@ export function CartaoMenu({
             <nav aria-label="Menu" className="px-2.5 pt-14 pb-2.5">
               <ul>
                 {nav.map((item, i) => {
-                  const current = isCurrent(item.href, pathname);
                   return (
                     <motion.li
                       key={item.href}
@@ -108,29 +99,19 @@ export function CartaoMenu({
                       <Link
                         href={item.href}
                         onClick={close}
-                        aria-current={current ? "page" : undefined}
                         className="group flex items-center gap-3.5 rounded-[14px] px-3.5 py-3 transition-colors hover:bg-chip"
                       >
                         <span className="w-[22px] font-mono text-[11px] text-fg-muted">
                           {String(i + 1).padStart(2, "0")}
                         </span>
-                        <span
-                          className={cn(
-                            "min-w-0 flex-1 font-display text-[26px] leading-[1.1] tracking-[-0.02em]",
-                            current ? "font-extrabold" : "font-medium",
-                          )}
-                        >
+                        <span className="min-w-0 flex-1 font-display text-[26px] leading-[1.1] font-medium tracking-[-0.02em]">
                           {item.label}
                         </span>
-                        {current ? (
-                          <span aria-hidden className="size-[7px] rounded-full bg-fg" />
-                        ) : (
-                          <ArrowUpRight
-                            aria-hidden
-                            size={18}
-                            className="-translate-x-1.5 opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100"
-                          />
-                        )}
+                        <ArrowUpRight
+                          aria-hidden
+                          size={18}
+                          className="-translate-x-1.5 opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100"
+                        />
                       </Link>
                     </motion.li>
                   );
@@ -139,40 +120,13 @@ export function CartaoMenu({
 
               <div aria-hidden className="mx-3.5 my-2 h-px bg-line" />
 
-              <div className="flex items-center justify-between gap-2 pt-1.5 pr-1.5 pb-1 pl-3.5">
-                <Link href="/#contato" onClick={close} className="text-[15px] font-semibold">
-                  Me contate →
-                </Link>
-                <ThemeToggle />
+              <div className="flex items-center justify-end pt-1.5 pr-1.5 pb-1">
+                <AlternarTema />
               </div>
             </nav>
           </motion.div>
         )}
       </AnimatePresence>
     </CartaoMorfico>
-  );
-}
-
-const pill =
-  "flex h-[34px] cursor-pointer items-center justify-center gap-1.5 rounded-full border border-line text-[13px] font-medium transition-colors hover:bg-chip";
-
-function ThemeToggle() {
-  const { theme, toggleTheme } = useTheme();
-  const dark = theme === "dark";
-
-  return (
-    <button
-      type="button"
-      onClick={toggleTheme}
-      aria-pressed={dark}
-      title="Alternar tema"
-      className={cn(pill, "px-3")}
-    >
-      {dark ? <Moon size={14} strokeWidth={2} aria-hidden /> : <Sun size={14} strokeWidth={2} aria-hidden />}
-      <span>
-        <span className="sr-only">Tema </span>
-        {dark ? "Escuro" : "Claro"}
-      </span>
-    </button>
   );
 }
