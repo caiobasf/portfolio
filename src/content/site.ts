@@ -204,6 +204,7 @@ export const studies = {
 
 export type Project = {
   name: string;
+  category: string;
   period: string;
   summary: string;
   highlights: string[];
@@ -215,6 +216,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     name: "THE LED AI",
+    category: "Plataforma web",
     period: "MAI 2026 — PRESENTE",
     summary:
       "Plataforma web com controle de acesso para RH, Contas, TI e Técnicos de Campo. Automatiza a folha de 350+ colaboradores (de 6 horas para 10 minutos), identificou mais de 100 licenças ociosas (cerca de R$ 5.000 por mês) e tem um painel de auditoria com IA.",
@@ -235,6 +237,7 @@ export const projects: Project[] = [
   },
   {
     name: "MarshallsClub",
+    category: "PWA",
     period: "JUL — NOV 2026",
     summary:
       "PWA para Marshalls (comissários de pista) do Brasil e do exterior, acessível pelo navegador, sem depender de loja de aplicativos. Telas no Figma, front-end em Next.js e API com PostgreSQL, com login, cadastro e gestão de equipamentos.",
@@ -254,6 +257,7 @@ export const projects: Project[] = [
   },
   {
     name: "Libralizei",
+    category: "Plataforma web",
     period: "JAN — DEZ 2025",
     summary:
       "Plataforma web full stack feita em equipe de 4 pessoas, com autenticação e banco PostgreSQL com SQL sem ORM. Integra o MediaPipe a um pipeline em tempo real pela câmera, com 75% de precisão no reconhecimento de sinais, e foi testada com mais de 100 usuários.",
@@ -273,6 +277,7 @@ export const projects: Project[] = [
   },
   {
     name: "Oracle Discovery Data",
+    category: "Análise de dados",
     period: "SET 2024",
     summary:
       "Análise de mais de 1.000 dados reais coletados pela Oracle para uma pesquisa sobre o ODS 3 (Saúde e Bem-Estar), com dashboards interativos em BI. Apresentei também um protótipo de realidade aumentada para líderes da Oracle e para o presidente da Oracle no Brasil.",
