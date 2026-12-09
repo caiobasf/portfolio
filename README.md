@@ -26,7 +26,7 @@ A conversa rápida abre com `Ctrl + K` (`⌘ K`) e responde perguntas prontas so
 
 ![Menu](screenshots/menu.png)
 
-O header só aparece na hero: o botão de pesquisa à esquerda, as seções no centro e, na ponta, o botão de tema e o avatar. O botão de tema alterna entre sistema (ícone de computador), claro e escuro, e começa seguindo o tema do computador. No celular, as seções e o tema ficam num menu em card. A pesquisa (`/`) busca palavras-chave em todo o conteúdo do site e leva à seção do resultado.
+O header só aparece na hero: o campo de pesquisa à esquerda, as seções no centro e, na ponta, o botão de tema e o avatar, com um anel parado dividido em quatro partes, nas cores do Google. Os botões das seções rolam a página acelerando no começo e desacelerando no fim. O botão de tema alterna entre sistema (ícone de computador), claro e escuro, e começa seguindo o tema do computador. No celular, as seções e o tema ficam num menu em card. A pesquisa (`/` foca o campo) busca palavras-chave em todo o conteúdo do site e mostra os resultados numa lista logo abaixo do campo, que leva à seção.
 
 ## No celular
 
