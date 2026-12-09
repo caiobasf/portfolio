@@ -49,7 +49,6 @@ export function SecaoEstudos() {
           >
             {studies.title}
           </h2>
-          <p className="mt-3 max-w-[520px] text-base leading-[25px] text-fg-muted">{studies.description}</p>
         </div>
 
         <div className="mt-10 grid gap-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
@@ -88,10 +87,7 @@ export function SecaoEstudos() {
           </article>
 
           <div className="flex flex-col">
-            <h3 className="font-display text-[22px] leading-none font-semibold tracking-[-0.02em] [font-stretch:112%]">
-              {studies.roadmapsTitle}
-            </h3>
-            <ul className="mt-5 flex flex-1 flex-col gap-4">
+            <ul className="flex flex-1 flex-col gap-4">
               {roadmaps.map((r, i) => (
                 <li key={i} className="flex-1 rounded-3xl border border-line bg-bg-elevated p-6">
                   <div className="flex flex-wrap items-center justify-between gap-3">

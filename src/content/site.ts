@@ -366,8 +366,7 @@ export type Roadmap = {
 };
 
 export const studies = {
-  title: "Meus estudos",
-  description: "O que estou estudando agora e por onde estou indo.",
+  title: "Como estou estudando",
   main: {
     institution: "Harvard",
     name: "CS50",
@@ -379,7 +378,6 @@ export const studies = {
     currentModule: "Módulo 1 · Scratch",
     certificate: "O certificado verificável entra aqui quando eu concluir.",
   },
-  roadmapsTitle: "Roadmaps",
   roadmaps: [
     { name: "Backend", status: "[STATUS]", note: "[Onde estou e o que vem a seguir.]" },
     { name: "[NOME DO ROADMAP]", status: "[STATUS]", note: "[Onde estou e o que vem a seguir.]" },
