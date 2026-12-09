@@ -3,17 +3,24 @@
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { RolagemSuave } from "@/componentes/rolagem-suave";
 
-export type Theme = "light" | "dark";
+export type PreferenciaDeTema = "system" | "light" | "dark";
 
-type ThemeCtx = { theme: Theme; setTheme: (t: Theme) => void; toggleTheme: () => void };
+const ORDEM_DOS_TEMAS: PreferenciaDeTema[] = ["system", "light", "dark"];
+const TEMA_ESCURO_DO_SISTEMA = "(prefers-color-scheme: dark)";
+
+type ThemeCtx = {
+  preferencia: PreferenciaDeTema;
+  setPreferencia: (p: PreferenciaDeTema) => void;
+  alternarTema: () => void;
+};
 const ThemeContext = createContext<ThemeCtx | null>(null);
 
 export const preloadScript = `
 (function(){try{
   var d=document.documentElement;
   var t=localStorage.getItem('theme');
-  if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
-  if(t==='dark'){d.classList.add('dark');}
+  var escuro=t==='dark'||(t!=='light'&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+  if(escuro){d.classList.add('dark');}
   if(sessionStorage.getItem('welcomed')){d.setAttribute('data-welcomed','');}
 }catch(e){}})();
 `;
@@ -26,24 +33,36 @@ type UICtx = {
 const UIContext = createContext<UICtx | null>(null);
 
 export function Provedores({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>("light");
+  const [preferencia, setPreferenciaState] = useState<PreferenciaDeTema | null>(null);
   const [chatOpen, setChatOpen] = useState(false);
 
   useEffect(() => {
-    setThemeState(document.documentElement.classList.contains("dark") ? "dark" : "light");
+    const salvo = localStorage.getItem("theme");
+    setPreferenciaState(salvo === "light" || salvo === "dark" ? salvo : "system");
   }, []);
 
-  const setTheme = useCallback((t: Theme) => {
-    setThemeState(t);
-    document.documentElement.classList.toggle("dark", t === "dark");
+  useEffect(() => {
+    if (!preferencia) return;
+    const sistema = window.matchMedia(TEMA_ESCURO_DO_SISTEMA);
+    const aplicar = () =>
+      document.documentElement.classList.toggle("dark", preferencia === "dark" || (preferencia === "system" && sistema.matches));
+    aplicar();
+    sistema.addEventListener("change", aplicar);
+    return () => sistema.removeEventListener("change", aplicar);
+  }, [preferencia]);
+
+  const setPreferencia = useCallback((p: PreferenciaDeTema) => {
+    setPreferenciaState(p);
     try {
-      localStorage.setItem("theme", t);
+      if (p === "system") localStorage.removeItem("theme");
+      else localStorage.setItem("theme", p);
     } catch {}
   }, []);
 
-  const toggleTheme = useCallback(() => {
-    setTheme(document.documentElement.classList.contains("dark") ? "light" : "dark");
-  }, [setTheme]);
+  const alternarTema = useCallback(() => {
+    const atual = preferencia ?? "system";
+    setPreferencia(ORDEM_DOS_TEMAS[(ORDEM_DOS_TEMAS.indexOf(atual) + 1) % ORDEM_DOS_TEMAS.length]);
+  }, [preferencia, setPreferencia]);
 
   const toggleChat = useCallback(() => setChatOpen((aberto) => !aberto), []);
 
@@ -59,7 +78,7 @@ export function Provedores({ children }: { children: React.ReactNode }) {
   }, [toggleChat]);
 
   return (
-    <ThemeContext.Provider value={{ theme, setTheme, toggleTheme }}>
+    <ThemeContext.Provider value={{ preferencia: preferencia ?? "system", setPreferencia, alternarTema }}>
       <UIContext.Provider value={{ chatOpen, setChatOpen, toggleChat }}>
         <RolagemSuave />
         {children}
