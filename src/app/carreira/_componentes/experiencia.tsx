@@ -50,7 +50,7 @@ export function Experiencia({ item, variante }: { item: CareerItem; variante: Va
 
       <div className="flex min-w-0 flex-col gap-5">
         {item.photos && (
-          <div className="grid h-[clamp(110px,26vw,190px)] max-w-[46rem] lg:h-[clamp(190px,17vw,250px)] lg:max-w-[64rem] grid-cols-[1.5fr_1fr] grid-rows-[minmax(0,1fr)] gap-3">
+          <div className="grid h-[clamp(96px,22vw,160px)] max-w-[46rem] lg:h-[clamp(150px,13.5vw,200px)] lg:max-w-[64rem] grid-cols-[1.5fr_1fr] grid-rows-[minmax(0,1fr)] gap-3">
             <Photo src={item.photos[0]} position="50% 22%" label={`Foto de destaque 1 de ${item.company}`} />
             <Photo src={item.photos[1]} position="50% 50%" label={`Foto de destaque 2 de ${item.company}`} />
           </div>
