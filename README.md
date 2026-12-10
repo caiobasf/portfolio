@@ -1,38 +1,32 @@
 # CAIOBASF
 
-Portfólio de Caio Ferreira, desenvolvedor fullstack. A landing tem animações presas à rolagem, tema claro e escuro e um terminal que abre pelo teclado. Sobre e voluntariado têm página própria.
+Portfólio de Caio Ferreira, desenvolvedor fullstack. É uma página só, com seções para o recrutador chegar direto onde quer: sobre, projetos, carreira, estudos e contato. Tem animações presas à rolagem, tema que acompanha o do sistema (com opção de forçar claro ou escuro), com a paleta em preto e branco suave e uma tela 404 própria.
 
 ![Landing do portfólio](screenshots/hero.png)
 
 ## Carreira
 
-Cada experiência mostra a logo, a empresa, o período e tudo o que foi feito, separado por grupos. Ao rolar, a logo e os dados ficam presos no topo e uma linha desce junto, com um ponto na altura da logo, até a próxima experiência assumir o lugar.
+Cada experiência mostra a logo, a empresa, o período e um resumo do que foi feito. O botão da seção abre a versão completa, separada por grupos, sem sair da página. Ao rolar, a logo e os dados ficam presos no topo e uma linha desce junto, com um ponto na altura da logo, até a próxima experiência assumir o lugar.
 
 ![Seção de carreira](screenshots/carreira.png)
 
 ## Contato
 
-Canais diretos e um formulário. O envio passa pelo Resend e, sem a chave configurada, o formulário abre o `mailto:` com a mensagem já preenchida. Ao chegar na seção, os ícones do dock voam até as linhas de contato.
+Só as redes de contato, sem formulário e sem coleta de dados. Ao chegar na seção, os ícones do dock voam até as linhas de contato.
 
 ![Seção de contato](screenshots/contato.png)
 
-## Conversa e terminal
+## Conversa
 
-Dois atalhos de teclado para quem quiser explorar.
+A conversa rápida abre com `Ctrl + K` (`⌘ K`) e responde perguntas prontas sobre mim, avisando que não é IA.
 
-| `Ctrl + K` (`⌘ K`): conversa rápida | ``Ctrl + ` ``: terminal |
-| --- | --- |
-| ![Conversa rápida](screenshots/conversa.png) | ![Terminal](screenshots/terminal.png) |
+![Conversa rápida](screenshots/conversa.png)
 
-A conversa responde perguntas prontas sobre mim e avisa que não é IA. O terminal tem `whoami`, `social`, `theme`, `history` e outros comandos, e alguns nem aparecem no `help`.
+## Menu
 
-## Menu e tema
+![Menu](screenshots/menu.png)
 
-| Menu | Tema claro |
-| --- | --- |
-| ![Menu](screenshots/menu.png) | ![Tema claro](screenshots/tema-claro.png) |
-
-O menu abre num card. Nele fica o botão de tema.
+O header só aparece na hero: o campo de pesquisa à esquerda, as seções no centro e, na ponta, o botão de tema e o avatar, com um anel parado dividido em quatro partes, nas cores do Google. Os botões das seções rolam a página acelerando no começo e desacelerando no fim. O botão de tema alterna entre sistema (ícone de computador), claro e escuro, e começa seguindo o tema do computador. No celular, as seções e o tema ficam num menu em card. A pesquisa (`/` foca o campo) busca palavras-chave em todo o conteúdo do site e mostra os resultados numa lista logo abaixo do campo, que leva à seção.
 
 ## No celular
 

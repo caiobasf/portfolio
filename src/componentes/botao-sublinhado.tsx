@@ -22,3 +22,11 @@ export function BotaoSublinhado({ href, children, ...resto }: ComponentProps<"a"
     </a>
   );
 }
+
+export function BotaoSublinhadoAcao({ children, ...resto }: ComponentProps<"button">) {
+  return (
+    <button type="button" className={`${classe} cursor-pointer`} {...resto}>
+      <span className={classeDoTexto}>{children}</span>
+    </button>
+  );
+}

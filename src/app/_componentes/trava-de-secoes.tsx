@@ -10,9 +10,8 @@ const posicaoAlinhadaComDoca = () => {
   const doca = document.querySelector<HTMLElement>("[data-dock]");
   if (!botao || !doca || !window.matchMedia("(min-width: 1024px)").matches) return null;
   const caixa = botao.getBoundingClientRect();
-  const barra = parseFloat(document.documentElement.style.getPropertyValue("--barra-cookies")) || 0;
   const centroDoBotao = caixa.top + window.scrollY + caixa.height / 2;
-  const centroDaDoca = doca.offsetTop + doca.offsetHeight / 2 - barra;
+  const centroDaDoca = doca.offsetTop + doca.offsetHeight / 2;
   return centroDoBotao - centroDaDoca;
 };
 
@@ -76,17 +75,15 @@ export function TravaDeSecoes() {
       const place = () => {
         const max = ScrollTrigger.maxScroll(window);
         if (max <= 0) return;
-        const pin = ScrollTrigger.getById("projetos-pin");
+        const projectsTop = docTop("#projetos");
         const careerTop = docTop("#carreira");
         const contactTop = docTop("#contato");
         const careerEnd =
           careerTop != null && contactTop != null ? Math.max(careerTop, contactTop - window.innerHeight * (1 - CONTATO_VISIVEL_ANTES_DA_TRAVA)) : null;
-        free = careerTop != null && careerEnd != null ? [careerTop, careerEnd] : null;
+        free = projectsTop != null && careerEnd != null ? [projectsTop, careerEnd] : null;
         const points: [string, number | null | undefined][] = [
           ["hero", 0],
-          ["projetos", pin?.start],
-          ["projetos-fim", pin?.end],
-          ["carreira", careerTop],
+          ["projetos", projectsTop],
           ["carreira-fim", careerEnd],
           ["contato", contactTop],
           ["fim", max],

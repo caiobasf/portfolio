@@ -14,7 +14,11 @@
   --glass: rgb(244 243 239 / 0.92);
   --focus: #141413;
   --shadow: 0 10px 30px -12px rgb(20 20 19 / 0.25);
-  --proj-shadow: 0.35;
+  --scrim: rgb(20 20 19 / 0.62);
+  --google-azul: #4285f4;
+  --google-vermelho: #ea4335;
+  --google-amarelo: #fbbc05;
+  --google-verde: #34a853;
   color-scheme: light;
 }
 
@@ -30,21 +34,16 @@
   --glass: rgb(14 15 14 / 0.9);
   --focus: #eeebdd;
   --shadow: 0 10px 30px -12px rgb(0 0 0 / 0.7);
-  --proj-shadow: 0.8;
+  --scrim: rgb(0 0 0 / 0.62);
+  --google-azul: #4285f4;
+  --google-vermelho: #ea4335;
+  --google-amarelo: #fbbc05;
+  --google-verde: #34a853;
   color-scheme: dark;
 }
 
 :root,
 .dark {
-  --terminal-bg: #0b0c0b;
-  --terminal-bar: #121312;
-  --terminal-fg: #d9d6c8;
-  --terminal-muted: #7a7a74;
-  --terminal-error: #ff8a80;
-  --terminal-matrix: #7dff9b;
-  --traffic-red: #ff5f57;
-  --traffic-yellow: #febc2e;
-  --traffic-green: #28c840;
   --timeline-left: 168px;
   --timeline-gap: 56px;
 }
@@ -65,15 +64,11 @@
   --color-chip-hover: var(--chip-hover);
   --color-glass: var(--glass);
   --color-focus: var(--focus);
-  --color-terminal-bg: var(--terminal-bg);
-  --color-terminal-bar: var(--terminal-bar);
-  --color-terminal-fg: var(--terminal-fg);
-  --color-terminal-muted: var(--terminal-muted);
-  --color-terminal-error: var(--terminal-error);
-  --color-terminal-matrix: var(--terminal-matrix);
-  --color-traffic-red: var(--traffic-red);
-  --color-traffic-yellow: var(--traffic-yellow);
-  --color-traffic-green: var(--traffic-green);
+  --color-scrim: var(--scrim);
+  --color-google-azul: var(--google-azul);
+  --color-google-vermelho: var(--google-vermelho);
+  --color-google-amarelo: var(--google-amarelo);
+  --color-google-verde: var(--google-verde);
   --font-sans: var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono-face), ui-monospace, SFMono-Regular, monospace;
   --font-display: var(--font-display-face), var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;
@@ -148,6 +143,20 @@ html.lenis body {
 }
 .hero-arrow {
   animation: hero-nudge 1.7s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@keyframes flutuar {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-5%) rotate(-5deg);
+  }
+}
+.zero-flutuando {
+  display: inline-block;
+  animation: flutuar 3.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
 
 .contact-plane {
@@ -273,11 +282,6 @@ html.lenis body {
   80% {
     transform: translateX(3px);
   }
-}
-
-[data-dock] {
-  transform: translateY(calc(var(--barra-cookies, 0px) * -1));
-  transition: transform 0.55s cubic-bezier(0.76, 0, 0.24, 1);
 }
 
 @keyframes mastiga {

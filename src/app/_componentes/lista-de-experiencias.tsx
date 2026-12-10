@@ -1,5 +1,5 @@
-import { Experiencia, type VarianteExperiencia } from "@/app/carreira/_componentes/experiencia";
-import { LinhaDoTempo } from "@/app/carreira/_componentes/linha-do-tempo";
+import { Experiencia, type VarianteExperiencia } from "@/app/_componentes/experiencia";
+import { LinhaDoTempo } from "@/app/_componentes/linha-do-tempo";
 import { career } from "@/content/site";
 
 export function ListaDeExperiencias({ variante }: { variante: VarianteExperiencia }) {

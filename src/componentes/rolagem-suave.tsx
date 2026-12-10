@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import { gsap, ScrollTrigger, refreshScrollTriggers } from "@/lib/gsap";
-import { setLenis } from "@/lib/lenis";
+import { rolarAte, setLenis } from "@/lib/lenis";
 
 export function RolagemSuave() {
   const pathname = usePathname();
@@ -20,9 +20,21 @@ export function RolagemSuave() {
   }, []);
 
   useEffect(() => {
-    const lenis = new Lenis({ autoRaf: false, anchors: true });
+    const lenis = new Lenis({ autoRaf: false, respectReducedMotion: false });
     lenisRef.current = lenis;
     setLenis(lenis);
+
+    const aoClicarNoLink = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const link = (e.target as Element).closest?.("a[href]") as HTMLAnchorElement | null;
+      if (!link || link.target === "_blank") return;
+      const destino = new URL(link.href, window.location.href);
+      if (destino.origin !== window.location.origin || destino.pathname !== window.location.pathname) return;
+      const alvo = destino.hash ? document.getElementById(decodeURIComponent(destino.hash.slice(1))) : null;
+      if (!alvo) return;
+      if (rolarAte(alvo)) e.preventDefault();
+    };
+    document.addEventListener("click", aoClicarNoLink, true);
 
     const html = document.documentElement;
     let observer: MutationObserver | undefined;
@@ -44,6 +56,7 @@ export function RolagemSuave() {
     gsap.ticker.lagSmoothing(0);
 
     return () => {
+      document.removeEventListener("click", aoClicarNoLink, true);
       observer?.disconnect();
       gsap.ticker.remove(raf);
       lenis.off("scroll", onScroll);

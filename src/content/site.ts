@@ -12,20 +12,45 @@ export const profile = {
 };
 
 export const hero = {
-  greeting: "Olá, meu nome é",
-  name: "Caio",
+  intro: "Olá, meu nome é Caio, sou desenvolvedor há 3 anos!",
   lead: "Eu planejo, desenvolvo e publico",
-  leadStrong: "softwares que fazem a diferença",
+  leadStrong: "softwares que fazem a diferença.",
+  primary: { label: "Ver projetos", href: "#projetos" },
+  secondary: { label: "Falar comigo", href: "#contato" },
   more: "Conheça mais sobre mim",
+};
+
+export const about = {
+  titleLight: "Um pouco sobre",
+  titleStrong: "quem eu sou",
+  facts: { name: "Nome", role: "Função", location: "Local", now: "Agora" },
+  topics: "posso falar sobre",
+};
+
+export const notFoundPage = {
+  eyebrow: "erro 404",
+  title: "Página não encontrada",
+  titleLight: "Essa página não existe",
+  titleStrong: "ou mudou de lugar.",
+  description: "O endereço que você abriu não leva a lugar nenhum. O portfólio inteiro está na página inicial.",
+  back: "Voltar para o início",
+};
+
+export const search = {
+  label: "Pesquisar no site",
+  placeholder: "Pesquisar palavras-chave",
+  empty: "Nada encontrado para",
+  emptyHint: "Tente outra palavra, como Next.js, PostgreSQL ou CS50.",
 };
 
 export type NavItem = { label: string; href: string };
 
 export const nav: NavItem[] = [
-  { label: "Sobre", href: "/sobre" },
-  { label: "Carreira", href: "/#carreira" },
   { label: "Projetos", href: "/#projetos" },
-  { label: "Voluntariado", href: "/voluntariado" },
+  { label: "Carreira", href: "/#carreira" },
+  { label: "Sobre", href: "/#sobre" },
+  { label: "Estudos", href: "/#estudos" },
+  { label: "Contato", href: "/#contato" },
 ];
 
 export type SocialKey = "github" | "linkedin" | "gmail" | "instagram";
@@ -40,7 +65,7 @@ export const socials: { key: SocialKey; label: string; href: string }[] = [
 export const contact = {
   eyebrow: "contato",
   titleLight: "Quer conversar comigo?",
-  titleStrong: "Me envie uma mensagem!",
+  titleStrong: "Me chame por onde preferir.",
   channels: [
     { key: "github", label: "github", value: "@caiobasf", action: "Abrir perfil" },
     { key: "linkedin", label: "linkedin", value: "/in/caiobasf", action: "Conectar" },
@@ -49,204 +74,6 @@ export const contact = {
   ] satisfies { key: SocialKey; label: string; value: string; action: string }[],
   copy: "Copiar",
   copied: "Copiado ✓",
-  form: {
-    name: { label: "Seu nome", placeholder: "Como posso te chamar?" },
-    email: { label: "Seu e-mail", placeholder: "voce@email.com" },
-    message: { label: "Mensagem", placeholder: "Conta um pouco do que você precisa." },
-    submit: "Enviar mensagem",
-    sent: "Mensagem enviada",
-    missing: "Preencha todos os campos",
-    again: "Enviar outra mensagem",
-    status: {
-      sending: "Enviando a mensagem.",
-      sent: "Mensagem enviada.",
-      missing: "Não foi possível enviar: preencha todos os campos.",
-      error: "Não consegui enviar agora. Tente de novo ou use um dos canais ao lado.",
-    },
-  },
-};
-
-export const cookies = {
-  rotulo: "Aviso de cookies",
-  pergunta: "Posso usar cookies para melhorar a sua experiência?",
-  info: "Só coleto o que você digita no formulário de contato (nome, e-mail e mensagem) e guardo a sua escolha de cookies no navegador.",
-  aceitar: "Aceitar",
-  recusar: "Recusar",
-  definicoes: "Definições de cookies",
-  aceitos: "Cookies aceitos. Obrigado!",
-  recusados: "Cookies descartados. Tudo bem!",
-};
-
-export type SecaoPrivacidade = {
-  id: string;
-  titulo: string;
-  paragrafos?: string[];
-  lista?: string[];
-  itens?: { rotulo: string; texto: string; href?: string }[];
-  rotulosEmMono?: boolean;
-  fecho?: string[];
-  botaoRedefinir?: string;
-};
-
-export const privacidade = {
-  title: "Privacidade e cookies",
-  description:
-    "Como este site trata os seus dados, o que diz a LGPD e por que eu só coleto o que você digita no formulário de contato.",
-  atualizadoEm: "Atualizado em 7 de dezembro de 2026.",
-  secoes: [
-    {
-      id: "resumo",
-      titulo: "Resumo",
-      paragrafos: [
-        "Este site é um portfólio pessoal. Não tem cadastro, loja nem anúncios, e hoje não usa ferramentas de publicidade ou de análise de audiência.",
-        "O único dado pessoal que recebo é o que você mesmo digita no formulário de contato: nome, e-mail e mensagem. Eu uso só para responder a você.",
-      ],
-    },
-    {
-      id: "lgpd",
-      titulo: "O que é a LGPD",
-      paragrafos: [
-        "A Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018, a LGPD) define como pessoas e empresas podem coletar, usar e guardar dados pessoais, inclusive na internet. O objetivo é proteger a liberdade, a privacidade e o livre desenvolvimento da personalidade de cada pessoa.",
-        "Dado pessoal é qualquer informação que identifique ou possa identificar uma pessoa, como nome e e-mail. Tratamento é qualquer coisa que se faça com esse dado: coletar, guardar, usar, compartilhar ou apagar.",
-      ],
-    },
-    {
-      id: "principios",
-      titulo: "Princípios que eu sigo",
-      paragrafos: [
-        "O art. 6º da LGPD lista princípios que todo tratamento de dados precisa respeitar. Estes são os que mais pesam aqui:",
-      ],
-      itens: [
-        { rotulo: "Finalidade", texto: "Só coleto dados com um propósito claro e informado: responder à sua mensagem." },
-        { rotulo: "Necessidade", texto: "Só peço o mínimo indispensável para esse propósito." },
-        { rotulo: "Transparência", texto: "Esta página diz com clareza o que é coletado, por quê e por onde passa." },
-        { rotulo: "Segurança", texto: "Uso medidas técnicas para proteger o que você envia." },
-        {
-          rotulo: "Livre acesso",
-          texto: "Você pode consultar, corrigir ou pedir a exclusão do que enviou, a qualquer momento.",
-        },
-      ],
-    },
-    {
-      id: "dados",
-      titulo: "O que eu coleto e por quê",
-      paragrafos: [
-        "Coleto apenas dados de entrada e de contato: o que você escreve no formulário da seção Contato, quando decide enviar uma mensagem.",
-      ],
-      itens: [
-        { rotulo: "Nome", texto: "Para saber como te chamar na resposta." },
-        { rotulo: "E-mail", texto: "Para poder te responder. É o único canal de retorno." },
-        { rotulo: "Mensagem", texto: "É o assunto em si: o que você precisa ou quer conversar." },
-      ],
-      fecho: [
-        "Não peço telefone, CPF, endereço nem localização, e não crio perfil sobre você. Como eu não preciso desses dados para responder uma mensagem, o princípio da necessidade me impede de coletá-los.",
-        "O formulário também tem um campo oculto, que serve só para barrar robôs. Pessoas não o veem; se ele chegar preenchido, a mensagem é descartada.",
-      ],
-    },
-    {
-      id: "base-legal",
-      titulo: "Base legal",
-      paragrafos: [
-        "O tratamento acontece com base no seu consentimento (art. 7º, I da LGPD): só recebo seus dados porque você os digita e clica em enviar. Se não quiser, basta não usar o formulário, que o resto do site funciona normalmente.",
-        "Não uso seus dados para marketing e não os vendo.",
-      ],
-    },
-    {
-      id: "caminho",
-      titulo: "Para onde os dados vão",
-      paragrafos: [
-        "Ao enviar o formulário, sua mensagem vai para o servidor deste site, que a repassa por e-mail para mim. O site não guarda as mensagens em um banco de dados próprio: elas ficam na minha caixa de entrada.",
-      ],
-      itens: [
-        { rotulo: "Resend", texto: "Serviço que envia o e-mail com a sua mensagem." },
-        {
-          rotulo: "Vercel",
-          texto:
-            "Hospeda o site e pode registrar dados técnicos de acesso, como o endereço IP, nos logs do servidor, conforme a política dela.",
-        },
-        { rotulo: "Provedor de e-mail", texto: "Onde a mensagem chega e fica guardada." },
-      ],
-      fecho: [
-        "Alguns desses serviços podem processar dados em servidores fora do Brasil. A LGPD permite essa transferência internacional em hipóteses específicas, como o consentimento do titular (art. 33).",
-      ],
-    },
-    {
-      id: "cookies",
-      titulo: "Cookies e armazenamento do navegador",
-      paragrafos: [
-        "Este site não usa cookies de rastreamento nem de publicidade. Ele guarda apenas três pequenos itens no próprio navegador, que ficam no seu aparelho e não são enviados a ninguém:",
-      ],
-      itens: [
-        {
-          rotulo: "cookies",
-          texto:
-            "Guarda se você aceitou ou recusou o aviso de cookies, para não perguntar de novo. Fica salvo até você apagar os dados do navegador.",
-        },
-        {
-          rotulo: "theme",
-          texto: "Lembra se você escolheu o tema claro ou escuro. Só é salvo quando você troca o tema.",
-        },
-        {
-          rotulo: "welcomed",
-          texto: "Lembra que a tela de boas-vindas já passou. Some quando você fecha a aba.",
-        },
-      ],
-      rotulosEmMono: true,
-      fecho: [
-        "Tecnicamente, são itens de armazenamento local, não cookies HTTP. Por enquanto, aceitar ou recusar não muda nada na coleta de dados: a sua escolha só é registrada para o aviso não voltar. Se um dia o site passar a usar ferramentas de medição, esta página será atualizada.",
-      ],
-      botaoRedefinir: "Alterar minha escolha de cookies",
-    },
-    {
-      id: "guarda",
-      titulo: "Por quanto tempo eu guardo",
-      paragrafos: [
-        "As mensagens ficam guardadas enquanto forem necessárias para te responder e acompanhar a conversa, e depois são apagadas. Prazo: [PRAZO DE GUARDA].",
-      ],
-    },
-    {
-      id: "seguranca",
-      titulo: "Segurança",
-      paragrafos: [
-        "A conexão com o site é protegida por HTTPS. O servidor valida e limita o tamanho de cada campo, e a chave do serviço de e-mail fica só no servidor, nunca no navegador. Nenhum sistema é inviolável, mas trato o que você envia com cuidado.",
-      ],
-    },
-    {
-      id: "direitos",
-      titulo: "Seus direitos",
-      paragrafos: ["Pelo art. 18 da LGPD, você pode pedir a qualquer momento:"],
-      lista: [
-        "confirmação de que existe tratamento dos seus dados;",
-        "acesso aos dados;",
-        "correção de dados incompletos, inexatos ou desatualizados;",
-        "anonimização, bloqueio ou eliminação de dados desnecessários ou tratados em desacordo com a lei;",
-        "portabilidade dos dados;",
-        "eliminação dos dados tratados com o seu consentimento;",
-        "informação sobre com quem os dados foram compartilhados;",
-        "informação sobre a possibilidade de não consentir e sobre as consequências da recusa;",
-        "revogação do consentimento.",
-      ],
-      fecho: [
-        "É só escrever para o e-mail da seção abaixo. A confirmação e o acesso em formato simplificado saem de imediato e, se você pedir uma declaração completa, em até 15 dias (art. 19).",
-      ],
-    },
-    {
-      id: "contato",
-      titulo: "Responsável e contato",
-      itens: [
-        { rotulo: "Responsável", texto: profile.fullName },
-        { rotulo: "E-mail", texto: profile.email, href: `mailto:${profile.email}` },
-        {
-          rotulo: "Autoridade",
-          texto: "ANPD, Autoridade Nacional de Proteção de Dados",
-          href: "https://www.gov.br/anpd",
-        },
-      ],
-      fecho: [
-        "Se achar que seus dados foram tratados de forma inadequada, você também pode fazer uma reclamação à ANPD.",
-      ],
-    },
-  ] satisfies SecaoPrivacidade[],
 };
 
 export const greetings = [
@@ -353,37 +180,39 @@ export const career: CareerItem[] = [
 export const careerPage = {
   eyebrow: "carreira",
   title: "Por onde passei",
-  fullTitle: "Carreira completa",
-  fullDescription: "Tudo o que fiz em cada empresa, sem resumo.",
   resume: "Baixar currículo (PDF)",
   seeFull: "Veja toda minha experiência",
+  seeLess: "Mostrar só o resumo",
 };
 
-export type VolunteerItem = {
-  organization: string;
-  role: string;
-  period: string;
-  highlights: string[];
+export type Roadmap = {
+  name: string;
+  status: string;
+  note: string;
 };
 
-export const volunteering: VolunteerItem[] = [
-  {
-    organization: "[ORGANIZAÇÃO]",
-    role: "[FUNÇÃO]",
-    period: "[ANO] — [ANO]",
-    highlights: ["[O que você fez e o que mudou por causa disso.]"],
+export const studies = {
+  title: "Como estou estudando",
+  main: {
+    institution: "Harvard",
+    name: "CS50",
+    course: "Introdução à Ciência da Computação",
+    href: "https://cs50.harvard.edu/x/",
+    status: "Em andamento",
+    totalModules: 11,
+    completedModules: 0,
+    currentModule: "Módulo 1 · Scratch",
+    certificate: "O certificado verificável entra aqui quando eu concluir.",
   },
-];
-
-export const volunteeringPage = {
-  eyebrow: "voluntariado",
-  title: "Trabalho voluntário",
-  description: "[CONTEXTO] Uma linha sobre o que move você fora do trabalho.",
+  roadmaps: [
+    { name: "Backend", status: "[STATUS]", note: "[Onde estou e o que vem a seguir.]" },
+    { name: "[NOME DO ROADMAP]", status: "[STATUS]", note: "[Onde estou e o que vem a seguir.]" },
+  ] satisfies Roadmap[],
 };
 
 export type Project = {
-  slug: string;
   name: string;
+  category: string;
   period: string;
   summary: string;
   highlights: string[];
@@ -394,8 +223,8 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "the-led-ai",
     name: "THE LED AI",
+    category: "Plataforma web",
     period: "MAI 2026 — PRESENTE",
     summary:
       "Plataforma web com controle de acesso para RH, Contas, TI e Técnicos de Campo. Automatiza a folha de 350+ colaboradores (de 6 horas para 10 minutos), identificou mais de 100 licenças ociosas (cerca de R$ 5.000 por mês) e tem um painel de auditoria com IA.",
@@ -415,8 +244,8 @@ export const projects: Project[] = [
     status: null,
   },
   {
-    slug: "marshallsclub",
     name: "MarshallsClub",
+    category: "PWA",
     period: "JUL — NOV 2026",
     summary:
       "PWA para Marshalls (comissários de pista) do Brasil e do exterior, acessível pelo navegador, sem depender de loja de aplicativos. Telas no Figma, front-end em Next.js e API com PostgreSQL, com login, cadastro e gestão de equipamentos.",
@@ -435,8 +264,8 @@ export const projects: Project[] = [
     status: "Em produção",
   },
   {
-    slug: "libralizei",
     name: "Libralizei",
+    category: "Plataforma web",
     period: "JAN — DEZ 2025",
     summary:
       "Plataforma web full stack feita em equipe de 4 pessoas, com autenticação e banco PostgreSQL com SQL sem ORM. Integra o MediaPipe a um pipeline em tempo real pela câmera, com 75% de precisão no reconhecimento de sinais, e foi testada com mais de 100 usuários.",
@@ -455,8 +284,8 @@ export const projects: Project[] = [
     status: "Em produção",
   },
   {
-    slug: "oracle-discovery-data",
     name: "Oracle Discovery Data",
+    category: "Análise de dados",
     period: "SET 2024",
     summary:
       "Análise de mais de 1.000 dados reais coletados pela Oracle para uma pesquisa sobre o ODS 3 (Saúde e Bem-Estar), com dashboards interativos em BI. Apresentei também um protótipo de realidade aumentada para líderes da Oracle e para o presidente da Oracle no Brasil.",
@@ -489,7 +318,7 @@ const chatIntents: ChatIntent[] = [
     suggestion: "Quem é você?",
     keywords: ["quem", "sobre", "apresenta", "bio", "nome", "idade"],
     answer: `Sou ${profile.name}, ${profile.role.toLowerCase()} no ${profile.location}. ${profile.bio}`,
-    link: { label: "Ver bio completa", href: "/sobre" },
+    link: { label: "Ver sobre mim", href: "/#sobre" },
   },
   {
     id: "carreira",
@@ -510,12 +339,6 @@ const chatIntents: ChatIntent[] = [
     suggestion: "Qual sua stack?",
     keywords: ["stack", "tecnologia", "linguagem", "ferramenta", "react", "next", "typescript"],
     answer: "[STACK] Liste aqui suas principais tecnologias.",
-  },
-  {
-    id: "voluntariado",
-    keywords: ["volunt", "ong", "social", "comunidade"],
-    answer: "Também faço trabalhos voluntários — estão todos na página de voluntariado.",
-    link: { label: "Abrir voluntariado", href: "/voluntariado" },
   },
   {
     id: "contato",
@@ -543,8 +366,3 @@ export const chat = {
   fallback:
     "Ainda não sei responder isso — sou só um chat com respostas prontas. Tente uma das sugestões abaixo.",
 };
-
-export const terminalBanner = [
-  `caiobasf os v0.1 — digite "help" para ver os comandos.`,
-  `dica: alguns comandos não aparecem no help. 👀`,
-];
