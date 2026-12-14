@@ -1,4 +1,5 @@
-import { studies } from "@/content/site";
+import { RoadmapJava } from "@/app/_componentes/roadmap-java";
+import { studies, type Curso } from "@/content/site";
 import { cn } from "@/lib/cn";
 
 function ProgressoDoCurso({
@@ -36,9 +37,74 @@ function ProgressoDoCurso({
   );
 }
 
-export function SecaoEstudos() {
-  const { main, roadmaps } = studies;
+function LogoDoCurso({ src }: { src: string }) {
+  const mascara = `url(${src})`;
 
+  return (
+    <span
+      aria-hidden
+      className="block h-12 w-10 shrink-0 bg-fg md:h-[60px] md:w-[52px]"
+      style={{
+        maskImage: mascara,
+        maskMode: "luminance",
+        maskRepeat: "no-repeat",
+        maskPosition: "center",
+        maskSize: "contain",
+        WebkitMaskImage: mascara,
+        WebkitMaskRepeat: "no-repeat",
+        WebkitMaskPosition: "center",
+        WebkitMaskSize: "contain",
+      }}
+    />
+  );
+}
+
+function CartaoDoCurso({ curso }: { curso: Curso }) {
+  return (
+    <article className="flex w-full flex-col rounded-3xl border border-line bg-bg-elevated p-6 md:p-9">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="font-mono text-xs tracking-[0.04em] text-fg-muted">{curso.institution}</p>
+        <span className="rounded-full bg-fg px-3 py-1 font-mono text-xs font-medium text-on-fg">
+          {curso.status}
+        </span>
+      </div>
+
+      <div className="mt-6 flex items-center gap-4 md:gap-5">
+        <LogoDoCurso src={curso.logo} />
+        <h3 className="font-display text-[clamp(32px,4vw,52px)] leading-none font-extrabold tracking-[-0.03em] [font-stretch:118%]">
+          {curso.name}
+        </h3>
+      </div>
+      <p className="mt-3 text-base leading-[25px] text-fg-muted md:text-[17px]">{curso.course}</p>
+
+      {curso.progress ? (
+        <div className="mt-10">
+          <ProgressoDoCurso
+            total={curso.progress.total}
+            concluidos={curso.progress.concluidos}
+            legenda={`${curso.progress.atual} · ${curso.progress.concluidos} de ${curso.progress.total} concluídos`}
+          />
+        </div>
+      ) : null}
+
+      <div className="mt-auto pt-8">
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-line pt-5">
+          <p className="min-w-0 text-sm leading-6 text-fg-muted">{curso.certificate}</p>
+          <a
+            href={curso.href}
+            target="_blank"
+            rel="noreferrer"
+            className="font-mono text-xs tracking-[0.04em] underline underline-offset-4 hover:text-fg-muted"
+          >
+            {curso.href.replace(/^https?:\/\//, "")}
+          </a>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+export function SecaoEstudos() {
   return (
     <section id="estudos" aria-labelledby="estudos-titulo" className="relative scroll-mt-24">
       <div className="mx-auto w-full max-w-[1320px] px-5 pt-6 lg:px-12">
@@ -51,59 +117,15 @@ export function SecaoEstudos() {
           </h2>
         </div>
 
-        <div className="mt-10 grid gap-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
-          <article className="flex flex-col rounded-3xl border border-line bg-bg-elevated p-6 md:p-9">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="font-mono text-xs tracking-[0.04em] text-fg-muted">{main.institution}</p>
-              <span className="rounded-full bg-fg px-3 py-1 font-mono text-xs font-medium text-on-fg">
-                {main.status}
-              </span>
-            </div>
+        <ul className="mt-10 grid gap-5 lg:grid-cols-2">
+          {studies.courses.map((curso) => (
+            <li key={curso.name} className="flex">
+              <CartaoDoCurso curso={curso} />
+            </li>
+          ))}
+        </ul>
 
-            <h3 className="mt-6 font-display text-[clamp(40px,5vw,60px)] leading-none font-extrabold tracking-[-0.03em] [font-stretch:118%]">
-              {main.name}
-            </h3>
-            <p className="mt-3 text-base leading-[25px] text-fg-muted md:text-[17px]">{main.course}</p>
-
-            <div className="mt-10">
-              <ProgressoDoCurso
-                total={main.totalModules}
-                concluidos={main.completedModules}
-                legenda={`${main.currentModule} · ${main.completedModules} de ${main.totalModules} concluídos`}
-              />
-            </div>
-
-            <div className="mt-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-line pt-5">
-              <p className="min-w-0 text-sm leading-6 text-fg-muted">{main.certificate}</p>
-              <a
-                href={main.href}
-                target="_blank"
-                rel="noreferrer"
-                className="font-mono text-xs tracking-[0.04em] underline underline-offset-4 hover:text-fg-muted"
-              >
-                {main.href.replace(/^https?:\/\//, "")}
-              </a>
-            </div>
-          </article>
-
-          <div className="flex flex-col">
-            <ul className="flex flex-1 flex-col gap-4">
-              {roadmaps.map((r, i) => (
-                <li key={i} className="flex-1 rounded-3xl border border-line bg-bg-elevated p-6">
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <p className="font-display text-lg leading-tight font-semibold tracking-[-0.015em] [font-stretch:108%]">
-                      {r.name}
-                    </p>
-                    <span className="rounded-full bg-chip px-3 py-1 font-mono text-xs text-fg-muted">
-                      {r.status}
-                    </span>
-                  </div>
-                  <p className="mt-3 text-[15px] leading-6 text-fg-muted">{r.note}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+        <RoadmapJava roadmap={studies.roadmap} rotulos={studies.roadmapUi} />
       </div>
     </section>
   );

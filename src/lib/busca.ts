@@ -1,4 +1,4 @@
-import { career, contact, profile, projects, studies } from "@/content/site";
+import { bioEmTexto, career, contact, profile, projects, studies } from "@/content/site";
 import { isPlaceholder } from "@/lib/placeholder";
 
 export type EntradaDeBusca = {
@@ -49,23 +49,26 @@ const indice: EntradaDeBusca[] = [
   {
     titulo: profile.name,
     secao: "Sobre",
-    texto: reunir([profile.fullName, profile.role, profile.location, profile.bio, profile.now, ...profile.topics]),
+    texto: reunir([profile.fullName, profile.role, profile.location, bioEmTexto]),
     href: "/#sobre",
   },
-  {
-    titulo: `${studies.main.name} — ${studies.main.institution}`,
+  ...studies.courses.map((c) => ({
+    titulo: `${c.name} — ${c.institution}`,
     secao: "Estudos",
-    texto: reunir([studies.main.course, studies.main.status, studies.main.currentModule]),
+    texto: reunir([c.course, c.status, c.progress?.atual]),
+    href: "/#estudos",
+  })),
+  {
+    titulo: studies.roadmap.name,
+    secao: "Estudos",
+    texto: reunir(
+      studies.roadmap.fases.flatMap((fase) => [
+        fase.nome,
+        ...[...fase.esquerda, ...fase.direita].flatMap((t) => [t.titulo, ...t.itens]),
+      ]),
+    ),
     href: "/#estudos",
   },
-  ...studies.roadmaps
-    .filter((r) => !isPlaceholder(r.name))
-    .map((r) => ({
-      titulo: r.name,
-      secao: "Estudos",
-      texto: reunir([r.status, r.note]),
-      href: "/#estudos",
-    })),
   ...contact.channels.map((c) => ({
     titulo: c.label,
     secao: "Contato",
