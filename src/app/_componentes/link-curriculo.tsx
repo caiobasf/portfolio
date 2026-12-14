@@ -1,23 +1,15 @@
-import { Download } from "lucide-react";
 import { profile } from "@/content/site";
-import { isPlaceholder } from "@/lib/placeholder";
-import { cn } from "@/lib/cn";
 
-export function LinkCurriculo({ className, children }: { className?: string; children: React.ReactNode }) {
-  const missing = isPlaceholder(profile.resumeUrl);
+export function LinkCurriculo({ children }: { children: React.ReactNode }) {
   return (
     <a
-      href={missing ? undefined : profile.resumeUrl}
-      download={missing ? undefined : true}
-      aria-disabled={missing || undefined}
-      className={cn(
-        "inline-flex h-10 items-center gap-2 rounded-full border border-line px-4 text-sm font-medium transition-colors",
-        missing ? "opacity-60" : "hover:bg-chip",
-        className,
-      )}
+      href={profile.resumeUrl}
+      download="Curriculo Caio Ferreira.pdf"
+      className="group inline-flex h-14 items-center rounded-full border border-line px-8 text-base font-semibold whitespace-nowrap transition-colors hover:bg-chip"
     >
-      <Download size={16} strokeWidth={2} aria-hidden />
-      {children}
+      <span className="relative inline-block leading-5 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-500 after:ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:after:scale-x-100 group-focus-visible:after:scale-x-100">
+        {children}
+      </span>
     </a>
   );
 }
