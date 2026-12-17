@@ -145,6 +145,8 @@ export function GaleriaDoProjeto({ imagens, nome, ativa }: { imagens: string[]; 
           src={src}
           alt={i === atual ? `Tela ${i + 1} de ${nome}` : ""}
           aria-hidden={i !== atual}
+          loading="lazy"
+          decoding="async"
           draggable={false}
           className={cn(
             "absolute inset-0 size-full max-w-none object-cover transition-opacity duration-[1400ms] ease-in-out will-change-transform",

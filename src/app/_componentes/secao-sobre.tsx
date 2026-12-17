@@ -23,7 +23,7 @@ export function SecaoSobre() {
         >
           <img
             src="/fotos/caio-sobre.webp"
-            alt="Caio Ferreira de óculos, camiseta preta e colete azul de Intervention Marshal, com o polegar para cima, diante de um painel da Fórmula 1 em São Paulo"
+            alt="Caio Bruno Ferreira (caiobasf) de óculos, camiseta preta e colete azul de Intervention Marshal, com o polegar para cima, diante de um painel da Fórmula 1 em São Paulo"
             width={1200}
             height={1600}
             loading="lazy"

@@ -6,7 +6,7 @@ function Photo({ src, label, proporcao }: { src: string; label: string; proporca
       style={{ aspectRatio: proporcao }}
       className="relative h-full min-w-0 shrink overflow-hidden rounded-2xl border border-line"
     >
-      <img src={src} alt={label} className="absolute inset-0 size-full object-cover" />
+      <img src={src} alt={label} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
     </div>
   );
 }
@@ -25,6 +25,8 @@ export function Experiencia({ item, variante }: { item: CareerItem; variante: Va
               <img
                 src={item.logo}
                 alt={`Logo de ${item.company}`}
+                loading="lazy"
+                decoding="async"
                 className="size-full object-contain object-left"
               />
             </div>
