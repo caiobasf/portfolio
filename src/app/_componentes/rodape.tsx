@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { profile } from "@/content/site";
+import { seo } from "@/content/site";
 
 const noop = () => () => {};
 function useYear() {
@@ -15,7 +15,7 @@ export function Rodape() {
     <footer className="relative border-t border-line">
       <div className="mx-auto flex w-full max-w-[1320px] flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-8 lg:px-12 font-mono text-xs text-fg-muted">
         <p suppressHydrationWarning>
-          © {year} {profile.name}. Todos os direitos reservados.
+          © {year} {seo.displayName} (@{seo.handle}). Todos os direitos reservados.
         </p>
       </div>
     </footer>

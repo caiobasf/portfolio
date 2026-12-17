@@ -39,7 +39,18 @@ export const profile = {
   resumeUrl: "/curriculo-caio-ferreira.pdf",
 };
 
-export const bioEmTexto = profile.bio.map((paragrafo) => paragrafo.map((trecho) => trecho.texto).join("")).join(" ");
+export const seo = {
+  siteUrl: "https://caiobasf.com.br",
+  displayName: "Caio Bruno Ferreira",
+  handle: "caiobasf",
+  title: "Caio Bruno Ferreira (caiobasf) | Desenvolvedor",
+  description:
+    "Caio Bruno Ferreira (caiobasf) é desenvolvedor fullstack no Brasil, com 3 anos de experiência criando softwares, automações e análises de dados. Veja projetos, carreira e contato.",
+  alternateNames: ["caiobasf", "Caio Ferreira", "Caio Bruno Ferreira", "Caio Bruno Alves Santana Ferreira"],
+  ogImage: "/og.jpg",
+};
+
+export const bioEmTexto =profile.bio.map((paragrafo) => paragrafo.map((trecho) => trecho.texto).join("")).join(" ");
 
 export const hero = {
   intro: "Olá, meu nome é Caio, sou desenvolvedor há 3 anos!",
@@ -154,7 +165,7 @@ export const career: CareerItem[] = [
     company: "THE LED",
     role: "Jovem Aprendiz TI",
     period: "MAI 2026",
-    logo: "/logos/theled.png",
+    logo: "/logos/theled.webp",
     photos: ["/fotos/theled-1.webp", "/fotos/theled-2.webp"],
     summary: [ledPlatform, ledPayroll, ledOnboarding, ledPipeline],
     sections: [
@@ -187,7 +198,7 @@ export const career: CareerItem[] = [
     company: "Concentrix",
     role: "Jovem Aprendiz Operações",
     period: "NOV 2025 — MAI 2026",
-    logo: "/logos/concentrix.png",
+    logo: "/logos/concentrix.webp",
     photos: null,
     summary: [concentrixIntegration, concentrixSpreadsheets, concentrixPresentations, concentrixCommunication],
     sections: [

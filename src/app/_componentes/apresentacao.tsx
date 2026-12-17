@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { hero } from "@/content/site";
+import { hero, profile, seo } from "@/content/site";
 
 export function Apresentacao() {
   const secao = useRef<HTMLElement>(null);
@@ -43,7 +43,7 @@ export function Apresentacao() {
             <img
               ref={foto}
               src="/fotos/caio.webp"
-              alt="Caio Ferreira de óculos, boné e camiseta pretos, sorrindo para a câmera dentro de um avião"
+              alt="Caio Bruno Ferreira (caiobasf), desenvolvedor fullstack, de óculos, boné e camiseta pretos, sorrindo para a câmera dentro de um avião"
               width={1125}
               height={1500}
               fetchPriority="high"
@@ -75,9 +75,12 @@ export function Apresentacao() {
         </div>
 
         <div className="min-w-0">
-          <h1 className="max-w-[44rem] font-display text-[clamp(36px,4vw,72px)] leading-[1.2] font-light tracking-[-0.025em] [font-stretch:112%]">
-            {hero.lead} <strong className="font-bold">{hero.leadStrong}</strong>
+          <h1 className="mb-6 font-mono text-sm tracking-[0.02em] text-fg-muted">
+            {seo.displayName} <span aria-hidden>·</span> {seo.handle} <span aria-hidden>·</span> {profile.role}
           </h1>
+          <p className="max-w-[44rem] font-display text-[clamp(36px,4vw,72px)] leading-[1.2] font-light tracking-[-0.025em] [font-stretch:112%]">
+            {hero.lead} <strong className="font-bold">{hero.leadStrong}</strong>
+          </p>
         </div>
       </div>
     </section>
