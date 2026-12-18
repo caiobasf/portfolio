@@ -135,14 +135,38 @@ html.lenis body {
 @keyframes hero-nudge {
   0%,
   100% {
-    transform: translateY(0);
+    transform: translateY(-6px);
   }
   50% {
-    transform: translateY(12px);
+    transform: translateY(6px);
   }
 }
 .hero-arrow {
   animation: hero-nudge 1.7s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@keyframes anel-giro {
+  from {
+    rotate: 52deg;
+  }
+  to {
+    rotate: 412deg;
+  }
+}
+@keyframes anel-crescer {
+  0%,
+  100% {
+    scale: 1;
+  }
+  50% {
+    scale: 1.3;
+  }
+}
+.anel-girando {
+  animation: anel-giro 1.4s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.foto-crescendo {
+  animation: anel-crescer 1.4s cubic-bezier(0.45, 0, 0.55, 1);
 }
 
 @keyframes flutuar {
