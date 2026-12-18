@@ -53,7 +53,10 @@ export const seo = {
 export const bioEmTexto =profile.bio.map((paragrafo) => paragrafo.map((trecho) => trecho.texto).join("")).join(" ");
 
 export const hero = {
-  intro: "Olá, meu nome é Caio, sou desenvolvedor há 3 anos!",
+  saudacao: "Olá, meu nome é",
+  apelido: "Caiobasf",
+  nomeCompleto: "Caio Bruno Alves Santana Ferreira",
+  resumo: "Sou desenvolvedor Fullstack há 3 anos",
   lead: "Eu planejo, desenvolvo e publico",
   leadStrong: "softwares que fazem a diferença.",
   more: "Conheça mais sobre mim",

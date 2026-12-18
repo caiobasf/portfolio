@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
 import { CampoDeBusca } from "@/componentes/busca";
 import { CartaoMenu } from "@/componentes/cartao-menu";
@@ -17,22 +17,9 @@ const estaNaHero = () => {
   return hero ? window.scrollY < hero.offsetHeight - FOLGA_DA_HERO_PX : true;
 };
 
-const acompanharRolagem = (aviso: () => void) => {
-  window.addEventListener("scroll", aviso, { passive: true });
-  window.addEventListener("resize", aviso);
-  return () => {
-    window.removeEventListener("scroll", aviso);
-    window.removeEventListener("resize", aviso);
-  };
-};
-const naoSaiuNoServidor = () => true;
-
-const transicao =
-  "transition-[opacity,transform,visibility] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]";
-
 export function Cabecalho() {
-  const naHero = useSyncExternalStore(acompanharRolagem, estaNaHero, naoSaiuNoServidor);
   const [menuAberto, setMenuAberto] = useState(false);
+  const [girando, setGirando] = useState(false);
 
   useEffect(() => {
     const fecharForaDaHero = () => {
@@ -45,11 +32,7 @@ export function Cabecalho() {
   return (
     <>
       <header
-        className={cn(
-          "pointer-events-none fixed inset-x-0 top-0 z-50",
-          transicao,
-          !naHero && "invisible -translate-y-4 opacity-0",
-        )}
+        className="pointer-events-none absolute inset-x-0 top-0 z-50"
       >
         <div className="relative mx-auto flex w-full max-w-[1320px] items-start justify-between gap-4 px-5 pt-4 md:px-10 md:pt-6 lg:px-12">
           <CampoDeBusca className="pointer-events-auto mt-1 min-w-0 flex-1 sm:max-w-[280px] sm:flex-none lg:mt-0 lg:w-[280px]" />
@@ -75,12 +58,21 @@ export function Cabecalho() {
           <div className="relative flex h-[52px] items-center lg:h-11">
             <div className="pointer-events-auto hidden items-center gap-3 lg:flex">
               <AlternarTema />
-              <a
-                href="#sobre"
-                aria-label="Conheça mais sobre mim"
-                className="relative grid size-12 shrink-0 place-items-center rounded-full transition-opacity duration-150 hover:opacity-80"
+              <button
+                type="button"
+                aria-label="Girar o anel da foto"
+                onClick={() => setGirando(true)}
+                onAnimationEnd={() => setGirando(false)}
+                className={cn(
+                  "relative grid size-12 shrink-0 cursor-pointer place-items-center rounded-full transition-opacity duration-150 hover:opacity-80",
+                  girando && "foto-crescendo",
+                )}
               >
-                <svg viewBox="0 0 48 48" aria-hidden className="absolute inset-0 size-full rotate-[52deg]">
+                <svg
+                  viewBox="0 0 48 48"
+                  aria-hidden
+                  className={cn("absolute inset-0 size-full rotate-[52deg]", girando && "anel-girando")}
+                >
                   {coresDoAnel.map((cor, i) => (
                     <circle
                       key={cor}
@@ -103,7 +95,7 @@ export function Cabecalho() {
                   draggable={false}
                   className="size-[38px] rounded-full object-cover"
                 />
-              </a>
+              </button>
             </div>
 
             <div className="relative size-[52px] lg:hidden">
