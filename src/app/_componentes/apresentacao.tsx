@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { hero, profile, seo } from "@/content/site";
+import { NomeRevelado } from "./nome-revelado";
 
 export function Apresentacao() {
   const secao = useRef<HTMLElement>(null);
@@ -43,7 +44,7 @@ export function Apresentacao() {
             <img
               ref={foto}
               src="/fotos/caio.webp"
-              alt="Caio Bruno Ferreira (caiobasf), desenvolvedor fullstack, de óculos, boné e camiseta pretos, sorrindo para a câmera dentro de um avião"
+              alt="Caio Bruno Ferreira (caiobasf), desenvolvedor fullstack, de óculos e jaqueta preta, sorrindo à noite em frente a prédios iluminados"
               width={1125}
               height={1500}
               fetchPriority="high"
@@ -51,9 +52,15 @@ export function Apresentacao() {
               className="size-full object-cover will-change-transform"
             />
           </figure>
-          <p className="mt-5 w-0 min-w-full font-display text-[clamp(18px,1.6vw,22px)] leading-[1.3] font-light tracking-[-0.01em] [font-stretch:108%]">
-            {hero.intro}
-          </p>
+          <div className="mt-5 flex w-0 min-w-full flex-col items-center text-center">
+            <p className="font-display text-[clamp(16px,1.4vw,19px)] leading-[1.3] font-light [font-stretch:108%] text-fg-muted">
+              {hero.saudacao}
+            </p>
+            <NomeRevelado />
+            <p className="font-display text-[clamp(16px,1.4vw,19px)] leading-[1.3] font-light [font-stretch:108%]">
+              {hero.resumo}
+            </p>
+          </div>
           <a
             href="#sobre"
             className="group mt-8 inline-flex items-center gap-5 rounded-full text-base font-medium focus-visible:outline-offset-[6px]"
@@ -75,7 +82,7 @@ export function Apresentacao() {
         </div>
 
         <div className="min-w-0">
-          <h1 className="mb-6 font-mono text-sm tracking-[0.02em] text-fg-muted">
+          <h1 className="sr-only">
             {seo.displayName} <span aria-hidden>·</span> {seo.handle} <span aria-hidden>·</span> {profile.role}
           </h1>
           <p className="max-w-[44rem] font-display text-[clamp(36px,4vw,72px)] leading-[1.2] font-light tracking-[-0.025em] [font-stretch:112%]">
